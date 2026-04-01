@@ -1,27 +1,15 @@
-## Functional requirements
+All requirements — functional and non-functional — are tracked in **[GitLab Requirements](../../-/requirements_management/requirements)** with unique IDs, status tracking, and direct links to test cases.
 
-Functional requirements are managed in two places depending on their nature:
+- **Functional requirements** — features and behaviours the system must have
+- **Non-functional requirements** — quality, performance, security, GDPR constraints
 
-- **[GitLab Requirements](../../-/requirements_management/requirements)** — formal requirements with IDs (e.g. REQ-1), status tracking, and direct links to test cases. Use this for your base requirements (BR-1, BR-2, etc.).
-- **[GitLab Issues](../../-/issues)** — implementation tasks and user stories derived from requirements. Each issue should reference the requirement it implements.
+Each requirement should eventually be linked to one or more [GitLab Issues](../../-/issues) that implement it, and one or more test cases that verify it.
 
-Keep them in sync: when a requirement is implemented, link the issue and update the requirement status.
+## Development standards
 
-## Non-functional requirements
+*Team conventions for how to work — not system requirements.*
 
-*These apply to the whole system and don't fit neatly into a single requirement or issue.*
-
-### Quality
-*Performance, reliability, usability expectations. E.g. "The app should load in under 2 seconds on a 4G connection."*
-
--
-
-### Security & privacy
-*How is user data handled? Any GDPR considerations?*
-
--
-
-### Development standards
-*Coding standard, branching strategy, languages/frameworks, target platform.*
-
--
+- Coding standard:
+- Branching strategy: see [Contributing](Contributing)
+- Languages/frameworks: see [Project Vision](Project-Vision)
+- Target platform:
