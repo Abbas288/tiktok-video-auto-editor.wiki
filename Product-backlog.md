@@ -1,1 +1,0 @@
-> Functional requirements are tracked as [GitLab Issues](../../-/issues). This page is no longer used.
