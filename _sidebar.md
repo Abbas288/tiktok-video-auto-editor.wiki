@@ -23,4 +23,4 @@
 
 ---
 
-[Source code](../../-/tree/main) · [Issues](../../-/issues) · [Milestones](../../-/milestones) · [Requirements](../../-/requirements_management/requirements)
+[Source code](https://gitlab.lnu.se/1dv613/template/project/-/tree/main) · [Issues](https://gitlab.lnu.se/1dv613/template/project/-/issues) · [Milestones](https://gitlab.lnu.se/1dv613/template/project/-/milestones) · [Requirements](https://gitlab.lnu.se/1dv613/template/project/-/requirements_management/requirements)
