@@ -23,7 +23,7 @@ Time is tracked directly on each issue via `/spend`. For a full breakdown, open 
 **How to extract your time data:**
 1. Go to your milestone page → see total estimated vs spent time per issue
 2. For a per-label breakdown, filter issues by label (`development`, `learning`, etc.)
-3. For a burndown chart, the milestone page shows issue count over time — use this to see if you front- or back-loaded your work
+3. For a burndown chart, the milestone page shows issue count over time - use this to see if you front- or back-loaded your work
 
 | Label | Issues | Estimated (h) | Actual (h) |
 |---|---|---|---|
@@ -33,4 +33,4 @@ Time is tracked directly on each issue via `/spend`. For a full breakdown, open 
 | | **Total** | 4 | 13 |
 | | **Total project** | | 13 |
 
-*The learning row has no estimate — it's hard to predict upfront. After a few iterations you'll get a feel for it.*
+*The learning row has no estimate - it's hard to predict upfront. After a few iterations you'll get a feel for it.*
