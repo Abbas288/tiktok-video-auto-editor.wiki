@@ -1,30 +1,35 @@
+# Project Vision
 
-# Title
- 
-|              |                                          |
-|--------------|------------------------------------------|
-| Namn         | Ellen Nu                                 |
-| Användarnamn | en999zz                                  |
-| Studieform   | Campus eller Distans                     |
-| Projektnamn  | Studenträkning                            |
-| Tekniker     | React, Nginx, Node.js, Express, HTML/CSS |
+| | |
+|---|---|
+| Name | |
+| Username | |
+| Project name | |
+| Tech stack | |
 
-## Bakgrund och problembeskrivning
+## Problem and target audience
 
-Beskriv **det problem systemet skall lösa**, alternativt det behov eller den möjlighet som finns med det nya systemet.
+*What problem does your app solve? Who is it for? Be specific — "young adults" is too vague, "university students who need to track shared expenses" is useful.*
 
-## Användar/mål-grupper
+## Market and similar solutions
 
-Beskriv de **tilltänkta användarna**, ju mindre generell din beskrivning är desto enklare att bygga en bra applikation.
+*What similar apps already exist? What do they do well, what do they lack? If nothing is exactly the same, how do users solve this problem today?*
 
-## Marknad
+## Base requirements
 
-**Beskriv konkurrerande och liknande system**. Vad gör dessa unika, vilka svagheter respektive styrkor har de, vilken målgrupp vänder de sig till? Försök att tänka brett och generellt (det kanske inte finns något annat system som är exakt samma som det du tänker göra); t.ex. hur löser användarna det problem du tänkt lösa i dagsläget?
+*What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3–5 requirements.*
 
-## Baskrav/Egenskaper/Features/Unique Selling Points
+- BR-1:
+- BR-2:
+- BR-3:
 
-Ett baskrav är ett krav på en hög nivå och innehåller inga detaljer, detaljerna kommer snarare i kravspecifikationen. 
+## Tech stack
 
-## Teknik
+*What technologies are you planning to use and why? Motivation can be prior experience, wanting to learn something, or industry relevance.*
 
-I detta projekt för vi även in ett avsnitt kring tekniker du tänkt använda dig av, då detta är en viktig punkt i dessa projekt. Tekniker kan väljas utifrån tidigare erfarenhet, att man vill testa eller lära sig något, industristandard, tillgänglighet, etc. Teknik kan vara alltifrån val av programmeringsspråk, speciella API:er, ramverk, hårdvaruplattformar, servermjukvaror etc.
+| Part | Technology | Why |
+|---|---|---|
+| Frontend | | |
+| Backend | | |
+| Database | | |
+| Deployment | | |
