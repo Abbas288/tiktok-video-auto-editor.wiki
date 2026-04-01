@@ -1,13 +1,13 @@
 ## Traceability
 
-Test cases are derived from requirements, which are derived from user flows. Each level narrows the scope:
+Test cases are derived from requirements, which are derived from user flows:
 
 ```
-User Flow (Design)         →  Requirement (Requirements)  →  Test Case (Test Specification)
-─────────────────────────────────────────────────────────────────────────────────────────
-UF-1 Register an account   →  BR-1 User authentication    →  TC1.1 Successful registration
-                                                           →  TC1.2 Registration — duplicate email
-                                                           →  TC1.3 Registration — short password
+UF-1 Register an account        (Design)
+  └─ BR-1 User authentication   (Requirements)
+       ├─ TC1.1 Successful registration
+       ├─ TC1.2 Duplicate email rejected
+       └─ TC1.3 Short password rejected
 ```
 
 A user flow describes *what the user does*. A requirement formalises *what the system must support*. A test case verifies *that it actually works* with specific input and expected output.
