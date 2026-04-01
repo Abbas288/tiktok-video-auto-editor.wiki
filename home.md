@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Issues | [View all issues](../../-/issues) |
-| Milestones | [View milestones](../../-/milestones) |
-| Repository | [Browse code](../../-/tree/main) |
+| Issues | [View all issues](https://gitlab.lnu.se/1dv613/template/project/-/issues) |
+| Milestones | [View milestones](https://gitlab.lnu.se/1dv613/template/project/-/milestones) |
+| Repository | [Browse code](https://gitlab.lnu.se/1dv613/template/project/-/tree/main) |
 | Demo | [Demo film](Demonstrationsfilm) |
