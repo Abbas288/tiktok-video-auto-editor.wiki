@@ -1,29 +1,26 @@
-### [Startsida](home)
+### [Home](home)
 
 ---
-#### Dokumentation
-- [Post Mortem - Slutrapport](/Dokument/Slutrapport)
-- [Projektvision](/Dokument/Projektvision)
-- [Arkitektur och systemdesgin](/Dokument/Arkitektur)
-- [Kravspecifikation](Dokument/Kravspecifikation)
-- [Projektplan](/Dokument/Projektplan) 
-- [Risklista](/Dokument/Risklista)
-- [Ordlista](/Dokument/Ordlista) (frivillig)
 
-#### Testning
-- [Testspecifikation](Testning/Testspecifikation)
-- [Testrapport](Testning/Testrapport 1) iteration 1
-- ...
-- Testrapport iteration 8
+#### Documentation
+- [Project Vision](Documentation/Project-Vision)
+- [Project Plan & Risks](Documentation/Project-Plan)
+- [Requirements](Documentation/Requirements)
+- [Architecture](Documentation/Architecture)
+- [Design](Documentation/Design)
+- [Development Guide](Documentation/Development-Guide)
 
-#### Sprint Backlogs
-- [Iteration 0](/Sprints/Iteration 0)
-- Iteration 1
-- ...
-- Iteration 8
+#### Testing
+- [Test Specification](Testning/Testspecifikation)
+- [Test Report — Iteration 1](Testning/Testrapport-1)
 
-### Applikationen
-- [Källkod](Källkod)
-- [Körbar version av applikationen](Körbar)
+#### Sprints
+- [Iteration 0](Sprints/Iteration-0)
 
-_Editera denna meny genom att klicka på "[Edit siderbar](_sidebar/edit)"_
+#### Delivery
+- [Demo](Demonstrationsfilm)
+- [Post Mortem](Documentation/Post-Mortem)
+
+---
+
+[Source code](../../-/tree/main) · [Issues](../../-/issues) · [Milestones](../../-/milestones)
