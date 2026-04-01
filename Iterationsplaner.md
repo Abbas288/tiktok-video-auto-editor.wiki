@@ -1,1 +1,1 @@
-Testar
+> Sprint plans are tracked under [Sprints](Sprints/Iteration-0). This page is no longer used.
