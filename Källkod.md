@@ -1,1 +1,0 @@
-> Source code lives in the repository. See [GitLab repository](../../-/tree/main). This page is no longer used.
