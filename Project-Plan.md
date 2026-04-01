@@ -1,5 +1,3 @@
-# Project Plan
-
 ## Overview
 
 | | |
@@ -22,7 +20,7 @@
 
 ## Milestones
 
-Each milestone maps to a GitLab Milestone and ends with a Git tag.  
+Each milestone maps to a GitLab Milestone and ends with a Git tag.
 [View milestones](../../-/milestones)
 
 | Milestone | Git tag | Due date | Done |
