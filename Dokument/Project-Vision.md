@@ -1,0 +1,35 @@
+# Project Vision
+
+| | |
+|---|---|
+| Name | |
+| Username | |
+| Project name | |
+| Tech stack | |
+
+## Problem and target audience
+
+*What problem does your app solve? Who is it for? Be specific — "young adults" is too vague, "university students who need to track shared expenses" is useful.*
+
+## Market and similar solutions
+
+*What similar apps already exist? What do they do well, what do they lack? If nothing is exactly the same, how do users solve this problem today?*
+
+## Base requirements
+
+*What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3–5 requirements.*
+
+- BR-1:
+- BR-2:
+- BR-3:
+
+## Tech stack
+
+*What technologies are you planning to use and why? Motivation can be prior experience, wanting to learn something, or industry relevance.*
+
+| Part | Technology | Why |
+|---|---|---|
+| Frontend | | |
+| Backend | | |
+| Database | | |
+| Deployment | | |
