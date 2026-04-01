@@ -65,3 +65,27 @@ Before opening an MR:
 ```bash
 # add your test command here
 ```
+
+## Versioning
+
+This project uses [semantic versioning](https://semver.org) with Git tags: `vMAJOR.MINOR.PATCH`
+
+- **MAJOR** — breaking changes
+- **MINOR** — new features, backwards compatible
+- **PATCH** — bug fixes
+
+Each iteration ends with a tag. The tag is your deliverable — if it's not tagged, it's not done.
+
+```bash
+git describe --tags --dirty
+# → v1.0.0          (exactly on a tag)
+# → v1.0.0-4-gabcde (4 commits after v1.0.0)
+# → v1.0.0-4-gabcde-dirty (uncommitted changes)
+```
+
+To tag a release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
