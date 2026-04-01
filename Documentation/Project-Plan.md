@@ -22,15 +22,15 @@
 
 ## Milestones
 
-*Link to [GitLab Milestones](../../-/milestones) for details. List the key deadlines here.*
+Each milestone maps to a GitLab Milestone and ends with a Git tag.  
+[View milestones](../../-/milestones)
 
-| Milestone | Due date | Done |
-|---|---|---|
-| Vision & planning complete | | ☐ |
-| Architecture & design ready | | ☐ |
-| Core features working | | ☐ |
-| Testing complete | | ☐ |
-| Final delivery | | ☐ |
+| Milestone | Git tag | Due date | Done |
+|---|---|---|---|
+| Iteration 0 — planning | `v0.1.0` | | ☐ |
+| Iteration 1 | `v0.2.0` | | ☐ |
+| Iteration 2 | `v0.3.0` | | ☐ |
+| Final delivery | `v1.0.0` | | ☐ |
 
 ## Risks
 
