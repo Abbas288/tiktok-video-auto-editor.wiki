@@ -11,8 +11,8 @@
 - [Contributing](Documentation/Contributing)
 
 #### Testing
-- [Test Specification](Testning/Testspecifikation)
-- [Test Report — Iteration 1](Testning/Testrapport-1)
+- [Test Specification](Testning/Test-Specification)
+- [Test Report — Iteration 1](Testning/Test-Report-1)
 
 #### Sprints
 - [Iteration 0](Sprints/Iteration-0)
