@@ -74,7 +74,7 @@ This project uses [semantic versioning](https://semver.org) with Git tags: `vMAJ
 - **MINOR** — new features, backwards compatible
 - **PATCH** — bug fixes
 
-Each iteration ends with a tag. The tag is your deliverable — if it's not tagged, it's not done.
+Each iteration ends with a tag. The tag is your deliverable - if it's not tagged, it's not done.
 
 ```bash
 git describe --tags --dirty
