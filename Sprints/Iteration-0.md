@@ -1,27 +1,24 @@
->En iterationsplan (sprint backlog) är en detaljerad plan för en iteration; i detta fall en vecka. Den upprättas med utgångspunkt från t.ex. risklistan, kravspecifikation, vision, testrapport och återkoppling från kund/slutanvändare. Denna plan uppdateras och skattas kontinuerligt under iterationen/sprinten. En grafisk status (burndown chart) kan göras om det tillför någon intressant information. Då iterationsplanen och framför allt tidsskattningar och ”burndown chart” skall hållas uppdaterade kontinuerligt så är det ganska smidigt att antingen dela iterationsplanen i två dokument (ett för text och ett kalkylark) eller bara ha det i ett kalkylark. Att klara av att rapportera sin tid är ett obligatoriskt moment i kursen. Rapporter i efterhand godkännes ej! Slarva inte med detta!!
->
->Din sprint backlog bör innehålla:
->
->* Analys av föregående iteration; en kort text kring vad som gick bra och vad som inte gick så bra.
->* Tidsrapport – skattad vs. verklig tid för varje mål, totalt arbetad tid i iterationen och projektet. _I denna kurs ska du rapportera **all** tid du lägger på projektet. Detta inkluderar teoriinläsning, dokumentation med mera._
->* Mål för iterationen i form av nedbrutna och tidsskattade krav från kravspecifikationen.
->* ”Burndown chart” – ej obligatoriskt
->
->### Enkelt exempel
-**Sprint backlog v4**
-**Analys av föregående iteration.**
-Man kan nu göra inlägg i bloggen och texten i dessa kan formateras. Dock tog det lite längre tid än förväntat (framförallt valideringen) och därför har funktionaliteten för likes flyttats fram till denna vecka. Hade även lite problem med att få leveransen att fungera till driftsmiljön, men det visade sig vara ett lösenord till databasen som var fel, så jag ska nu implementera en miljövariabel på produktionsservern och på den lokala servern.
+Track tasks and update progress on the [GitLab Issue Board](../../-/boards) — that's your Kanban board for this iteration. Group issues under the corresponding [Milestone](../../-/milestones).
 
-#### Tidsrapport
+## Reflection on previous iteration
 
-| Uppgift                                            | Krav                  | Teststatus                        | Skattad tid | Verklig tid |
-|----------------------------------------------------|-----------------------|-----------------------------------|-------------|-------------|
-| Delta vid kursintroduktion                         |                       |                                   | 2           | 2           |
-| Skapa formulär för att skriva ett inlägg           | 2 – Skapa blogginlägg | [2 ✅ , 2 ❌](/Testning/Testrapport) | 5           | 8           |
-| Validering av inlägg                               | 2 – Skapa blogginlägg | [1 ✅](/Testning/Testrapport)       | 1           | 5           |
-| Fixa formatering (fetstil, kursiv, understrykning) | 2 – Skapa blogginlägg |                                   | 8           | 6           |
-| Gör grafik för like knapp                          | 3 – Gilla blogginlägg | Ej påbörjat                       | 2           |             |
-| …                                                  | …                     | …                                 | …           | …           |
-|                                                    |                       | Summa                             | 18          | 21          |
-|                                                    |                       | Tid sedan föregående iteration    |             | 46          |
-|                                                    |                       | Tid totalt i projektet            |             | 67          |
+*What went well? What didn't? What carries over to this iteration?*  
+*Skip for Iteration 0 — this is your first sprint.*
+
+## Goals this iteration
+
+*What are you aiming to complete? Reference the milestone or list the key issues.*
+
+## Time report
+
+*Report time continuously — do not fill this in retrospectively. Use `/estimate` and `/spend` on each GitLab issue, then summarise here.*
+
+| Task | Requirement | Test status | Estimated (h) | Actual (h) |
+|---|---|---|---|---|
+| Read React documentation | — | — | 2 | 3 |
+| Set up project structure | BR-1 | — | 1 | 1 |
+| Implement login form | BR-2 | [TC1.1 ✅](../Testning/Test-Report-1) | 4 | 5 |
+| Write test cases for login | BR-2 | [TC1.2 ❌](../Testning/Test-Report-1) | 2 | 2 |
+| ... | ... | ... | ... | ... |
+| | | **Total this iteration** | 9 | 11 |
+| | | **Total project** | | 11 |
