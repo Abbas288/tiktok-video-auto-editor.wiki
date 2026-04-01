@@ -6,3 +6,4 @@ Dokument/Kravspecifikation: Documentation/Requirements
 Dokument/Arkitektur: Documentation/Architecture
 Dokument/Källkod: Documentation/Development-Guide
 Dokument/Slutrapport: Documentation/Post-Mortem
+Documentation/Development-Guide: Documentation/Contributing
