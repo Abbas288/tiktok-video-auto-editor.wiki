@@ -14,3 +14,22 @@
 | Milestones | [View milestones](https://gitlab.lnu.se/1dv613/template/project/-/milestones) |
 | Repository | [Browse code](https://gitlab.lnu.se/1dv613/template/project/-/tree/main) |
 | Demo | [Demo film](Demonstrationsfilm) |
+
+
+## How the documentation connects
+
+Each artefact builds on the previous one:
+
+```
+Project Vision            → high-level goals and base requirements
+  ├─ Project Plan & Risks → milestones, scope, risks
+  ├─ Architecture         → how the system is structured
+  └─ Design               → user personas, wireframes, user flows
+       └─ Requirements         → one requirement per user flow (BR-X)
+            └─ Test Specification   → test cases that verify each requirement (TC1.1)
+                 └─ Test Report     → results from running those tests
+```
+
+Fill these in roughly in order — you don't need everything upfront, but Vision, Architecture and Design should exist before you write requirements, and requirements before test cases.
+
+**These are living documents.** Return to them every iteration as your understanding of the problem and solution evolves. A requirement you wrote in iteration 1 may need updating in iteration 3 — that is expected, not a mistake.
