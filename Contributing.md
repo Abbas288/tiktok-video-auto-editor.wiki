@@ -50,9 +50,9 @@ Add login form (#12)
 Fix broken redirect on logout (#15)
 ```
 
-## Merge requests
+## Merging to main
 
-Before opening an MR:
+Before merging a feature branch:
 - [ ] Code works locally
 - [ ] Tests pass
 - [ ] No `.env` or secrets committed
