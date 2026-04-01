@@ -33,9 +33,17 @@
 | Database | | |
 | Deployment | | |
 
-## Next steps
+## How the documentation connects
 
-Once the vision is in place, continue with:
+Each artefact builds on the previous one:
 
-- [Architecture](Architecture) — system design, components, key technical decisions
-- [Design](Design) — user personas, wireframes, user flows
+```
+Project Vision       → high-level goals and base requirements
+  └─ Architecture    → how the system is structured
+  └─ Design          → user personas, wireframes, user flows
+       └─ Requirements        → one requirement per user flow (BR-X)
+            └─ Test Specification  → test cases that verify each requirement (TC1.1)
+                 └─ Test Report    → results from running those tests
+```
+
+Fill these in roughly in order — you don't need everything upfront, but Vision, Architecture and Design should exist before you write requirements, and requirements should exist before you write test cases.
