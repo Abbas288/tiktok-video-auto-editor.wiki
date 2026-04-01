@@ -1,6 +1,8 @@
 # Welcome
 
-*This is your project's wiki home page. Replace this text with a short description of your project — what it is, who it's for, and what it does. A screenshot or demo GIF here is a great idea.*
+*This is your project's wiki home page. Replace this text with a short intro to your project — what it is, who it's for, and what it does. A screenshot or demo GIF works great here.*
+
+> ⚠️ **Before you submit:** remove all placeholder text written in *italics* across every wiki page — including this line. They are instructions, not content.
 
 ## Quick links
 
