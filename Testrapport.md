@@ -1,1 +1,0 @@
-> Test reports are under [Testning](Testning/Testrapport-1). This page is no longer used.
