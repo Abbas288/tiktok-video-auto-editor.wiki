@@ -2,8 +2,15 @@
 
 ## Reflection
 
-*What went well? What didn't? What carries over to next iteration?*  
-*Skip for Iteration 0 — this is your first sprint.*
+*What went well? What didn't? What carries over to next iteration?*
+
+> **Example reflection — replace this with your own:**
+>
+> Setting up the development environment took twice as long as estimated — Node version conflicts and missing env variables. Next time I'll budget more time for setup and document the steps immediately so I don't repeat them.
+>
+> Writing the vision went smoothly. The base requirements took longer because I kept second-guessing scope — I need to be more decisive and treat requirements as living documents, not final commitments.
+>
+> **Carries over to Iteration 1:** Add a proper `.env.example` file before starting implementation.
 
 ## Goals this iteration
 
@@ -11,13 +18,19 @@ Set up the project foundation — vision, initial requirements, repo structure, 
 
 ## Time summary
 
-See all issues for this iteration in the [Iteration 0 milestone](../../-/milestones/1).
+Time is tracked directly on each issue via `/spend`. For a full breakdown, open the [Iteration 0 milestone](../../-/milestones/1) — it shows all issues, time spent, and a burndown chart.
 
-Time is tracked directly on each issue using `/spend`. For non-development time (reading, videos, lectures), log everything on the standing issue [Learning & overhead — Iteration 0](../../-/issues/5).
+**How to extract your time data:**
+1. Go to your milestone page → see total estimated vs spent time per issue
+2. For a per-label breakdown, filter issues by label (`development`, `learning`, etc.)
+3. For a burndown chart, the milestone page shows issue count over time — use this to see if you front- or back-loaded your work
 
-| Type | Issue | Estimated (h) | Actual (h) |
+| Label | Issues | Estimated (h) | Actual (h) |
 |---|---|---|---|
-| Development | [#4 Set up repository and dev environment](../../-/issues/4) | 2 | 3 |
-| Learning | [#5 Learning & overhead — Iteration 0](../../-/issues/5) | — | 7 |
-| | **Total this iteration** | 2 | 10 |
-| | **Total project** | | 10 |
+| `development` | [#4](../../-/issues/4) | 2 | 3 |
+| `documentation` | [#6](../../-/issues/6) | 2 | 3 |
+| `learning` | [#5](../../-/issues/5) | — | 7 |
+| | **Total** | 4 | 13 |
+| | **Total project** | | 13 |
+
+*The learning row has no estimate — it's hard to predict upfront. After a few iterations you'll get a feel for it.*
