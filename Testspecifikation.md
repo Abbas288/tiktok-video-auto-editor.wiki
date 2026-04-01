@@ -1,1 +1,0 @@
-> Test specification is under [Testning](Testning/Testspecifikation). This page is no longer used.
