@@ -64,6 +64,32 @@ Before opening an MR:
 # add your test command here
 ```
 
+## Time tracking
+
+Every issue should have an estimate and logged time. Use quick actions in issue comments:
+
+```
+/estimate 2h
+```
+```
+Implemented the login form, took longer due to validation edge cases.
+/spend 3h
+```
+
+**For non-development time** (reading, videos, lectures, meetings) — don't create a separate issue for each. Use one standing issue per iteration called **"Learning & overhead — Iteration N"** and log time there:
+
+```
+Watched CI/CD lecture video.
+/spend 1h
+```
+
+```
+Read course literature chapter 4.
+/spend 1.5h
+```
+
+Log time as you go — **not at the end of the week.** All time counts: coding, reading, debugging, meetings.
+
 ## Versioning
 
 This project uses [semantic versioning](https://semver.org) with Git tags: `vMAJOR.MINOR.PATCH`
