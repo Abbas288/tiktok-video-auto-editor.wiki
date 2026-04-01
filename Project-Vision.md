@@ -16,7 +16,7 @@
 
 ## Base requirements
 
-*What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3–5 requirements.*
+*What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3–5 requirements. Full requirements with acceptance criteria go in [Requirements](Requirements).*
 
 - BR-1:
 - BR-2:
@@ -24,7 +24,7 @@
 
 ## Tech stack
 
-*What technologies are you planning to use and why? Motivation can be prior experience, wanting to learn something, or industry relevance.*
+*What technologies are you planning to use and why? Motivation can be prior experience, wanting to learn something, or industry relevance. Detailed architectural decisions — component breakdown, deployment diagram, data model — go in [Architecture](Architecture).*
 
 | Part | Technology | Why |
 |---|---|---|
@@ -32,3 +32,10 @@
 | Backend | | |
 | Database | | |
 | Deployment | | |
+
+## Next steps
+
+Once the vision is in place, continue with:
+
+- [Architecture](Architecture) — system design, components, key technical decisions
+- [Design](Design) — user personas, wireframes, user flows
