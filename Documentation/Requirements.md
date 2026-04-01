@@ -1,4 +1,3 @@
-# Requirements
 
 Functional requirements (features, user stories) are tracked as **[GitLab Issues](../../-/issues)**.  
 Use labels to categorize (`feature`, `bug`, `enhancement`) and milestones to group by sprint.
