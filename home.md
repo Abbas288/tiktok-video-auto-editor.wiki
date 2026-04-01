@@ -30,6 +30,6 @@ Project Vision            → high-level goals and base requirements
                  └─ Test Report     → results from running those tests
 ```
 
-Fill these in roughly in order — you don't need everything upfront, but Vision, Architecture and Design should exist before you write requirements, and requirements before test cases.
+Fill these in roughly in order — you don't need everything upfront, but Vision should exist before you write design, and requirements before test cases. Architecure should be an educated guess derived from design and requirements, but can change through iterations. 
 
 **These are living documents.** Return to them every iteration as your understanding of the problem and solution evolves. A requirement you wrote in iteration 1 may need updating in iteration 3 — that is expected, not a mistake.
