@@ -3,12 +3,12 @@
 ---
 
 #### Documentation
-- [Project Vision](Documentation/Project-Vision)
-- [Project Plan & Risks](Documentation/Project-Plan)
-- [Requirements](Documentation/Requirements)
-- [Architecture](Documentation/Architecture)
-- [Design](Documentation/Design)
-- [Contributing](Documentation/Contributing)
+- [Project Vision](Project-Vision)
+- [Project Plan & Risks](Project-Plan)
+- [Requirements](Requirements)
+- [Architecture](Architecture)
+- [Design](Design)
+- [Contributing](Contributing)
 
 #### Testing
 - [Test Specification](Testning/Test-Specification)
@@ -19,8 +19,8 @@
 
 #### Delivery
 - [Demo](Demonstrationsfilm)
-- [Post Mortem](Documentation/Post-Mortem)
+- [Post Mortem](Post-Mortem)
 
 ---
 
-[Source code](../../-/tree/main) · [Issues](../../-/issues) · [Milestones](../../-/milestones)
+[Source code](../../-/tree/main) · [Issues](../../-/issues) · [Milestones](../../-/milestones) · [Requirements](../../-/requirements_management/requirements)
