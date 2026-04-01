@@ -6,6 +6,8 @@
 
 ## Quick links
 
+> **Setup:** Replace `1dv613/template/project` in the links below with your own project path (e.g. `1dv613/students/en999xx/projekt`).
+
 | | |
 |---|---|
 | Issues | [View all issues](https://gitlab.lnu.se/1dv613/template/project/-/issues) |
