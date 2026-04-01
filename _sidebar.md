@@ -8,7 +8,7 @@
 - [Requirements](Documentation/Requirements)
 - [Architecture](Documentation/Architecture)
 - [Design](Documentation/Design)
-- [Development Guide](Documentation/Development-Guide)
+- [Contributing](Documentation/Contributing)
 
 #### Testing
 - [Test Specification](Testning/Testspecifikation)
