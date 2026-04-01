@@ -7,9 +7,8 @@ Each requirement should eventually be linked to one or more [GitLab Issues](../.
 
 ## Development standards
 
-*Team conventions for how to work — not system requirements.*
+*Team conventions for how to work - not system requirements.*
 
-- Coding standard:
-- Branching strategy: see [Contributing](Contributing)
+- Coding standard and Branching strategy: see [Contributing](Contributing)
 - Languages/frameworks: see [Project Vision](Project-Vision)
-- Target platform:
+
