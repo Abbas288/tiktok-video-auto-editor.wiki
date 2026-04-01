@@ -1,4 +1,4 @@
-**Milestone:** [Iteration 0](../../-/milestones) · **Period:**
+**Milestone:** [Iteration 0](../../-/milestones) · **Iteration cadence:** [View in GitLab](../../-/cadences) · **Period:**
 
 ## Reflection
 
