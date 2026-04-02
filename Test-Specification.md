@@ -16,18 +16,18 @@ A user flow describes *what the user does*. A requirement formalises *what the s
 
 ## Test plan
 
-*Brief description of your testing strategy — what will be tested, how, and with what tools.*
+*Brief description of your testing strategy - what will be tested, how, and with what tools.*
 
 | Aspect | Description |
 |---|---|
 | Testing tools | |
-| Automated testing | Yes / No — which framework? |
+| Automated testing | Yes / No - which framework? |
 | Manual testing | Yes / No |
 | Untested parts | |
 
 ## Test suites
 
-Coverage matrix — which requirements does each test cover?
+Coverage matrix - which requirements does each test cover?
 
 | Test | BR-1 | BR-2 | BR-3 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Coverage matrix — which requirements does each test cover?
 
 ---
 
-### TC1.2 Registration blocked — duplicate email
+### TC1.2 Registration blocked - duplicate email
 
 **Requirement:** BR-1  
 **Precondition:** An account for `testuser@example.com` already exists.
@@ -72,7 +72,7 @@ Coverage matrix — which requirements does each test cover?
 
 ---
 
-### TC1.3 Registration blocked — password too short
+### TC1.3 Registration blocked - password too short
 
 **Requirement:** BR-1  
 **Precondition:** No account exists for `testuser@example.com`.
