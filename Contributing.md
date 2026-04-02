@@ -18,7 +18,7 @@ git clone <repo-url>
 
 ## Folder structure
 
-*Brief map of the repo — what lives where.*
+*Brief map of the repo - what lives where.*
 
 ```
 /
@@ -37,8 +37,8 @@ git clone <repo-url>
 
 ## Branching
 
-- `main` — stable, deployable code only
-- `feature/your-feature` — one branch per issue
+- `main` - stable, deployable code only
+- `feature/your-feature` - one branch per issue
 - Never push directly to `main`
 
 ## Commit messages
@@ -56,7 +56,7 @@ Before merging a feature branch:
 - [ ] Code works locally
 - [ ] Tests pass
 - [ ] No `.env` or secrets committed
-- [ ] MR linked to an issue
+- [ ] Linked to an issue
 
 ## Running tests
 
@@ -76,7 +76,7 @@ Implemented the login form, took longer due to validation edge cases.
 /spend 3h
 ```
 
-**For non-development time** (reading, videos, lectures, meetings) — don't create a separate issue for each. Use one standing issue per iteration called **"Learning & overhead — Iteration N"** and log time there:
+**For non-development time** (reading, videos, lectures, meetings) - don't create a separate issue for each. Use one standing issue per iteration called **"Learning & overhead - Iteration N"** and log time there:
 
 ```
 Watched CI/CD lecture video.
@@ -88,23 +88,23 @@ Read course literature chapter 4.
 /spend 1.5h
 ```
 
-Log time as you go — **not at the end of the week.** All time counts: coding, reading, debugging, meetings.
+Log time as you go - **not at the end of the week.** All time counts: coding, reading, debugging, meetings.
 
 ## Versioning
 
 This project uses [semantic versioning](https://semver.org) with Git tags: `vMAJOR.MINOR.PATCH`
 
-- **MAJOR** — breaking changes
-- **MINOR** — new features, backwards compatible
-- **PATCH** — bug fixes
+- **MAJOR** - breaking changes
+- **MINOR** - new features, backwards compatible
+- **PATCH** - bug fixes
 
-Each iteration ends with a tag. The tag is your deliverable — if it is not tagged, it is not done.
+Each iteration ends with a tag. The tag is your deliverable - if it is not tagged, it is not done.
 
 ```bash
 git describe --tags --dirty
-# → v1.0.0          (exactly on a tag)
-# → v1.0.0-4-gabcde (4 commits after v1.0.0)
-# → v1.0.0-4-gabcde-dirty (uncommitted changes)
+# -> v1.0.0          (exactly on a tag)
+# -> v1.0.0-4-gabcde (4 commits after v1.0.0)
+# -> v1.0.0-4-gabcde-dirty (uncommitted changes)
 ```
 
 To tag a release:
