@@ -5,7 +5,7 @@
 ## Diagram
 
 *Add a diagram showing your components (frontend, backend, database, external APIs).
-Use [Excalidraw](https://excalidraw.com), [draw.io](https://draw.io), or any tool — paste a screenshot or link here.*
+Use [Excalidraw](https://excalidraw.com), [draw.io](https://draw.io), or any tool - paste a screenshot or link here.*
 
 ## Components
 
