@@ -12,7 +12,7 @@
 
 #### Testing
 - [Test Specification](Testning/Test-Specification)
-- [Test Report — Iteration 1](Testning/Test-Report-1)
+- [Test Report - Iteration 1](Testning/Test-Report-1)
 
 #### Sprints
 - [Iteration 0](Sprints/Iteration-0)
