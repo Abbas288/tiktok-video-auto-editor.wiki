@@ -11,6 +11,10 @@ Restauranger, barer och caféer vet att de behöver synas på TikTok, men deras 
 
 Serviceverksamheter (restauranger, caféer, barer) som vill bygga en stark närvaro på TikTok och nå ut till fler kunder, men som saknar teknisk kunskap inom videoredigering och content creation
 
+## **Konkurrenter & Marknad:** 
+
+Befintliga verktyg som **CapCut** är kraftfulla, men kräver hög teknisk kunskap och tid för manuell redigering, vilket vår målgrupp saknar.
+
 ## **Vår lösning & Unika Egenskap (USP)**
 
 En smart videoredigeringsapp (mobilversion inspirerad av CapCut) som fungerar som en digital TikTok-manager. Appen drivs av AI som analyserar trendande videor. När användaren laddar upp sitt genuina råmaterial, använder appen analysdatan för att automatiskt bygga ihop videon med rätt scenindelning, tempo och captions som efterliknar den aktuella trenden.
@@ -19,12 +23,13 @@ En smart videoredigeringsapp (mobilversion inspirerad av CapCut) som fungerar so
 
 Kunden behöver inte bry sig om "högt produktionsvärde" eller lära sig redigering. De får ut äkta, trend-anpassade videor som faktiskt fungerar på TikTok. Det sparar tid och skapar ett äkta engagemang som i slutändan konverterar tittare till betalande gäster.
 
-.
+## Stack
 
-|  |  |
-|--|--|
-| Issues | [View all issues](https://gitlab.lnu.se/1dv613/template/project/-/issues) |
-| Milestones | [View milestones](https://gitlab.lnu.se/1dv613/template/project/-/milestones) |
-| Repository | [Browse code](https://gitlab.lnu.se/1dv613/template/project/-/tree/main) |
-| Demo | [Demo film](Demonstrationsfilm) |
+Nedanstående tabell visar den planerade stacken för projektet.
+
+| Del | Teknik | Varför |
+|-----|--------|--------|
+| Frontend | React | Välbekant med grundläggande förståelse |
+| Backend | Node.js/Express | Enkelt och välbekant |
+| Databas | Supabase | Enkelt, redan implementerad av uppdragsgivaren |
 
