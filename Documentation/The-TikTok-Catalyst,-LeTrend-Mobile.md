@@ -1,6 +1,3 @@
----
-title: 'The TikTok Catalyst, LeTrend Mobile '
----
 # **Vision: AI-driven TikTok-redigering för serviceverksamheter**
 
 Att bryta igenom bruset på sociala medier kräver idag både fingertoppskänsla för trender och teknisk expertis, något som den stressade restaurangägaren sällan har tid med.
