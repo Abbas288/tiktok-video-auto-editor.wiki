@@ -1,4 +1,4 @@
-# Min vision med projektet
+# **LeTrend Mobile — "The TikTok Catalyst"**
 
 Nedanstende tabell innehåller uppgifter om själva projektet.
 
@@ -65,6 +65,6 @@ Project Vision            - high-level goals and base requirements
                  └─ Test Report     - results from running those tests
 ```
 
-Fyll i dessa i grov ordning – du behöver inte allt i förväg, men visionen bör finnas innan du skriver designen, och kraven innan testfall. Arkitekturen bör vara en kvalificerad gissning utifrån design och krav, men kan förändras genom iterationer. 
+Fyll i dessa i grov ordning – du behöver inte allt i förväg, men visionen bör finnas innan du skriver designen, och kraven innan testfall. Arkitekturen bör vara en kvalificerad gissning utifrån design och krav, men kan förändras genom iterationer.
 
 Dessa är levande dokument. Återvänd till dem varje iteration allt eftersom din förståelse av problemet och lösningen utvecklas. Ett krav du skrev i iteration 1 kan behöva uppdateras i iteration 3 – det är förväntat, inte ett misstag.
