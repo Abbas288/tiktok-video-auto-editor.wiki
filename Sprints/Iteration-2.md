@@ -82,7 +82,7 @@ Systemet ska kunna läsa, validera och använda en template JSON.
 
 **Låg risk:**
 
-* **JSON-schema förändringar:** Gemini Vertex API:et kan ändras → kräver omkodning.
+* **JSON-schema förändringar:** Gemini Vertex API:et kan ändras → kräver omkodning, men sannolikheten bedöms som låg.
 
 ---
 
