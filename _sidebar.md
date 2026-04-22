@@ -10,10 +10,11 @@
 - [Architecture](Architecture)
 - [Design](Design)
 - [Contributing](Contributing)
+- [Old Project Plan & Risks (DELETE LATER)](Project-Plan)
 
 #### Planning
 
-* [Project Plan](Planning/Project Plan)
+* [Project Plan](Planning/Project%20Plan)
 * [Risk Management](Planning/Risk-Management)
 
 #### Method
@@ -21,7 +22,6 @@
 * [Development Strategy](Method/Development-Strategy)
 * [Quality Assurance](Method/Quality-Assurance)
 * [Test Focus](Method/Test-Focus)
-* [Old Project Plan & Risks (DELETE LATER)](Method/Old-Project-Plan)
 
 #### Testing
 
