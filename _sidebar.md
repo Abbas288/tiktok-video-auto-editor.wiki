@@ -5,23 +5,34 @@
 #### Documentation
 
 - [Project Vision](Project-Vision)
-- [Gammal vision](https://gitlab.lnu.se/1dv613/student/af223qz/project-hub/-/wikis/Documentation/The-TikTok-Catalyst,-LeTrend-Mobile?redirected_from=home)
-- [Project Plan & Risks](Project-Plan)
+- [Gammal vision (DELETE LATER)](https://gitlab.lnu.se/1dv613/student/af223qz/project-hub/-/wikis/Documentation/The-TikTok-Catalyst,-LeTrend-Mobile?redirected_from=home)
 - [Requirements](Requirements)
 - [Architecture](Architecture)
 - [Design](Design)
 - [Contributing](Contributing)
 
+#### Planning
+
+* [Project Plan](Planning/Project Plan)
+* [Risk Management](Planning/Risk-Management)
+
+#### Method
+
+* [Development Strategy](Method/Development-Strategy)
+* [Quality Assurance](Method/Quality-Assurance)
+* [Test Focus](Method/Test-Focus)
+* [Old Project Plan & Risks (DELETE LATER)](Method/Old-Project-Plan)
+
 #### Testing
 
 - [Test Specification](Testning/Test-Specification)
-- [Test Report - Iteration 1](Testning/Test-Report-1)
+- [Test Report - Iteration ](Testning/Test-Report-2)2
 
 #### Sprints
 
 - [Iteration 0](Sprints/Iteration-0)
-- [Iteration 1](https://gitlab.lnu.se/1dv613/student/af223qz/project-hub/-/wikis/Sprints/Iteration-1)
-- [iteration 2](https://gitlab.lnu.se/1dv613/student/af223qz/project-hub/-/wikis/Sprints/Iteration-2)
+- [Iteration 1](Sprints/Iteration-1)
+- [iteration 2](Sprints/Iteration-2)
 
 #### Delivery
 
