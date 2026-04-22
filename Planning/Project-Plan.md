@@ -66,7 +66,7 @@ Dokumentationen:
 * Möjliggör vidareutveckling.
 * Knyter ihop krav, kod, tester och reflektion.
 
-Därför kommer wikin, riskanalysen och testplanen centrala delar av utvecklingen.
+Därför kommer wikin, riskanalysen och testplanen vara centrala delar av utvecklingen.
 
 ## Sammanfattning
 
