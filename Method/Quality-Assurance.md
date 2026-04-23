@@ -1,8 +1,8 @@
 # Quality Assurance
 
-## Från kodfokus till verifieringsfokus
+## Från kodfokus till verifiering och validering
 
-Eftersom AI accelererar implementationen ligger mitt dagliga fokus inte längre på att skriva koden, utan på att verifiera den. Att kvalitetssäkra, testa och bevisa att koden är tillförlitlig utgör idag kärnan i mitt arbete.
+Eftersom AI accelererar implementationen ligger mitt dagliga fokus inte längre på att skriva koden, utan på att verifiera och validera den. Att kvalitetssäkra, testa att koden är tillförlitlig (verifiering) och säkerställa att den faktiskt löser rätt problem för användaren (validering) utgör idag kärnan i mitt arbete.
 
 ## Kvalitetssäkring
 
@@ -19,13 +19,14 @@ Kravspecifikationen är numera mitt viktigaste verktyg för kvalitetssäkring:
 * **Vaga krav** låter AI:n fylla i tomrummen med egna antaganden, vilket ger kod som ser rimlig ut men löser fel problem.
 * **Skarpa User Stories** (vem, vad, varför) lämnar inget åt slumpen och styr både maskinens implementation och min egen granskning mer effektivt.
 
-Jag behandlar inte heller kvalitetssäkring som en sista kontroll i slutet av en sprint. Det är en iterativ process som är inbyggd i varje issue jag tar mig an:
+Jag behandlar inte heller kvalitetssäkring som en sista kontroll i slutet av en sprint. Det är en iterativ process som är inbyggd i varje issue. För varje uppgift ser stegen ut så här:
 
-1. Jag definierar funktionen och dess acceptanskriterier.
-2. Jag tar fram en lösning (via AI och manuell kodning).
-3. Jag granskar koden mot acceptanskriterierna.
-4. Jag testar lösningen (manuellt/automatiskt).
-5. Jag dokumenterar vad som är testat och vilka risker som kvarstår.
+1. **Definiera** funktionen och dess acceptanskriterier.
+2. **Ta fram** en lösning (via AI och manuell kodning).
+3. **Granska** koden mot acceptanskriterierna.
+4. **Testa** lösningen (manuellt eller automatiskt) för att verifiera funktionen.
+5. **Validera** lösningen mot helheten för att se om den fyller det tänkta användarbehovet.
+6. **Dokumentera** vad som är testat och vilka risker som kvarstår.
 
 ## Min 'Definition of Done'
 
@@ -48,8 +49,8 @@ Mitt fokus på kvalitet påverkar också hur jag strukturerar min arkitektur. F�
 
 ## Min nuvarande kvalitetsprincip
 
-Kod har inget värde förrän den är förstådd, verifierad och dokumenterad**.** Jag mäter framsteg i hur mycket av systemet jag faktiskt kan gå i god för och lita på och inte antalet rader kod eller komponeneter som existerar.
+Kod har inget värde förrän den är förstådd, verifierad och dokumenterad. Jag mäter framsteg i hur mycket av systemet jag faktiskt kan gå i god för och lita på och inte antalet rader kod eller komponeneter som existerar.
 
 ## Sammanfattning
 
-Min roll har utvecklats från att producera kod till att säkerställa att rätt kod byggs och att den håller måttet. I ett arbetssätt där AI står för hastigheten, står mina User Stories, acceptanskriterier och arkitektoniska val för kvaliteten. Snabb utveckling får aldrig leda till sämre kontroll, utan kräver istället en högre grad av disciplin och löpande verifiering.
+Min roll har utvecklats från att producera kod till att säkerställa att rätt kod byggs, att den håller måttet och att den löser företagets problem. I ett arbetssätt där AI står för hastigheten, står mina user stories, acceptanskriterier och arkitektoniska val för kvaliteten. Snabb utveckling får aldrig leda till sämre kontroll, utan kräver istället mer disciplin, löpande verifiering och validering.
