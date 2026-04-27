@@ -56,7 +56,7 @@ Viktig notering: Endast mellan 70 % och 80 % av faktisk arbetstid loggades.
 | documentation | Krav, riskanalys, presentation | 20 | 15 |
 | learning | Teststrategier, krav, Gitlabs funktioner | 5 | 10 |
 | coding | Beta av en issue | 4 | \- |
-| **Total** |  | **33** | **31** |
+| **Total** |  | **33** | **30** |
 
 ---
 
