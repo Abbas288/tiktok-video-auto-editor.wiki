@@ -1,6 +1,9 @@
-# **Reflection**
+---
+title: Iterationsrapport 2 (vecka 3)
+---
+# **Reflektion**
 
-**What went well? What didn't? What carries over to next iteration?**
+**Vad gick bra? Vad gick mindre bra? Vad tas med till nästa iteration?**
 
 Denna iteration markerade en övergång från en introduktionsfas till ett mer strukturerat arbetssätt.
 
@@ -18,7 +21,7 @@ Jag ser också en risk i att förlita mig på GitLabs inbyggda funktioner som mi
 
 Jag kom igång med tidsloggning först under denna iteration, men lyckades endast logga 70-80 % av den faktiska arbetstiden. Målet till nästa iteration är att uppnå 100% täckning för att få mer tillförlitlig data för uppföljning och estimering.
 
-**Carries over to Iteration 3:**
+**Tas med till iteration 3:**
 
 * Förbättra tidsloggning
 * Strukturera sprint backlog tydligare (om möjligt, annars gå vidare)
@@ -26,7 +29,7 @@ Jag kom igång med tidsloggning först under denna iteration, men lyckades endas
 
 ---
 
-# **Goals this iteration**
+# **Mål för denna iteration**
 
 Målet med iteration 2 var att etablera en fungerande projektstruktur och kravspecifikation.
 
@@ -42,7 +45,7 @@ Specifika mål:
 
 ---
 
-# **Time summary**
+# **Tidssammanställning**
 
 Viktig notering: Endast mellan 70 % och 80 % av faktisk arbetstid loggades.
 
@@ -62,11 +65,11 @@ Viktig notering: Endast mellan 70 % och 80 % av faktisk arbetstid loggades.
 
 # **Kravspecifikation (exempel)**
 
-### User requirement
+### Användarkrav
 
 Som användare vill jag att videon spelas upp baserat på definierade scener.
 
-### System requirement
+### Systemkrav
 
 Systemet ska kunna läsa, validera och använda en template JSON.
 
