@@ -132,11 +132,11 @@ _(Notera: Tidsestimaten var skeva. Teori och dokumentation krävde mycket mer ti
 </tr>
 </table>
 
-## Tas med till Iteration 5
+## Tas med till nästa iteration
 
 Nästa iteration måste fokusera på att ta igen förlorat momentum i kodproduktionen utan att kompromissa med den nya strategins krav på testning och verifiering.
 
-1. **Öka implementationstempot:** Få kod att landa i repot och få åtminstone hälften av det förväntade flödet att fungera. 
+1. **Öka implementationstempot:** Få kod att landa i repot och få åtminstone hälften av det förväntade flödet att fungera.
 2. **GitLab-disciplin:** Dela upp stora issues i child items (tasks) med egna tidsestimat för att skapa ett bättre arbetsflöde.
 3. **Från testplan till testissues:** Skapa konkreta test-issues (ex. `TEST_CASE1.1:`) i GitLab baserat på formatet från de skrivna kraven.
 4. **Minska tillitsgapet:** Knyta ihop arkitekturen med körbar, testad kod (ex. stänga JSON-valideringstester).
