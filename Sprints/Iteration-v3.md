@@ -1,5 +1,5 @@
 ---
-title: Iterationsrapport 2 (vecka 3)
+title: Iterationsrapport vecka 3
 ---
 # **Reflektion**
 
