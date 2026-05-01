@@ -11,7 +11,7 @@ Mina mål för denna vecka var att:
 * Fortsätta minimera projektets största risker (spikes).
 * Formulera en testplan utifrån det som implementerats.
 * Tydliggöra arkitekturen (klassdiagram/lagerindelning).
-* Knyta ihop tidigare iterationsrapporter med den nya ai-integrerade approachen (se wikisidorna under kategorierna 'Planning' och 'Method' i vänstermenyn)
+* Knyta ihop tidigare iterationsrapporter med den nya AI-integrerade approachen (se wikisidorna under kategorierna 'Planning' och 'Method' i vänstermenyn).
 * Uppdatera issue-strukturen i GitLab.
 * Genomföra grupparbete med fokus på arkitektur, test och implementation.
 
@@ -19,9 +19,9 @@ Mina mål för denna vecka var att:
 
 **Vad gick bra?**
 
-Det strategiska skiftet jag gjorde i förra iterationen är nu formulerat i wiki (se Project Plan i väntermenyn). Den nya hybridmodellen gav mig en tydligare riktning. Googles Gemini kommer agera motor för boilerplate och jag styr arkitektur, kvalitetssäkring (eng. Quality Assurance, QA) och verifiering/validering. Under grupparbetet presenterade jag min mjukvaruarkitektur i fyra lager (presentation, applikation, domän och infrastruktur). Den preliminära arkitekturskissen gav en bra brygga mellan kraven och kodbygget.
+Det strategiska skiftet jag gjorde i förra iterationen är nu formulerat i wiki (se Project Plan i vänstermenyn). Den nya hybridmodellen gav mig en tydligare riktning. Googles Gemini kommer agera motor för boilerplate och jag styr arkitektur, kvalitetssäkring (eng. Quality Assurance, QA) och verifiering/validering. Under grupparbetet presenterade jag min mjukvaruarkitektur i fyra lager (presentation, applikation, domän och infrastruktur). Den preliminära arkitekturskissen gav en bra brygga mellan kraven och kodbygget.
 
-En annan förändring var GitLab-strukturen. Genom att märka issues med prefix (`USER_STORY:`, `TASK:`, `SYSTEM:`) och använda labels (`feature`, `test`, `docs`, `style`) är backloggen nu enklare att prioritera ifrån.
+En annan förändring var GitLab-strukturen. Genom att märka issues med prefix (`USER_STORY:`, `TASK:`, `SYSTEM:`) och använda labels (`feature`, `test`, `docs`, `style`) är backloggen nu enklare att prioritera ifrån. Jag har också anpassat min planering efter vad som funkar bäst för mig: GitLab används nu för kod- och kravrelaterade issues medan övrig planering, såsom teoriläsning, dokumentationsutkast och egna anteckningar, hanterar jag separat i en anteckningsbok för att minska mentalt brus.
 
 **Utmaningar och lärdomar**
 
@@ -29,7 +29,7 @@ Tyvärr blev denna iteration inte den implementationsvecka jag hade planerat. In
 
 Tidsestimeringen var fortfarande en utmaning: det som såg ut som några timmars inläsning om Docker och kursmaterial tog i praktiken nästan en och en halv arbetsdag (särskilt med hänsyn till sjukdomen). Kodningen trängdes undan.
 
-Jag insåg också att stora issues blir svårhanterliga. Jag måste bli bättre på att bryta ner dem i _child items/tasks_ för att kunna stänga avslutade moment snabbare.
+Jag insåg också att stora issues blir svårhanterliga. Jag måste bli bättre på att bryta ner dem i child items/tasks för att kunna stänga avslutade moment snabbare.
 
 ## Uppdaterad Riskanalys
 
