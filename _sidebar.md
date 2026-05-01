@@ -31,9 +31,9 @@
 #### Sprints
 
 - [Iteration 0](Sprints/Iteration-0)
-- [Iteration v1-2](Sprints/Iteration-1)
-- [iteration v3](Sprints/Iteration-2)
-- [Iteration v4](Sprints/Iteration-3)
+- [Iteration v1-2](Sprints/Iteration-v1n2)
+- [iteration v3](Sprints/Iteration-v3)
+- [Iteration v4](Sprints/Iteration-v4)
 
 #### Delivery
 
