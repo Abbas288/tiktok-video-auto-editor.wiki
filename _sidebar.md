@@ -26,7 +26,7 @@
 #### Testing
 
 - [Test Specification](Testning/Test-Specification)
-- [Testrapport 1](Testning/Test-Report-1)2
+- [Testrapport 1](Testning/Test-Report-1)
 
 #### Sprints
 
