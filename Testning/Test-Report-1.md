@@ -461,4 +461,4 @@ Testningen visar att plattformen i nuläget fungerar som en stabil första versi
 
 **Förbättringspunkter inför nästa iteration:**
 
-1. Uppspelningen av källvideon från mock-datan kunde inte testas eftersom `<VideoPlayerPlaceholder />` fortfarande används. I nästa sprint är huvudfokuset att integrera `expo-video` och knyta samman tidslinjen med videospelarens uppspelningstid.
+Uppspelningen av källvideon från mock-datan kunde inte testas eftersom `<VideoPlayerPlaceholder />` fortfarande används. I nästa sprint är huvudfokuset att integrera `expo-video` och knyta samman tidslinjen med videospelarens uppspelningstid.
