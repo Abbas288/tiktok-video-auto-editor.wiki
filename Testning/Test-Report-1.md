@@ -75,8 +75,6 @@ I denna iteration testades framför allt att:
 
 Testfallen är direkt härledda från systemkraven (SR), de funktionella kraven (FR) och de icke-funktionella kraven (NFR) som definierades `ai-context\11_mvp_requirements.md`.
 
-`Issue #1: Läsa in template-data och skapa grund för editorstate ├─ FR1 Appen ska visa en startsida │ └─ TC1.1 Home route renders template list ├─ FR2 / SR2 Appen ska bygga en EditSession och navigera │ ├─ TC1.2 Template loads into EditSession │ ├─ TC1.3 Editor route opens with template id │ └─ TC2.6 EditSession stores active scene ├─ FR3 Appen ska kunna navigera till preview-route │ └─ TC1.4 Preview route opens with template id ├─ FR5 Hantera ogiltigt id utan krasch │ └─ TC1.6 Invalid template id does not crash app ├─ NFR1 Koden ska vara typad utan "any" │ └─ TC1.5 TypeScript and lint pass └─ SR1 Läsa in och validera Template-JSON via domänlogik ├─ TC2.1 Valid Template-JSON is parsed ├─ TC2.2 Missing scenes is rejected ├─ TC2.3 Empty scenes array is handled ├─ TC2.4 Negative duration is rejected └─ TC2.5 Invalid sourceVideoUrl is handled`
-
 ---
 
 ## Testplan
