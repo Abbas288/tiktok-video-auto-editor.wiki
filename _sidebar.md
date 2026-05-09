@@ -4,7 +4,7 @@
 
 #### Documentation
 
-- [Project Vision](Project-Vision)
+- [Project Vision](Documentation/The-TikTok-Catalyst,-LeTrend-Mobile)
 - [Requirements](Requirements)
 - [Architecture](Architecture)
 - [Design](Design)
