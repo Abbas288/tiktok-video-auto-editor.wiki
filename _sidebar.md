@@ -9,7 +9,6 @@
 - [Architecture](Architecture)
 - [Design](Design)
 - [Contributing](Contributing)
-- [Old Project Plan & Risks (DELETE LATER)](Project-Plan)
 
 #### Planning
 
