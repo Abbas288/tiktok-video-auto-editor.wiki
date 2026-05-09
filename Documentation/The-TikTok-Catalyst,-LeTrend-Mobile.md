@@ -56,13 +56,29 @@ Följande tech stack kommer att användas i projektet
 Varje artefakt bygger på den föregående:
 
 ```
-Project Vision            - high-level goals and base requirements
-  ├─ Project Plan & Risks - milestones, scope, risks
-  ├─ Architecture         - how the system is structured
-  └─ Design               - user personas, wireframes, user flows
-       └─ Requirements         - one requirement per user flow (BR-X)
-            └─ Test Specification   - test cases that verify each requirement (TC1.1)
-                 └─ Test Report     - results from running those tests
+Documentation (Vad vi bygger & hur det är uppbyggt)
+  ├─ Project Vision         - Övergrippande vision med projektet
+  ├─ Requirements           - Detaljerade systemkrav baserade på visionen
+  ├─ Architecture           - Systemets tekniska struktur
+  ├─ Design                 - Användarflöden och gränssnitt
+  └─ Contributing           - Regler för kodbidrag och samarbete
+
+Planning & Method (Hur vi planerar och arbetar)
+  ├─ Project Plan           - Milstolpar, tidsplan och avgränsningar
+  ├─ Risk Management        - Identifiering och hantering av risker
+  ├─ Development Strategy   - Arbetsmetodik (Git-flöde, branching)
+  └─ QA & Test Focus        - Strategi för att säkra kodkvaliteten
+
+Testing (Hur vi verifierar att kraven uppfylls)
+  ├─ Test Specification     - Testfall (TC) som verifierar kraven i Requirements
+  └─ Testrapport 1          - Faktiska resultat från att ha kört testfallen
+
+Sprints (Genomförande)
+  └─ Iteration 0 - v...     - Levande dokumentation över arbetet vecka för vecka
+
+Delivery (Avslut & Leverans)
+  ├─ Demo                   - Slutpresentation av systemet
+  └─ Post Mortem            - Projektutvärdering och reflektion
 ```
 
 Fyll i dessa i grov ordning – du behöver inte allt i förväg, men visionen bör finnas innan du skriver designen, och kraven innan testfall. Arkitekturen bör vara en kvalificerad gissning utifrån design och krav, men kan förändras genom iterationer.
