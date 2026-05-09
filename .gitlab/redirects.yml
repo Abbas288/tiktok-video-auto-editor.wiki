@@ -8,7 +8,6 @@ Dokument/Källkod: Documentation/Development-Guide
 Dokument/Slutrapport: Documentation/Post-Mortem
 Documentation/Development-Guide: Documentation/Contributing
 Documentation/Project-Plan: Project-Plan
-Documentation/Design: Design
 Documentation/Contributing: Contributing
 Documentation/Post-Mortem: Post-Mortem
 Testning/Testspecifikation: Testning/Test-Specification
@@ -23,3 +22,4 @@ Sprints/Iteration-1n2: Sprints/Iteration-v1n2
 Project-Vision: Documentation/Project-Vision
 Requirements: Documentation/Requirements
 Architecture: Documentation/Architecture
+Design: Documentation/Design
