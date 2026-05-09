@@ -40,6 +40,16 @@ Det jag måste ha i bakhuvudet är att snabb kodproduktion också innebär snabb
 * Separera logik från presentation (UI) så att jag kan testa dem var för sig.
 * Använda generativ AI för att accelerera utvecklingen, men inte lämna över det tekniska ansvaret.
 
+## Versionshantering
+
+För att hänga med utvecklingstakten och bibehålla systemets integritet tillämpar jag en feature-branching-strategi baserad på principerna för _Configuration Management_ (Sommerville, kap. 25).
+
+Detta görs genom att:
+
+* **Isolering:** Varje ny funktion utvecklas i en egen "Feature Branch" (t.ex. `issue-1-template-editorstate`). Detta förhindrar att ostabil kod korrumperar `main`-branchen (Software Evolution, kap. 9).
+* **Spårbarhet:** Genom att använda _Conventional Commits_ och koppla varje branch till ett specifikt issue i GitLab skapas en tydlig historik.
+* **Verifiering:** Innan en branch mergas tillbaka till `main` genomgår koden en självgranskning och manuell testning mot de uppsatta kraven. Detta fungerar som en kvalitetsgrind för den AI-genererade koden.
+
 ## Sammanfattning
 
 Jag gick från att vilja koda det mesta själv till en strategi där generativ AI är motorn och jag är ratten. Det nya arbetssättet passar kursens tidsramar, speglar företagets förväntningar och förbereder mig för framtidens webbutveckling. Därför ser jag det som en passande väg framåt. Det viktigaste med detta skifte är att mitt mål har utvecklats: det handlar inte längre bara om att bygga snabbt, utan om att bygga snabbt utan att tappa kontrollen.
