@@ -5,7 +5,6 @@
 #### Documentation
 
 - [Project Vision](Project-Vision)
-- [Gammal vision (DELETE LATER)](https://gitlab.lnu.se/1dv613/student/af223qz/project-hub/-/wikis/Documentation/The-TikTok-Catalyst,-LeTrend-Mobile?redirected_from=home)
 - [Requirements](Requirements)
 - [Architecture](Architecture)
 - [Design](Design)
