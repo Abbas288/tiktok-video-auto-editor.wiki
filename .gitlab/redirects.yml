@@ -8,7 +8,6 @@ Dokument/Källkod: Documentation/Development-Guide
 Dokument/Slutrapport: Documentation/Post-Mortem
 Documentation/Development-Guide: Documentation/Contributing
 Documentation/Project-Plan: Project-Plan
-Documentation/Contributing: Contributing
 Documentation/Post-Mortem: Post-Mortem
 Testning/Testspecifikation: Testning/Test-Specification
 Testning/Testrapport-1: Testning/Test-Report-1
@@ -23,3 +22,4 @@ Project-Vision: Documentation/Project-Vision
 Requirements: Documentation/Requirements
 Architecture: Documentation/Architecture
 Design: Documentation/Design
+Contributing: Documentation/Contributing
