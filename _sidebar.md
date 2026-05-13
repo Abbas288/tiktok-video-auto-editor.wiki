@@ -25,6 +25,7 @@
 
 - [Test Specification](Testning/Test-Specification)
 - [Testrapport 1](Testning/Test-Report-1)
+- [Testrapport 2](Testning/Test-Report-2)
 
 #### Sprints
 
@@ -33,6 +34,7 @@
 - [iteration v3](Sprints/Iteration-v3)
 - [Iteration v4](Sprints/Iteration-v4)
 - [Iteration v5](Sprints/Iteration-v5)
+- [Iteration v6](Sprints/Iteration-v6)
 
 #### Delivery
 
