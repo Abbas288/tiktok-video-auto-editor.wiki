@@ -32,7 +32,9 @@ Reflektionen kring automatisering i GitLab tydliggjorde en brist i vårt nuvaran
 
 Att få till HTTPS-certifikatet på driftsättningen tog också extra tid att konfigurera med Caddy, men det resulterade i en stabilare produktionsmiljö. Jag fick också en tydligare förståelse för skillnaden mellan lokal Docker Desktop och remote Docker mot Cumulus via `DOCKER_HOST`. Det är kraftfullt, men också något man måste vara försiktig med. Om miljövariabeln pekar fel kan man råka köra Docker-kommandon mot fel miljö.
 
-En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fanns risken att "parent"/feature-issuen skulle innehålla samma teststeg som separata test-issues. Det blir snabbt svårare att underhålla. Därför blev det bättre att låta test-issues innehålla detaljerna, medan feature-issuen visar referens och status (checked/unchecked)
+En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fanns risken att feature-issuet skulle innehålla samma teststeg som de separata test-issuesen. Det hade gjort dokumentationen svårare att underhålla. Därför är det bättre att låta test-issues innehålla detaljerna, medan feature-issuet bara visar vilka testfall som hör till featuren och om de är godkända eller inte. På så sätt blir testfallen lättare att uppdatera, köra och spåra. Se skärmdumpen nedan för illustration.
+
+![image.png](uploads/2cb62c234f22d865f5c6c447b3f99ba5/image.png){width=333 height=384}
 
 ## Uppdaterad Riskanalys
 
