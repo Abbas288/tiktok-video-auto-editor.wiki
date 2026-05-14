@@ -1,42 +1,51 @@
 ---
 title: Iterationsrapport – vecka 6
 ---
+# Iterationsrapport 6
+
 ## Mål
 
 Målet med denna iteration var att fördjupa oss i GitLab-funktioner, testa varandras kodflöden samt genomföra projektets första driftsättning.
 
 Specifika mål för perioden var att:
 
-* Driftsätta applikationen på Cumulus (t.ex. issue #35) och säkra den med HTTPS (issue #42).
-* Uppdatera `ai-context`-katalogen med nya MVP-krav (t.ex. issue #2), dokumentation, veckorapporter och ai-kontext  gällande driftsättningen.
+* Driftsätta applikationen på Cumulus, till exempel issue #35, och säkra den med HTTPS, issue #42.
+* Uppdatera `ai-context`-katalogen med nya MVP-krav, till exempel issue #2, dokumentation, veckorapporter och AI-kontext gällande driftsättningen.
 * Hålla backloggen ren genom att acceptera väntande Merge Requests för färdiga features.
-* Besvara examinationsfrågor och delta i grupparbeten för vecka  6.
+* Besvara examinationsfrågor och delta i grupparbeten för denna iteration i kursen.
 
 ## Reflektion
 
 **Vad gick bra?**
 
-Driftsättningen var en stor framgång. Applikationen paketerades i Docker, sattes upp på Cumulus-servern och skyddades med HTTPS via Caddy. Dokumentationen för detta (inklusive testfall) dokumenterades i GitLab Wiki.
+Driftsättningen gick bra. Applikationen paketerades i Docker, sattes upp på Cumulus-servern och skyddades med HTTPS via Caddy. Dokumentationen för detta, inklusive testfall, dokumenterades i GitLab Wiki. Det är viktigt att nämna att detta gäller en containeriserad webbdeployment av Expo Web-versionen, inte en färdig native mobilrelease. För kursens vecka 6 var detta ändå ett viktigt steg eftersom projektet nu kan byggas, köras och testas i en mer produktionsliknande miljö.
 
-För att knyta till föregående veckas iteration gav partnerövningen bra insikter i hur man kodgranskar. Genom att arbeta i mina klasskamraters repon fick vi testa olika flöden i praktiken. Övningen bekräftade att _Feature Branching_ är rätt strategi för projektet. Jag har, från och med iteration 6, använt mig av branches för att implementera nya features och göra specifika kodrättningar. Det har hjälp mig isolera ny funktionalitet och gör det enkelt att granska koden (via Merge Requests) innan den slås ihop med `main`. Andra mer komplexa strategier (som GitFlow) valdes medvetet bort då de skulle skapa onödig administrativ overhead för ett projekt av denna storlek.
+Testningen gick också bra. Deploymentflödet verifierades med TC-D1 till TC-D5, där lokal Docker-build, lokal körning, Cumulus-deployment, säkerhetskontroll och HTTPS kontrollerades. Utöver detta kördes även `npm test`, där 5 av 5 tester passerade, samt `npx tsc --noEmit` utan fel. Det gjorde att deploymenten inte bara blev något som "fungerade på min dator", utan något som verifierades.
 
-Rutinen för att mata AI:n blev också bättre. Katalogen `ai-context` (finns nu som huvudkatalog i repot) uppdaterades konsekvent med nya krav (`11_mvp_requirements.md`), iterationsrapporter och testrapporter, vilket gör kontexten inför nästa sprint välkänd för AI:n.
+För att knyta till föregående veckas iteration gav partnerövningen bra insikter i hur man kodgranskar. Genom att arbeta i mina klasskamraters repon fick vi testa olika flöden i praktiken. Övningen bekräftade att _Feature Branching_ är rätt strategi för projektet. Jag har, från och med iteration 6, använt mig av branches för att implementera nya features och göra specifika kodrättningar. Det har hjälpt mig isolera ny funktionalitet och gör det enkelt att granska koden via Merge Requests innan den slås ihop med `main`. Andra mer komplexa strategier, som GitFlow, valdes bort då de skulle skapa onödig administrativ overhead för ett projekt av denna storlek.
+
+Jag valde också att använda `Closes #...` i Merge Request-beskrivningen i stället för direkt i commit-meddelandet. Det går att stänga issues via commit-meddelanden, men jag tycker att MR-beskrivningen passar bättre i mitt arbetssätt eftersom jag där kan skriva mer kontext, länka både feature-issue och test-issues samt visa vilka tester som har körts. Commit-meddelandet kan då hållas kort och fokuserat, medan MR:n blir platsen där kopplingen mellan krav, implementation och testning blir tydligare.
+
+Rutinen för att mata AI:n blev också bättre. Katalogen `ai-context`, som nu finns som huvudkatalog i repot, uppdaterades konsekvent med nya krav, till exempel `11_mvp_requirements.md`, iterationsrapporter och testrapporter, vilket gör kontexten inför nästa sprint välkänd för AI:n.
 
 **Utmaningar och lärdomar**
 
 Reflektionen kring automatisering i GitLab tydliggjorde en brist i vårt nuvarande flöde, nämligen att vi fortfarande förlitar oss mycket på manuella steg. Även om Feature Branching fungerar bra i praktiken, måste byggen och tester just nu köras manuellt inför varje Merge Request. Det är en tidstjuv som kan leda till mänskliga fel när projektet växer.
 
-Att få till HTTPS-certifikatet på driftsättningen tog också extra tid att konfigurera med Caddy, men det resulterade i en stabilare produktionsmiljö.
+Att få till HTTPS-certifikatet på driftsättningen tog också extra tid att konfigurera med Caddy, men det resulterade i en stabilare produktionsmiljö. Jag fick också en tydligare förståelse för skillnaden mellan lokal Docker Desktop och remote Docker mot Cumulus via `DOCKER_HOST`. Det är kraftfullt, men också något man måste vara försiktig med. Om miljövariabeln pekar fel kan man råka köra Docker-kommandon mot fel miljö.
+
+En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fanns risken att "parent"/feature-issuen skulle innehålla samma teststeg som separata test-issues. Det blir snabbt svårare att underhålla. Därför blev det bättre att låta test-issues innehålla detaljerna, medan feature-issuen visar referens och status (checked/unchecked)
 
 ## Uppdaterad Riskanalys
 
 * **Tidigare risk:** Falsk trygghet där AI genererar mer kod än vi hinner testa.
-* **Nuvarande risk:** Manuella processer. Utan en automatiserad CI/CD-pipeline finns det en risk att trasig kod godkänns i en Merge Request och slår ut main-branchen.
-* **Åtgärd:** Planera in tid för att automatisera tester och byggen direkt i GitLab (CI/CD) i nästa iteration.
+* **Nuvarande risk:** Manuella processer. Utan en automatiserad CI/CD-pipeline finns det en risk att trasig kod godkänns i en Merge Request och försvårar underhållningen av main-branchen.
+* **Ny teknisk risk:** Deploymenten är verifierad som webbdeployment, men den säger inte automatiskt något om framtida native mobilrelease, `expo-video`, GCS/Supabase-integration eller compile-servern.
+* **Åtgärd:** Planera in tid för att automatisera tester och byggen direkt i GitLab CI/CD i nästa iteration. Fortsätta skilja på webbdeployment och framtida mobilrelease i dokumentationen.
 
 ## Tidsestimering och Tidsuppföljning
 
-**Tidsuppföljning för Iteration 6 (4 maj – 11 maj)**
+**Tidsuppföljning för Iteration 6 (4 maj till 11 maj)**
 
 _Notera: Timmar är sammanräknade utifrån min tidslogg som jag dokumenterar lokalt. Fokus har legat på driftsättning, möten och examinationer under perioden._
 
@@ -52,7 +61,7 @@ _Notera: Timmar är sammanräknade utifrån min tidslogg som jag dokumenterar lo
 </td>
 <td>
 
-**Estimerad  tid (h)**
+**Estimerad tid (h)**
 </td>
 <td>
 
@@ -85,7 +94,7 @@ Planering, uppdatering av wiki, `ai-context`, iterations- och testrapporter
 
 **learning**
 </td>
-<td>Teoriläsning inför driftsättning (kurssajtens innehåll samt kurslitteratur)</td>
+<td>Teoriläsning inför driftsättning, kurssajtens innehåll samt kurslitteratur</td>
 <td>7</td>
 <td>3</td>
 </tr>
@@ -94,7 +103,7 @@ Planering, uppdatering av wiki, `ai-context`, iterations- och testrapporter
 
 **testing**
 </td>
-<td>Tester av issue #35 (Driftsättning)</td>
+<td>Tester av issue #35 och HTTPS-fixen, inklusive TC-D1 till TC-D5, Jest och TypeScript-kontroll</td>
 <td>2</td>
 <td>1</td>
 </tr>
@@ -103,7 +112,7 @@ Planering, uppdatering av wiki, `ai-context`, iterations- och testrapporter
 
 **process**
 </td>
-<td>Grupparbeten, möten, presentationer och examinationer (notera att vi hjälptes åt med driftsättningen samt komplettering från vecka 6 iteration)</td>
+<td>Grupparbeten, möten, presentationer och examinationer, inklusive komplettering från vecka 6-iteration</td>
 <td>8</td>
 <td>11.5</td>
 </tr>
@@ -123,6 +132,8 @@ Planering, uppdatering av wiki, `ai-context`, iterations- och testrapporter
 
 ## Tas med till nästa iteration
 
-* **CI/CD-automatisering:** Sätta upp en pipeline i GitLab som automatiskt kör tester (Jest) och bygger projektet vid varje ny push/Merge Request.
+* **CI/CD-automatisering:** Sätta upp en pipeline i GitLab som automatiskt kör tester, TypeScript-kontroll och bygger projektet vid varje ny push eller Merge Request.
 * **Vidareutveckling:** Fortsätta arbetet med appens kärnfeatures utifrån uppdaterade krav.
+* **Videoflöde:** Börja undersöka riktig videouppspelning med `expo-video`, eftersom deploymenten inte testar den framtida native-upplevelsen.
 * **Upprätthålla disciplin:** Fortsätta stänga issues och Merge Requests löpande för att hålla backloggen städad.
+* **Tydligare spårbarhet:** Fortsätta använda Merge Requests som platsen där issues stängs med `Closes #...`, testfall sammanfattas och risker dokumenteras.
