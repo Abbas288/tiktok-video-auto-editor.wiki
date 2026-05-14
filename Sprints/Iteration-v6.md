@@ -43,7 +43,7 @@ En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fa
 
 ## Tidsestimering och Tidsuppföljning
 
-**Tidsuppföljning för Iteration 6 (4 maj till 11 maj)**
+**Tidsuppföljning för Iteration 6**
 
 _Notera: Timmar är sammanräknade utifrån min tidslogg som jag dokumenterar lokalt. Fokus har legat på driftsättning, möten och examinationer under perioden._
 
