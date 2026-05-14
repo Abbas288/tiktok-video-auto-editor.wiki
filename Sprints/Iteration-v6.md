@@ -1,8 +1,6 @@
 ---
 title: Iterationsrapport – vecka 6
 ---
-# Iterationsrapport 6
-
 ## Mål
 
 Målet med denna iteration var att fördjupa oss i GitLab-funktioner, testa varandras kodflöden samt genomföra projektets första driftsättning.
