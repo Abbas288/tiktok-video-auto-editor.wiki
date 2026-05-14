@@ -45,7 +45,7 @@ En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fa
 
 **Tidsuppföljning för Iteration 6**
 
-_Notera: Timmar är sammanräknade utifrån min tidslogg som jag dokumenterar lokalt. Fokus har legat på driftsättning, möten och examinationer under perioden._
+_Notera: Timmar är sammanräknade utifrån min tidslogg som jag dokumenterar lokalt. Fokus har legat på driftsättning, möten och examinationer under perioden. Dokumentation och utveckling är hårt kopplade i detta projekt. Därför går det egentligen inte att separera dem helt, men det gjordes i nedanstående tabell för tydlighetens skull._
 
 <table>
 <tr>
