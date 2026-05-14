@@ -137,3 +137,5 @@ Planering, uppdatering av wiki, `ai-context`, iterations- och testrapporter
 * **Videoflöde:** Börja undersöka riktig videouppspelning med `expo-video`, eftersom deploymenten inte testar den framtida native-upplevelsen.
 * **Upprätthålla disciplin:** Fortsätta stänga issues och Merge Requests löpande för att hålla backloggen städad.
 * **Tydligare spårbarhet:** Fortsätta använda Merge Requests som platsen där issues stängs med `Closes #...`, testfall sammanfattas och risker dokumenteras.
+* **Krav på rätt nivå:** Var noga med att krav och user stories ska beskriva vad som ska uppnås och varför, inte låsa fast implementationen vid specifika komponenter, bibliotek eller state-lösningar. Acceptanskriterier ska därför vara tydliga men teknikneutrala, så att lösningen kan ändras utan att kravet i sig bryts.
+* **Enhetligare testfall:** Testfallen ska uppdateras så att de följer samma struktur, med TC-D5 som mall. Alla steg som kontrollerar något ska ha motsvarande förväntat resultat, så att testfallen blir lättare att följa, granska och återanvända.
