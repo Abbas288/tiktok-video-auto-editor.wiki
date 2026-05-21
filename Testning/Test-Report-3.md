@@ -14,33 +14,9 @@ title: Testrapport 3
 
 ## Syfte & Scope
 
-Syftet med Testrapport 3 är att verifiera det som byggdes under iteration 7. Fokus låg på att få editorn närmare en fungerande MVP och samtidigt säkra utvecklingsflödet med CI/CD.
+Syftet med testrapporten är att verifiera leveransen från iteration 7, med fokus på att ta editorn närmare en fungerande MVP och säkra CI/CD-flödet. Rapporten behandlar endast nya och uppdaterade issues och utelämnar därför de grundläggande deployment- och säkerhetstesterna som redan har dokumenterats och godkänts i Testrapport 2.
 
-Den här rapporten upprepar inte de deploymenttestfallen från Testrapport 2 som redan kontrollerade lokal Docker-build, lokal Docker Compose-körning, grundläggande Cumulus-deployment, säkerhetskontroll och HTTPS. Den här rapporten fokuserar på nya och uppdaterade sprint-issues.
-
-Följande verifierades:
-
-* Videospelaren laddar källvideon i editorn.
-* Ogiltig eller trasig video-URL hanteras utan appkrasch.
-* Tidslinjen renderar scener kronologiskt och kan scrollas horisontellt.
-* Tidslinjen hanterar tom scenlista säkert.
-* Klick på scenblock hoppar videon till rätt starttid.
-* Upprepade scenbyten håller videospelare och aktiv scen synkade.
-* Textöverlagringar visas och döljs vid rätt uppspelningstid.
-* Text renderas med rätt stil, position och marginaler.
-* Textoverlay-edge cases hanteras utan krasch.
-* Fullscreen bevarar textöverlagringar ovanpå videon.
-* Textöverlagringar kan markeras och redigeras.
-* Textändringar sparas som utkast och överlever att editorn öppnas igen.
-* Browser-refresh tar inte bort sparade textutkast.
-* Fullscreen fungerar som förhandsvisning och blockerar textredigering.
-* Go back fungerar även vid direktnavigering till ogiltigt template-id.
-* Scenbaserade filter kan ändras, sparas, resetas och hållas scenspecifika.
-* GitLab CI/CD verifierar Merge Requests.
-* Docker-image byggs och sparas i registry.
-* Deployflödet kan uppdatera appen på Cumulus.
-
-Obs! Mobil-release, export/backend-rendering, lasttestning samt avancerade videoeffekter faller utanför scope för denna sprint.
+Verifieringen omfattar editorns kärnfunktioner: videospelarens felhantering, tidslinjens synkronisering med scener och den interaktiva hanteringen av textöverlagringar (som redigering, sparning av utkast och fullskärmsläge). Vi har även testat navigeringsfixar samt att CI/CD-kedjan framgångsrikt kan bygga och driftsätta appen till Cumulus. Mobil-release, backend-rendering av video, lasttestning och avancerade videoeffekter ligger dock utanför scope för denna sprint.
 
 ## Testning
 
