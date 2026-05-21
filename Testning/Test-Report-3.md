@@ -12,6 +12,7 @@ title: Testrapport 3
 | Miljö (CI/CD) | GitLab CI/CD, GitLab Merge Request pipeline, GitLab Container Registry |
 | Testtyp | Manuell webbläsartestning, CI/CD-verifiering, automatiserad enhetstestning, lintning och TypeScript-kontroll |
 | Testobjekt | LeTrend Mobile, The TikTok Catalyst |
+| Testare | Abbas Faeq Hadi (författare) |
 
 ## Syfte & Scope
 
