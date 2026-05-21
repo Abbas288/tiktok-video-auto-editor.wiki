@@ -12,7 +12,7 @@ title: Testrapport 2
 | Miljö (Server) | Git, Cumulus, Ubuntu 24.04, Docker Engine, Docker Compose |
 | Testtyp | Manuell deployment-, webbläsar- och automatiserad enhetstestning, TypeScript-kontroll |
 | Testobjekt | LeTrend Mobile, The TikTok Catalyst |
-| Testare | Abbas Faeq Hadi |
+| Testare | Abbas Faeq Hadi (författare) |
 
 ## Syfte & Scope
 
