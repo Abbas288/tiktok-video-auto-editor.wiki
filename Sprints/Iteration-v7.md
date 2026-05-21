@@ -146,86 +146,6 @@ Det fanns också en bugfix i issue #33: Go-back-knappen fungerade inte om det sa
 
 Till sist säkrades utvecklingsflödet med CI/CD. Pipelinen används för att verifiera Merge Requests med lintning, TypeScript-kontroll och tester. Den kan också bygga Docker-image och användas i deployflödet mot Cumulus.
 
-## Testning
-
-Testningen gjordes både manuellt och automatiskt.
-
-Manuellt testade jag att:
-
-* videon laddas och kan spelas upp i editorn.
-* ogiltig video-URL inte kraschar appen.
-* tidslinjen visar scener och hanterar tom scenlista.
-* klick på scenblock hoppar till rätt starttid.
-* upprepade scenbyten håller videospelare och aktiv scen synkade.
-* text visas och döljs vid rätt tidpunkt.
-* text renderas med rätt stil, position och marginaler.
-* långa texter, tomma strängar, överlappande overlays och Unicode hanteras säkert.
-* fullscreen bevarar overlays ovanpå videon.
-* text kan redigeras, förstoras, färgändras och flyttas.
-* textändringar sparas som utkast och överlever att editorn öppnas igen.
-* textutkast överlever browser-refresh.
-* fullscreen fungerar som förhandsvisning och blockerar textredigering.
-* filter kan ändras för vald scen.
-* filter påverkar bara vald scen.
-* filterändringar sparas som utkast.
-* reset återställer scenens filter.
-* CI/CD-pipeline körs vid Merge Request.
-* Docker-image byggs i CI-flödet.
-* deployflödet kan användas från GitLab CI/CD.
-
-Automatiskt testade jag att:
-
-* lintning passerar.
-* TypeScript-kontroll passerar.
-* Jest-tester passerar.
-* template-parsning fungerar säkert.
-* text-overlay-logik fungerar vid olika tidsintervall.
-* edge cases för textöverlagringar hanteras.
-* overlay-positionering fungerar.
-* edit session sparar ändringar som utkast.
-* scene effects fungerar med standardvärden och extrema värden.
-* zoompan-beräkningar fungerar.
-* active scene lookup fungerar.
-* playback time formattering fungerar.
-
-Följande kommando kördes:
-
-```powershell
-npm run verify
-```
-
-Resultatet var godkänt.
-
-## Test cases som användes under iterationen
-
-| Test case | Kopplat till | Resultat |
-|-----------|--------------|----------|
-| #44 | Videon laddas och kan spelas upp i editorn | Passed |
-| #45 | Ogiltig video-URL kraschar inte appen | Passed |
-| #46 | Tidslinjen renderar scener kronologiskt och går att scrolla | Passed |
-| #47 | Tidslinjen hanterar tom scenlista säkert | Passed |
-| #48 | Videon hoppar till rätt starttid vid klick på scen i tidslinjen | Passed |
-| #49 | Upprepade klick på olika scener synkar spelaren korrekt | Passed |
-| #50 | Text visas och döljs synkroniserat med videons tid | Passed |
-| #51 | Text renderas med rätt stil och position ovanpå videon | Passed |
-| #52 | Hantering av extremt långa textsträngar | Passed |
-| #53 | Hantering av tomma textsträngar | Passed |
-| #54 | Flera överlappande textöverlagringar | Passed |
-| #55 | Återgivning av specialtecken och emojis | Passed |
-| #56 | Fullscreen bevarar text-overlays på video | Passed |
-| #57 | Redigera textinnehåll, färg och storlek uppdaterar vyn direkt | Passed |
-| #58 | Dra-och-släpp uppdaterar textens position säkert | Passed |
-| #59 | Utkast överlever att editorn stängs och öppnas igen | Passed |
-| #60 | Utkast överlever browser-refresh | Passed |
-| #61 | Fullscreen fungerar som förhandsvisning och blockerar textredigering | Passed |
-| #63 | Merge Request verifieras automatiskt med verify-steget | Passed |
-| #65 | Docker-image byggs och sparas i registret vid merge till main | Passed |
-| #66 | Appen uppdateras på Cumulus vid deploy-steget | Passed |
-| #67 | Filterkontroller och zoomfokus | Passed |
-| #68 | Filter påverkar endast vald scen | Passed |
-| #69 | Filterändringar sparas som utkast | Passed |
-| #70 | Reset av filter | Passed |
-
 ## Problem och lösningar
 
 Ett problem var att flera editorfunktioner byggde på varandra. Videospelaren behövde fungera innan tidslinjen kunde synkas. Tidslinjen behövde fungera innan text-overlay-testningen blev smidig. Video stage behövde fungera innan text kunde redigeras. Lösningen blev att arbeta stegvis och stänga en feature i taget med kopplade testfall.
@@ -246,7 +166,7 @@ CI/CD-arbetet var också positivt. Projektet har nu ett mer professionellt flöd
 
 ## Vad gick mindre bra?
 
-Det tog längre tid än förväntat att få textöverlagringar och interaktiv redigering att fungera på ett stabilt sätt. Estimatet för issue  var 1 h 30 min, men den faktiska tiden blev 6 h. Det visar att jag underskattade komplexiteten i Video Stage, textpositionering, edge cases och fullscreen.
+Det tog längre tid än förväntat att få textöverlagringar och interaktiv redigering att fungera på ett stabilt sätt. Estimatet för issue var 1 h 30 min, men den faktiska tiden blev 6 h. Det visar att jag underskattade komplexiteten i Video Stage, textpositionering, edge cases och fullscreen.
 
 Även issue #6 hamnade något över estimatet. Där var problemet framför allt att drag and drop, utkastlagring och fullscreen-beteende behövde fungera tillsammans utan att skapa sidofel.
 
@@ -262,14 +182,18 @@ En annan viktig insikt är att CI/CD inte ersätter lokal förståelse. Pipeline
 
 ## Kvarstående risker
 
-* Compile-payload behöver senare bära med sig overlay- och filterdata om backend-rendering ska stödjas.
-* Native mobilrelease är fortfarande inte testad.
-* Fullständig videoexport med FFmpeg ingår inte i nuvarande implementation.
-* Appen börjar se färdig ut visuellt, men MVP:n behöver bredare sluttestning.
+Tabellen nedan sammanfattar de viktigaste kvarstående riskerna inför kommande sprints.
+
+| Risk | Beskrivning | Sannolikhet | Konsekvens | Åtgärd |
+|------|-------------|------------:|-----------:|--------|
+| Compile-payload och export är inte färdigkopplat | Previewen fungerar, men exportdata för overlays, filter och zoomfokus är inte färdigställd. | 4 | 5 | Definiera ett enkelt JSON-kontrakt för scener, overlays, filter och zoomfokus innan export byggs vidare. |
+| Mobilmiljö är inte tillräckligt testad | Funktioner som video, drag-and-drop och layout kan bete sig annorlunda på riktig mobil än i Expo Web. | 3 | 4 | Testa kärnflödet i Expo Go eller development build på mobil. |
+| MVP:n behöver bredare sluttestning | Enskilda funktioner fungerar, men buggar kan uppstå när flera flöden kombineras. | 4 | 3 | Prioritera QA av hela användarflödet: video, tidslinje, overlays, filter, fullscreen och utkast. |
+| För mycket tid läggs på UI-detaljer | Mindre designjusteringar kan ta tid från kärnkrav och slutlig dokumentation. | 4 | 3 | Begränsa UI-arbete och fokusera på färdig MVP, testning och dokumentation. |
 
 ## Koppling till Testrapport 3
 
-Den här iterationen verifieras i Testrapport 3. Testrapporten beskriver testresultaten för video, tidslinje, textöverlagringar, textredigering, scenbaserade filter och CI/CD. Iterationsrapporten fokuserar mer på arbetet, problemen, tidsåtgången och vad jag lärde mig.
+För att undvika dubbel dokumentation sammanfattar denna iterationsrapport endast vad som byggdes, problem som uppstod, genomförande och tidsfördelning, medan all detaljerad testning hänvisas till Testrapport 3. Den rapporten fungerar som det faktiska beviset på att sprintens leveranser har testats och godkänts, och redovisar samtliga kopplade testfall, resultat och den ingående verifieringen av videospelare, tidslinje, scenhopp, textöverlagringar, fullscreen, interaktiv textredigering, utkastlagring, Go-back-fixen samt CI/CD-flödet.
 
 ## Framåtblick inför nästa iteration
 
