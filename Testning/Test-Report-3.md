@@ -84,6 +84,8 @@ De automatiska testerna täcker bland annat:
 
 ## Insikter
 
+Under testningen har följande insikter klarnat:
+
 * Editorn behövde testas som ett sammanhängande flöde, inte bara som isolerade komponenter.
 * Video, tidslinje och overlays är starkt beroende av korrekt tidssynkning.
 * Textöverlagringar krävde både automatiska tester och manuell visuell kontroll.
