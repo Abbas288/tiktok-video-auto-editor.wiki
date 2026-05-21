@@ -52,7 +52,7 @@ Iteration v5 (Issue #1: `3f04ba2`, Branch: `issue-1-template-editorstate` + bugf
 
 **Tester**
 </td>
-<td>Abbas Faeq Hadi</td>
+<td>Abbas Faeq Hadi (författare)</td>
 </tr>
 </table>
 
