@@ -85,22 +85,22 @@ Diagrammet nedan visar hur de manuella testfallen är kopplade till respektive f
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 35, "rankSpacing": 60, "curve": "basis"}} }%%
 flowchart LR
-    F7["Feature #7<br/>Scene filters<br/><br/>Estimat: 6h<br/>Faktisk: 5h<br/>Avvikelse: -1h"]
+    F7["Feature #7<br/>Scene filters"]
     T7["Testfall<br/>#67 TC-F1: Filterkontroller och zoomfokus<br/>#68 TC-F2: Filter påverkar endast vald scen<br/>#69 TC-F3: Filter sparas som utkast<br/>#70 TC-F4: Reset av filter"]
 
-    F8["Feature #8<br/>Audio levels<br/><br/>Estimat: 8h<br/>Faktisk: 7h<br/>Avvikelse: -1h"]
+    F8["Feature #8<br/>Audio levels"]
     T8["Testfall<br/>#71 TC-A1: Bakgrundsmusik i synk<br/>#72 TC-A2: Justera och muta volym<br/>#73 TC-A3: Volymer sparas som utkast<br/>#74 TC-A4: Säker ljudhantering"]
 
-    F78["Feature #78<br/>Editor controller refactor<br/><br/>Estimat: 2h<br/>Faktisk: 2h<br/>Avvikelse: 0h"]
+    F78["Feature #78<br/>Editor controller refactor"]
     T78["Testfall<br/>#75 TC-R1: Editorflöde fungerar efter refaktor<br/>#76 TC-R2: State och handlers är stabila<br/>#77 TC-R3: Befintlig funktionalitet påverkas inte"]
 
-    F79["Feature #79<br/>Draft merge refactor<br/><br/>Estimat: 2h<br/>Faktisk: 50min<br/>Avvikelse: -1h 10min"]
+    F79["Feature #79<br/>Draft merge refactor"]
     T79["Testfall<br/>#80 TC-R4: Utkast mergeas säkert<br/>#81 TC-R5: Nya templatefält bevaras"]
 
-    F82["Feature #82<br/>Panel structure refactor<br/><br/>Estimat: 45min<br/>Faktisk: 1h 20min<br/>Avvikelse: +35min"]
+    F82["Feature #82<br/>Panel structure refactor"]
     T82["Testfall<br/>#83 TC-R6: Panelstruktur återanvänds<br/>#84 TC-R7: UI fungerar efter refaktor"]
 
-    F11["Feature #11<br/>Scene transitions<br/><br/>Estimat: 5h<br/>Faktisk: 6h 24min<br/>Avvikelse: +1h 24min"]
+    F11["Feature #11<br/>Scene transitions"]
     T11["Testfall<br/>#85 TC-T1: Välja övergång<br/>#86 TC-T2: Ändra vald övergång<br/>#87 TC-T3: Övergång sparas i utkast<br/>#88 TC-T4: Transition preview visas"]
 
     F7 --> T7
