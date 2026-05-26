@@ -86,17 +86,7 @@ Följande områden täcks av automatiska tester i den nuvarande kodbasen:
 
 ![image.png](uploads/a1988d93fda185e68f5212a8fa45584a/image.png){width="398" height="291"}
 
-Alla automatiska tester passerade. Testkörningen brukar ligga mellan 3 och 5 sekunder. 
-
-## Koppling till krav och issues
-
-| Feature eller refaktorering | Kravområde | Testfall | Status |
-|-----------------------------|------------|----------|--------|
-| #8 Ljudkontroller | Originalljud, bakgrundsmusik, volym, mute och utkast | #71, #72, #73, #74 | Godkänd |
-| #78 Refaktorering av ljud och mallredigering | Testbarhet, immutabilitet och utkast | #75, #76, #77 | Godkänd |
-| #79 Refaktorering av editorcontroller | Separation mellan UI och koordineringslogik | #80, #81 | Godkänd |
-| #82 Standardiserade paneler | Minskad duplicering och konsekvent UI-struktur | #83, #84 | Godkänd |
-| #11 Scenövergångar | Val, ändring, preview och persistens av övergångar | #85, #86, #87, #88 | Godkänd |
+Alla automatiska tester passerade. Testkörningen brukar ligga mellan 3 och 5 sekunder.
 
 ## Spårbarhet och tidsavvikelse
 
