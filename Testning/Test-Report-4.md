@@ -84,7 +84,9 @@ eslint . && tsc --noEmit && jest
 
 Följande områden täcks av automatiska tester i den nuvarande kodbasen:
 
-![image.png](uploads/a1988d93fda185e68f5212a8fa45584a/image.png){width=398 height=291}
+![image.png](uploads/a1988d93fda185e68f5212a8fa45584a/image.png){width="398" height="291"}
+
+Alla automatiska tester passerade. Testkörningen brukar ligga mellan 3 och 5 sekunder. 
 
 ## Koppling till krav och issues
 
