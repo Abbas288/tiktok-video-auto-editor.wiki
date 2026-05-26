@@ -27,6 +27,7 @@
 - [Testrapport 1](Testning/Test-Report-1)
 - [Testrapport 2](Testning/Test-Report-2)
 - [Testrapport 3](Testning/Test-Report-3)
+- [Testrapport 4](Testning/Test-Report-4)
 
 #### Sprints
 
