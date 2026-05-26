@@ -91,13 +91,13 @@ flowchart LR
     F8["Feature #8<br/>Audio levels"]
     T8["Testfall<br/>#71 TC-A1: Bakgrundsmusik i synk<br/>#72 TC-A2: Justera och muta volym<br/>#73 TC-A3: Volymer sparas som utkast<br/>#74 TC-A4: Säker ljudhantering"]
 
-    F78["Feature #78<br/>Editor controller refactor"]
+    F78["Refactor #78<br/>Editor controller"]
     T78["Testfall<br/>#75 TC-R1: Editorflöde fungerar efter refaktor<br/>#76 TC-R2: State och handlers är stabila<br/>#77 TC-R3: Befintlig funktionalitet påverkas inte"]
 
-    F79["Feature #79<br/>Draft merge refactor"]
+    F79["Refactor #79<br/>Draft merge"]
     T79["Testfall<br/>#80 TC-R4: Utkast mergeas säkert<br/>#81 TC-R5: Nya templatefält bevaras"]
 
-    F82["Feature #82<br/>Panel structure refactor"]
+    F82["Refactor #82<br/>Panel structure"]
     T82["Testfall<br/>#83 TC-R6: Panelstruktur återanvänds<br/>#84 TC-R7: UI fungerar efter refaktor"]
 
     F11["Feature #11<br/>Scene transitions"]
