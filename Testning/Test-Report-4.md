@@ -1,8 +1,6 @@
 ---
 title: Testrapport 4
 ---
-# Testrapport 4
-
 ## Allmän information
 
 | Fält | Värde |
@@ -15,30 +13,15 @@ title: Testrapport 4
 | Testare | Abbas Faeq Hadi |
 | Testad version | Iteration 8 |
 
-## Syfte & Scope
+## Syfte
 
-Syftet med Testrapport 4 är att dokumentera testningen av det som genomfördes under iteration 8. Fokus låg på att färdigställa fler kärnfunktioner i editorn och samtidigt minska risken för att tidigare funktioner gick sönder när kodbasen refaktorerades.
+Syftet med Testrapport 4 är att dokumentera testningen av det som genomfördes under iteration 8. Fokus låg på att färdigställa fler kärnfunktioner i editorn och samtidigt minska risken för att tidigare funktioner gick sönder när kodbasen refaktorerades. Scenbaserade textöverlagringar från Testrapport 3 upprepas inte som egna testfall här. 
 
-Den här iterationen testade främst:
-
-* ljudkontroller för originalljud och bakgrundsmusik.
-* synkronisering mellan video och bakgrundsmusik.
-* mute och volymändring i realtid.
-* persistens av ljudinställningar i utkast.
-* refaktorering av ljudlogik, mallredigering och utkast.
-* refaktorering av editorns koordineringslogik.
-* standardisering av editorpaneler och kontrollrader.
-* val och ändring av övergångar mellan scener.
-* preview av Fade, Slide och Cut i editorn.
-* regression av tidigare editorfunktioner.
-
-Scenbaserade filter från Testrapport 3 upprepas inte som egna testfall här. De används i stället som regression inom refaktoreringstesterna, eftersom de påverkas av ändringar i editorpanelen, state och videostage.
-
-**Utanför scope:** fullständig backendkompilering med FFmpeg, export till kamerarulle, native release, automatiserade systemtester med till exempel Playwright, lasttestning och faktisk TikTok-publicering.
+**Utanför scope:** fullständig backendkompilering med FFmpeg, export till kamerarulle, native release, automatiserade systemtester med till exempel Playwright, lasttestning och TikTok-publicering.
 
 ## Teststrategi och testnivåer
 
-Testningen följde samma huvudprincip som tidigare iterationer: varje feature ska kunna spåras från krav till testfall och resultat. Under vecka 8 låg kursens fokus på automatiserad testning, enhetstestning, integrationstestning och systemtestning. I mitt projekt betyder det att de automatiserade testerna framför allt används där logiken är isolerad från UI, medan de större användarflödena fortfarande testas manuellt i editorn.
+Testningen följde samma huvudprincip som tidigare iterationer: varje feature ska kunna spåras från krav till testfall och resultat. Under vecka 8 låg kursens fokus på automatiserad testning, enhetstestning, integrationstestning och systemtestning. I mitt projekt betyder det att de automatiserade testerna framför allt används där logiken är isolerad från UI, medan de större användarflödena fortfarande testas manuellt i editorn. 
 
 | Testnivå | Användning i projektet | Exempel |
 |----------|------------------------|---------|
@@ -48,7 +31,7 @@ Testningen följde samma huvudprincip som tidigare iterationer: varje feature sk
 | Manuell systemtestning | Testar användarflödet i appen från ett användarperspektiv. | Öppna projekt, spela video, ändra ljud, välja övergång, lämna editorn och öppna igen. |
 | Automatiserat systemtest | Inte färdigt ännu. | Planeras för sista sprinten när compile och exportflödet ska testas bredare. |
 
-Den största begränsningen är att gröna enhetstester inte bevisar att hela appen fungerar på riktig mobilhårdvara. Därför kompletterades de automatiserade testerna med manuell acceptanstestning i editorn.
+Den största begränsningen är att gröna enhetstester inte bevisar att hela appen fungerar på riktig mobilhårdvara. Därför kompletterades de automatiserade testerna med manuell testning av editorns kärnfunktioner.
 
 ## Testresultat
 
@@ -73,7 +56,7 @@ Den största begränsningen är att gröna enhetstester inte bevisar att hela ap
 
 ## Manuella testfall
 
-De detaljerade testfallen kopieras inte in här. De finns i projektets **Test cases** i vänstermenyn i GitLab. För att hitta respektive testfall används issuenumren i tabellen ovan. Där finns testfallens förutsättning, steg, förväntat resultat, faktiskt resultat och status. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
+De detaljerade testfallen kopieras inte in här. De finns i projektets **Test cases** i Gitlabs vänstermenyn. För att hitta respektive testfall ska du använda issuenumren i tabellen ovan. Där finns testfallens förutsättning, steg, förväntat resultat, faktiskt resultat och status. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
 
 Kort översikt över vad testfallen täcker:
 
@@ -87,7 +70,7 @@ Kort översikt över vad testfallen täcker:
 
 ## Automatiserad verifiering
 
-Följande kommando användes som samlad kvalitetskontroll:
+Precis som jag tog upp i Testrapport 3 användes följande kommando som samlad kvalitetskontroll:
 
 ```powershell
 npm run verify
@@ -96,7 +79,7 @@ npm run verify
 Kommandot kör:
 
 ```powershell
-npm run lint && npm run typecheck && npm test
+eslint . && tsc --noEmit && jest
 ```
 
 Följande områden täcks av automatiska tester i den nuvarande kodbasen:
@@ -165,13 +148,13 @@ flowchart LR
 
 ### Tidsanalys
 
-Tidsuppskattningarna blev relativt träffsäkra för de flesta issues. Feature #7 och #8 blev båda 1 timme snabbare än planerat, vilket tyder på att arbetet med scene effects och ljudkontroller hade tydliga ramar. #78 landade exakt på estimatet och #79 gick snabbare eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteende.
+Tidsuppskattningarna blev relativt träffsäkra för de flesta issues då jag fick hjälp av ai att göra en tidsestimat baserat på den tiden det tog mig att genomföra tidigare issues. Feature #7 och #8 blev båda 1 timme snabbare än planerat, vilket tyder på att arbetet med scene effects och ljudkontroller hade tydliga ramar. #78 landade exakt på estimatet och #79 gick snabbare eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteende.
 
-De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. #11 tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde preview, persistens och verifiering runt scenbyten.
+De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. Issue  tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde förhandsvisning, persistens och verifiering runt scenbyten.
 
 ### Slutsats för testinsatsen
 
-Kopplingen mellan features, testfall och tidsdata visar att testningen har varit spårbar och praktiskt kopplad till varje leverans. Alla testfall i diagrammet är godkända, vilket stärker slutsatsen att iterationens editorfunktioner fungerar som tänkt och att refaktoreringarna inte bröt tidigare kärnflöden.
+Kopplingen mellan features, testfall och tidsdata visar att testningen har varit spårbar och kopplad till varje leverans. Alla testfall i diagrammet är godkända, vilket stärker slutsatsen att iterationens editorfunktioner fungerar som tänkt och att refaktoreringarna inte bröt tidigare kärnflöden.
 
 ## Begränsningar och kvarstående testbehov
 
