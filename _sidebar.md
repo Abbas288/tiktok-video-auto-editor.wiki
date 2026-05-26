@@ -1,10 +1,10 @@
-### [Home](Documentation/The-TikTok-Catalyst,-LeTrend-Mobile)
+### [Home](Documentation/Project-Vision)
 
 ---
 
 #### Documentation
 
-- [Project Vision](Documentation/The-TikTok-Catalyst,-LeTrend-Mobile)
+- [Project Vision](Documentation/Project-Vision)
 - [Requirements](Requirements)
 - [Architecture](Architecture)
 - [Design](Design)
