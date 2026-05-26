@@ -117,7 +117,7 @@ flowchart LR
     class T7,T8,T78,T79,T82,T11 tests;
 ```
 
-### Slutsats för testinsatsen
+### Synpunkt om testinsatsen
 
 Kopplingen mellan features, testfall och tidsdata visar att testningen har varit spårbar och kopplad till varje leverans. Alla testfall i diagrammet är godkända, vilket stärker slutsatsen att iterationens editorfunktioner fungerar som tänkt och att refaktoreringarna inte bröt tidigare kärnflöden.
 
