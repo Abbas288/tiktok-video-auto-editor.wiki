@@ -37,6 +37,7 @@
 - [Iteration v5](Sprints/Iteration-v5)
 - [Iteration v6](Sprints/Iteration-v6)
 - [Iteration v7](Sprints/Iteration-v7)
+- [Iteration v8](Sprints/Iteration-v8)
 
 #### Delivery
 
