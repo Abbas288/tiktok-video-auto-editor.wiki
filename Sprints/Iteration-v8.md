@@ -157,6 +157,12 @@ graph LR
     style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
 ```
 
+### Tidsanalys
+
+Tidsuppskattningarna blev relativt träffsäkra för de flesta issues då jag fick hjälp av ai att göra en tidsestimat baserat på den tiden det tog mig att genomföra tidigare issues. Feature #7 och #8 blev båda 1 timme snabbare än planerat, vilket tyder på att arbetet med scene effects och ljudkontroller hade tydliga ramar. #78 landade exakt på estimatet och #79 gick snabbare eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteende.
+
+De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. Issue tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde förhandsvisning, persistens och verifiering runt scenbyten.
+
 ## **Problem och lösningar**
 
 * **Synkronisering mellan video och bakgrundsmusik:** Det räckte inte med simultan start. Musiken behövde hantera pauser, tidssökning (seek) och växlingar sömlöst. _Lösning:_ Musikstyrningen kapslades i en dedikerad hook där tillstånden för uppspelning, sökning och volym hölls strikt isolerade.
