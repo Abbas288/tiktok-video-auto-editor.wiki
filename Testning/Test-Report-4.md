@@ -15,13 +15,13 @@ title: Testrapport 4
 
 ## Syfte
 
-Syftet med Testrapport 4 är att dokumentera testningen av det som genomfördes under iteration 8. Fokus låg på att färdigställa fler kärnfunktioner i editorn och samtidigt minska risken för att tidigare funktioner gick sönder när kodbasen refaktorerades. Scenbaserade textöverlagringar från Testrapport 3 upprepas inte som egna testfall här. 
+Syftet med Testrapport 4 är att dokumentera testningen av det som genomfördes under iteration 8. Fokus låg på att färdigställa fler kärnfunktioner i editorn och samtidigt minska risken för att tidigare funktioner gick sönder när kodbasen refaktorerades. Scenbaserade textöverlagringar från Testrapport 3 upprepas inte som egna testfall här.
 
 **Utanför scope:** fullständig backendkompilering med FFmpeg, export till kamerarulle, native release, automatiserade systemtester med till exempel Playwright, lasttestning och TikTok-publicering.
 
 ## Teststrategi och testnivåer
 
-Testningen följde samma huvudprincip som tidigare iterationer: varje feature ska kunna spåras från krav till testfall och resultat. Under vecka 8 låg kursens fokus på automatiserad testning, enhetstestning, integrationstestning och systemtestning. I mitt projekt betyder det att de automatiserade testerna framför allt används där logiken är isolerad från UI, medan de större användarflödena fortfarande testas manuellt i editorn. 
+Testningen följde samma huvudprincip som tidigare iterationer: varje feature ska kunna spåras från krav till testfall och resultat. Under vecka 8 låg kursens fokus på automatiserad testning, enhetstestning, integrationstestning och systemtestning. I mitt projekt betyder det att de automatiserade testerna framför allt används där logiken är isolerad från UI, medan de större användarflödena fortfarande testas manuellt i editorn.
 
 | Testnivå | Användning i projektet | Exempel |
 |----------|------------------------|---------|
@@ -84,18 +84,7 @@ eslint . && tsc --noEmit && jest
 
 Följande områden täcks av automatiska tester i den nuvarande kodbasen:
 
-* volymhjälpare: clamp, stegning, mute och formattering.
-* AudioPanel: mute och unmute för separata ljudkällor.
-* parseTemplate: validering av obligatoriska fält, audio och transitions.
-* templateEditing: immutabla uppdateringar av text, volym och transitions.
-* templateDraftMerge: sammanslagning av sparade utkast och aktuell mall.
-* useEditSession: textredigering, volymändringar, transitions och draft-persistens.
-* sceneEffects: filtervärden, extrema värden, reset och zoomfokus.
-* zoomPan: bounds, pan och normaliserad zoomposition.
-* Timeline: transition slots och visning av vald övergång.
-* TransitionPickerPanel: val av Cut, Fade och Slide.
-* TransitionPreviewLayer: rendering av fade och slide-preview.
-* transitionSimulation: aktiv transition runt scenbyte.
+![image.png](uploads/a1988d93fda185e68f5212a8fa45584a/image.png){width=398 height=291}
 
 ## Koppling till krav och issues
 
@@ -150,7 +139,7 @@ flowchart LR
 
 Tidsuppskattningarna blev relativt träffsäkra för de flesta issues då jag fick hjälp av ai att göra en tidsestimat baserat på den tiden det tog mig att genomföra tidigare issues. Feature #7 och #8 blev båda 1 timme snabbare än planerat, vilket tyder på att arbetet med scene effects och ljudkontroller hade tydliga ramar. #78 landade exakt på estimatet och #79 gick snabbare eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteende.
 
-De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. Issue  tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde förhandsvisning, persistens och verifiering runt scenbyten.
+De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. Issue tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde förhandsvisning, persistens och verifiering runt scenbyten.
 
 ### Slutsats för testinsatsen
 
