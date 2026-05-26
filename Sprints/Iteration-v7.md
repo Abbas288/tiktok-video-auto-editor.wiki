@@ -1,3 +1,6 @@
+---
+title: Iterationsrapport – vecka 7
+---
 ## Reflection
 
 Den här iterationen handlade om att göra appen mer färdig som MVP och samtidigt höja kvaliteten i utvecklingsflödet. I föregående iteration låg fokus mycket på deployment, Docker och att få appen körbar på Cumulus. Under den här iterationen flyttades fokus tillbaka till själva editorn och till att få fler kärnflöden att fungera tillsammans.
