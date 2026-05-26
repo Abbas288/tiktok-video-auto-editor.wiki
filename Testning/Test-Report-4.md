@@ -56,17 +56,7 @@ Den största begränsningen är att gröna enhetstester inte bevisar att hela ap
 
 ## Manuella testfall
 
-De detaljerade testfallen kopieras inte in här. De finns i projektets **Test cases** i Gitlabs vänstermenyn. För att hitta respektive testfall ska du använda issuenumren i tabellen ovan. Där finns testfallens förutsättning, steg, förväntat resultat, faktiskt resultat och status. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
-
-Kort översikt över vad testfallen täcker:
-
-| Testfall | Finns i GitLab som | Innehåll |
-|----------|--------------------|----------|
-| TC-A1 till TC-A4 | #71, #72, #73, #74 | Bakgrundsmusik, videosynk, volymkontroller, mute och utkast för ljudinställningar. |
-| TC-R1 till TC-R3 | #75, #76, #77 | Refaktorering av volymhjälpare, immutabla malländringar och säker sammanslagning av utkast med aktuell mall. |
-| TC-R4 till TC-R5 | #80, #81 | Regressionstestning av editorflödet och editorverktygen efter att koordineringslogiken flyttades till en controller. |
-| TC-R6 till TC-R7 | #83, #84 | Regressionstestning av standardiserade paneler, kontrollrader och knappar. |
-| TC-T1 till TC-T4 | #85, #86, #87, #88 | Val, ändring, utkastlagring och preview av övergångar mellan scener. |
+För att hålla wikin översiktlig kopieras de detaljerade testfallen inte in här . De finns istället i projektets **Test cases** i Gitlabs vänstermenyn. För att hitta manuella testfall ska du använda issuenumren i tabellen ovan. Där finns testfallens _förutsättning_, _steg_, _förväntat resultat_, och _status_. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
 
 ## Automatiserad verifiering
 
