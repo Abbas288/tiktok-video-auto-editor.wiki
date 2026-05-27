@@ -140,6 +140,6 @@ Det viktigaste inför nästa sprint är därför att genomföra bredare QA på e
 
 ## Slutsats
 
-Implementationen under Iteration 8 blev godkänd ur testperspektiv. Ljudkontroller, refaktoreringar och scenövergångar har verifierats med en kombination av manuella tester och automatiserade tester. Testningen visar att editorn nu fungerar som förväntat på webben och att kodbasen är mer testbar än tidigare.
+Implementationen under Iteration 8 blev godkänd ur testperspektiv. Scenfilter, ljudkontroller, refaktoreringar och scenövergångar har verifierats med en kombination av manuella tester och automatiserade tester. Testningen visar att editorn nu fungerar som förväntat på webben och att kodbasen är mer testbar än tidigare.
 
-Samtidigt är systemtestningen inte färdig. Appen har många fungerande editorfunktioner, men det sista MVP-beviset saknas fortfarande: ett komplett exportflöde från redigerad session till färdig videofil. Det blir huvudfokus inför sista sprinten.
+Samtidigt är systemtestningen inte färdig. Appen har många fungerande editorfunktioner, men det sista MVP-beviset saknas fortfarande: ett komplett exportflöde från redigerad session till färdig videofil. Det blir huvudfokus inför sista sprinten. Dessutom har projektet ännu inte testats i mobilversionen. Mitt mål är att hinna verifiera även den, men om tiden inte räcker till kommer jag att nöja mig med webbversionen så länge, då detta projekt kommer att fortsätta efter kursens slut.
