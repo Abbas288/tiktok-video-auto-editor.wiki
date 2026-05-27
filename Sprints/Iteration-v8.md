@@ -106,13 +106,16 @@ Iterationen inleddes med att slutföra dokumentation och åtgärda restpunkter f
 
 ## Koppling till kursmaterial vecka 8
 
-Vecka 8 fokuserade på automatiserad testning och testnivåer. Genom att separera koden i presentations-, applikations- och domänlager kunde testteorin tillämpas praktiskt:
+Vecka 8 fokuserade på automatiserad testning och testnivåer.. Genom att separera koden i presentations-, applikations- och domänlager kunde testteorin och testpyramiden tillämpas i projektet:
 
-* **Enhetstester:** Implementerades för ren logik såsom parserfunktioner, volymberäkningar, mallredigering, draft merge, övergångar samt effekter.
-* **Komponenttester:** Användes för isolerade gränssnittskomponenter som `AudioPanel`, `Timeline`, `TransitionPickerPanel` och `TransitionPreviewLayer`.
-* **Manuella tester:** Större systemflöden (såsom slutlig kompilering och export) verifierades manuellt då dessa delar ännu inte är fullt automatiserade.
+* **Enhetstester:** Implementerades för att verifiera domänlagrets logik (parser, volym, mallredigering och effekter) frikopplad från gränssnittet.
+* **Komponenttester:** Användes i presentationslagret för att isolerat verifiera gränssnittskomponenter via
 
-Detta har stärkt de lägre nivåerna i testpyramiden, medan fullständig automatiserad systemtestning sparas till den sista sprinten.
+   (t.ex. `AudioPanel` och `Timeline`) via `@testing-library/react-native`.
+* **Integrationstester:** Utvecklades för att säkra dataflödet genom att testa samspelet mellan tillståndshanteraren (Zustand), domänlogik och lokal persistens.
+* **Manuella systemtester:** Genomfördes för att validera hela applikationskedjan och kritiska användarflöden (som tidslinjesynk och filter) ur ett slutanvändarperspektiv.
+
+Detta etablerade en stark automatiserad grund i testpyramidens lägre och mellersta nivåer. Fullständig automatiserad systemtestning och verifiering av exportflödet sparas till sista sprinten.
 
 ## Koppling till Testrapport 4
 
