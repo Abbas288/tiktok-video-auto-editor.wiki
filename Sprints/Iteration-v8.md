@@ -174,11 +174,11 @@ De största tekniska utmaningarna var:
 * **Struktur ger testbarhet:** Genom att bryta ut logik till små, rena funktioner blir det lättare att skriva tester.
 * **Regressionstestning är ett krav:** Refaktorering som syftar till oförändrat beteende kräver många tester för att verifiera att inga dolda buggar introduceras.
 * **Förbättrad tidsestimering:** Tidiga underskattningar har ersatts av mer realistiska beräkningar där kravanalys, testfallsskrivande, kodgranskning och versionshantering inkluderas. Detta syns tydligt i #79 och #82 där estimaten var nära den faktiska tiden som nedlades.
-* **Frånvaro av automatiserad systemtestning:** Trots god enhetstestäckning saknas ett automatiserat end-to-end-test för hela användarflödet. Om tiden tillåter ska Playwright eller liknande paket installeras för detta. 
+* **Frånvaro av automatiserad systemtestning:** Trots god enhetstestäckning saknas ett automatiserat end-to-end-test för hela användarflödet. Om tiden tillåter ska Playwright eller liknande paket installeras för detta.
 
 ## **Arbetsprocess och GitLab**
 
-GitLab har använts konsekvent för hantering av issues, testfall, merge requests (MR) och Wiki-dokumentation. I stället för administrativa och tidskrävande labels har projektet förlitat sig på standardiserade prefix i ämnesraderna (t.ex. USER STORY, SYSTEM, REFACTOR). Detta har gett god sökbarhet och struktur för ett enmansprojekt, med insikten att ett systematiskt label-system bör introduceras om teamet expanderar.
+GitLab har använts för hantering av issues, testfall, merge requests (MR) och wiki-dokumentation. I stället för labels har projektet förlitat sig på prefix i ämnesraderna (t.ex. USER STORY, SYSTEM, REFACTOR). Detta har gett god sökbarhet och struktur för ett enmansprojekt. Men ett label-system kan självklart introduceras om/när teamet expanderar.
 
 ## **Kvarstående risker**
 
@@ -190,7 +190,6 @@ GitLab har använts konsekvent för hantering av issues, testfall, merge request
 | Skillnader mellan mockdata och Template-JSON | Medel | Testapplikationen mot en fullskalig, realistisk produktionsmall och dokumentera eventuella begränsningar. | Medel |
 | AI-kod skapar falsk trygghet | Medel | Behåll strikt krav på JSDoc för kärnfunktionalitet, eliminera inline-kommentarer och kör verifieringsskript före commit. | Medel |
 | Scope creep i slutfasen | Hög | Frys ny funktionalitet; prioritera strikt kompilering, export, QA och slutrapport. | Hög |
-| Dokumentation släpar efter kodändringar | Medel | Uppdatera krav, testspeficationer och risklistor kontinuerligt i direkt anslutning till kodavslut. | Medel |
 
 ## **Framåtblick inför sista sprinten**
 
@@ -215,5 +214,4 @@ Fokus under den sista sprinten ligger på att göra MVP:n komplett, vältestad o
 5. Lägga till funktionalitet för lokal export/nedladdning av den kompilerade videon.
 6. Genomföra en fullständig QA-cykel över hela MVP-flödet.
 7. Dokumentera kända buggar och arkitektoniska begränsningar transparent.
-8. Slutställa risklistan, testspecifikationen och slutrapporten.
-9. Förbereda inför slutpresentation och systemdemo.
+8. Förbereda inför slutpresentation och systemdemo.
