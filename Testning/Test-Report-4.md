@@ -28,7 +28,7 @@ Testningen följde samma huvudprincip som tidigare iterationer: varje feature sk
 | Enhetstestning | Testar ren domänlogik och hjälpfunktioner utan UI. | Volymklampning, mute, transitions, transition simulation, scene effects och parserlogik. |
 | Komponenttestning | Testar React Native-komponenter med kontrollerade props. | AudioPanel, Timeline, TransitionPickerPanel och TransitionPreviewLayer. |
 | Regressionstestning | Kontrollerar att refaktorering inte ändrar befintligt beteende. | Editorflöde, textöverlägg, scene effects, ljudpanel och kontrollrader. |
-| Manuell systemtestning | Testar användarflödet i appen från ett användarperspektiv. | Öppna projekt, spela video, ändra ljud, välja övergång, lämna editorn och öppna igen. |
+| Manuell systemtestning | Testar användarflödet i appen från ett användarperspektiv. | Öppna projekt, spela video, ändra ljud, välja övergång, ändra scenfilter, lämna editorn och öppna igen. |
 | Automatiserat systemtest | Inte färdigt ännu. | Planeras för sista sprinten när compile- och exportflödet ska testas mer. |
 
 Den största begränsningen är att gröna enhetstester inte bevisar att hela appen fungerar på riktig mobilhårdvara. Därför kompletterades de automatiserade testerna med manuell testning av editorns kärnfunktioner.
@@ -37,6 +37,10 @@ Den största begränsningen är att gröna enhetstester inte bevisar att hela ap
 
 | Test | Testfall, 'Issue-parent' | Resultat | Kommentar |
 |------|--------------------------|----------|-----------|
+| **TC-F1** Ändra ljusstyrka, kontrast och zoom för vald scen | #67, #7 | Pass | Ljusstyrka, kontrast och zoom kunde ändras och inzoomningen fokuserade på vald position. |
+| **TC-F2** Filter påverkar endast vald scen | #68, #7 | Pass | Filtereffekterna syntes under den valda scenen och påverkade inte andra scener. |
+| **TC-F3** Filterändringar sparas som utkast | #69, #7 | Pass | Sparade filterändringar återställdes korrekt när utkastet laddades. |
+| **TC-F4** Reset återställer scenens filter | #70, #7 | Pass | Scenen återgick till standardutseendet med återställd ljusstyrka, kontrast och zoom. |
 | **TC-A1** Bakgrundsmusik följer videons uppspelning | #71, #8 | Pass | Bakgrundsmusiken spelades parallellt med videon, följde seek och pausades tillsammans med huvudvideon. |
 | **TC-A2** Justera och tysta ljudkällor via editorn | #72, #8 | Pass | Originalljud och bakgrundsmusik kunde justeras separat. 0 procent tystade vald ljudkälla. |
 | **TC-A3** Volyminställningar sparas i utkast | #73, #8 | Pass | Valda volymnivåer fanns kvar när projektet öppnades igen. |
