@@ -5,7 +5,7 @@ title: Testrapport 4
 
 | Fält | Värde |
 |------|-------|
-| Tema | Iteration 8, automatiserad testning, ljudkontroller, refaktorering och scenövergångar |
+| Tema | Iteration 8, automatiserad testning, scenfilter, ljudkontroller, refaktorering och scenövergångar |
 | Miljö lokal | Windows 11, VS Code PowerShell, Node.js, Expo Web, Chrome |
 | Miljö CI/CD | GitLab CI/CD, Merge Request pipeline, npm run verify |
 | Testtyp | Manuell webbläsartestning, regressionstestning, automatiserade enhetstester, komponenttester, lintning och TypeScript-kontroll |
@@ -15,9 +15,9 @@ title: Testrapport 4
 
 ## Syfte
 
-Syftet med Testrapport 4 är att dokumentera testningen av det som genomfördes under iteration 8. Fokus låg på att färdigställa fler kärnfunktioner i editorn och samtidigt minska risken för att tidigare funktioner gick sönder när kodbasen refaktorerades. Scenbaserade textöverlagringar från Testrapport 3 upprepas inte som egna testfall här.
+Testrapport 4 dokumenterar verifieringen av kärnfunktionaliteten samt regressionssäkringen i iteration 8 under refaktorering. Notera att scenbaserade textöverlagringar från Testrapport 3 exkluderas här.
 
-**Utanför scope:** fullständig backendkompilering med FFmpeg, export till kamerarulle, native release, automatiserade systemtester med till exempel Playwright, lasttestning och TikTok-publicering.
+**Utanför scope:** Backendkompilering (FFmpeg), export till kamerarulle, native release, automatiserade systemtester (t.ex. Playwright), lasttestning och TikTok-publicering.
 
 ## Teststrategi och testnivåer
 
@@ -29,14 +29,14 @@ Testningen följde samma huvudprincip som tidigare iterationer: varje feature sk
 | Komponenttestning | Testar React Native-komponenter med kontrollerade props. | AudioPanel, Timeline, TransitionPickerPanel och TransitionPreviewLayer. |
 | Regressionstestning | Kontrollerar att refaktorering inte ändrar befintligt beteende. | Editorflöde, textöverlägg, scene effects, ljudpanel och kontrollrader. |
 | Manuell systemtestning | Testar användarflödet i appen från ett användarperspektiv. | Öppna projekt, spela video, ändra ljud, välja övergång, lämna editorn och öppna igen. |
-| Automatiserat systemtest | Inte färdigt ännu. | Planeras för sista sprinten när compile och exportflödet ska testas bredare. |
+| Automatiserat systemtest | Inte färdigt ännu. | Planeras för sista sprinten när compile- och exportflödet ska testas mer. |
 
 Den största begränsningen är att gröna enhetstester inte bevisar att hela appen fungerar på riktig mobilhårdvara. Därför kompletterades de automatiserade testerna med manuell testning av editorns kärnfunktioner.
 
 ## Testresultat
 
-| Test | Issue | Resultat | Kommentar |
-|------|-------|----------|-----------|
+| Test | Testfall, 'Issue-parent' | Resultat | Kommentar |
+|------|--------------------------|----------|-----------|
 | **TC-A1** Bakgrundsmusik följer videons uppspelning | #71, #8 | Pass | Bakgrundsmusiken spelades parallellt med videon, följde seek och pausades tillsammans med huvudvideon. |
 | **TC-A2** Justera och tysta ljudkällor via editorn | #72, #8 | Pass | Originalljud och bakgrundsmusik kunde justeras separat. 0 procent tystade vald ljudkälla. |
 | **TC-A3** Volyminställningar sparas i utkast | #73, #8 | Pass | Valda volymnivåer fanns kvar när projektet öppnades igen. |
@@ -56,7 +56,7 @@ Den största begränsningen är att gröna enhetstester inte bevisar att hela ap
 
 ## Manuella testfall
 
-För att hålla wikin översiktlig kopieras de detaljerade testfallen inte in här . De finns istället i projektets **Test cases** i Gitlabs vänstermenyn. För att hitta manuella testfall ska du använda issuenumren i tabellen ovan. Där finns testfallens _förutsättning_, _steg_, _förväntat resultat_, och _status_. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
+För att hålla wikin översiktlig kopieras de detaljerade testfallen inte in här . De finns istället i projektets **Test cases** i Gitlabs vänstermenyn. För att hitta manuella testfall ska du använda issuenumren i tabellen ovan. Där finns testfallens _förutsättning_, _steg_, _förväntat resultat_ och _status_. Testfallen arkiverades efter att de blev godkända och stängdes via `Closes #...` i respektive Merge Request.
 
 ## Automatiserad verifiering
 
@@ -80,7 +80,7 @@ Alla automatiska tester passerade. Testkörningen brukar ligga mellan 3 och 5 se
 
 ## Spårbarhet och tidsavvikelse
 
-Diagrammet nedan visar hur de manuella testfallen är kopplade till respektive feature eller refaktorering. Det visar även skillnaden mellan uppskattad och faktisk arbetstid. Feature #7 är med som jämförelse och regressionsunderlag eftersom filterfunktionen fortfarande påverkas av senare refaktoreringar.
+Diagrammet nedan visar hur de manuella testfallen är kopplade till respektive feature eller refaktorering.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 35, "rankSpacing": 60, "curve": "basis"}} }%%
@@ -125,17 +125,17 @@ Kopplingen mellan features, testfall och tidsdata visar att testningen har varit
 
 Det finns fortfarande testnivåer som inte är kompletta.
 
-* Det finns inga fullständiga automatiserade systemtester ännu.
+* Det finns inga automatiserade systemtester ännu.
 * Native iOS och Android är inte sluttestade på fysisk enhet.
 * Compile-servern är inte integrerad i det färdiga editorflödet.
 * Export och nedladdning till kamerarulle är inte verifierad.
 * Externa mediaflöden som riktig GCS-video och signerade URL:er är fortfarande riskområden.
 * Nuvarande tester använder mycket mockdata, vilket minskar risken i domänlogiken men inte bevisar att alla externa miljöer fungerar.
 
-Det viktigaste inför nästa sprint är därför att genomföra bredare QA på ett komplett MVP-flöde: öppna projekt, redigera, skapa compile payload, skicka till compile-server, ta emot färdig video och spara exporten.
+Det viktigaste inför nästa sprint är därför att genomföra bredare QA på ett närmare komplett MVP-flöde: öppna projekt, redigera, skapa compile payload, skicka till compile-server, ta emot färdig video och spara exporten.
 
 ## Slutsats
 
-Iteration 8 blev godkänd ur testperspektiv. Ljudkontroller, refaktoreringar och scenövergångar har verifierats med en kombination av manuella tester och automatiserade tester. Testningen visar att editorn nu är mer komplett och att kodbasen är mer testbar än tidigare.
+Implementationen under Iteration 8 blev godkänd ur testperspektiv. Ljudkontroller, refaktoreringar och scenövergångar har verifierats med en kombination av manuella tester och automatiserade tester. Testningen visar att editorn nu fungerar som förväntat på webben och att kodbasen är mer testbar än tidigare.
 
 Samtidigt är systemtestningen inte färdig. Appen har många fungerande editorfunktioner, men det sista MVP-beviset saknas fortfarande: ett komplett exportflöde från redigerad session till färdig videofil. Det blir huvudfokus inför sista sprinten.
