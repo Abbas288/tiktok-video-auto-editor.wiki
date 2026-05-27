@@ -3,38 +3,40 @@ title: Iterationsrapport – vecka 8
 ---
 ## Reflection
 
-Iteration 8 tog editorn närmare en fungerande MVP. Efter föregående iterations fokus på CI/CD och textöverlagringar, låg prioriteringen nu på funktioner som krävs för en riktig videoredigerare: scenfilter, ljudkontroller, scenövergångar och en tydligare kodstruktur.
+Iteration 8 tog editorn närmare en fungerande MVP. Efter föregående iterations fokus på CI/CD och textöverlagringar prioriterades nu funktioner som krävs för en riktig videoredigerare: scenfilter, ljudkontroller, scenövergångar och en tydligare kodstruktur.
 
 De viktigaste genomförda uppgifterna var:
 
-* Ljudkontroller (originalljud, bakgrundsmusik, synk och mute).
+* Scenfilter (ljusstyrka och kontrast) samt zoomfokus.
+* 'Ljudkontroller (originalljud, bakgrundsmusik, synk och mute).
 * Persistens i utkast.
 * Refaktorering av mallredigering och draft merge.
 * En tydligare editor-controller och standardiserade paneler.
 * Val och förhandsvisning av övergångarna Cut, Fade och Slide i tidslinjen.
 
-De mest relevanta uppgifterna var issues #8, #11, #78, #79 och #82. Tillhörande testfall (kopplade i respektive GitLab-issue) är samlade och verifierade i Testrapport 4.
+De mest relevanta uppgifterna var issues #7, #8, #78, #79 och #82. Tillhörande testfall (kopplade i respektive GitLab-issue) är samlade och verifierade i Testrapport 4.
 
-**Framgångar** Projektet känns nu mer som en riktig editor. Att användaren nu kan kombinera text, visuella filter, ljud och scenövergångar stärker kärnflödet. Det tydliggör appens syfte: att skapa en redigerad video och inte bara visa en statisk mall.
+Insikter från arbetet under iteration 8:
 
-**Utmaningar** Ansvarsfördelningen i gränssnittet var komplex. När filter, ljud, video, övergångar, textöverlägg och effekter samlas i samma vy, växer koordineringslogiken snabbt. Lösningen blev att bryta ut mer ansvar till `useEditorController` och flytta ren logik till domänfiler, vilket gjorde koden lättare att läsa, testa och bygga vidare på.
-
-**Lärdomar** AI-genererad kod kräver fortsatt strikt granskning. Även om koden ser ut att fungera kan den bryta mot projektets standard. Det bekräftade behovet av att konsekvent använda JSDoc för exporterade funktioner och viktig logik.
+* **Framgångar:** Appen har gått från en statisk mallvisare till en riktig videoredigerare. Möjligheten att nu kunna kombinera text, filter, ljud och scenövergångar knyter ihop kärnflödet och tydliggör appens syfte.
+* **Utmaningar:** Ansvarsfördelningen i gränssnittet var komplex. När filter, ljud, video, övergångar, textöverlägg och effekter samlas i samma vy, växer koordineringslogiken snabbt. Lösningen blev att lyfta ut ansvaret till `useEditorController` och dedikerade domänfiler, vilket gav en mer lättläst och testbar kodbas.
+* **Lärdomar:** AI-genererad kod kräver rigorös granskning för att inte bryta mot projektets kodstandard. Det bekräftar vikten av att konsekvent använda JSDoc för all exporterad kärnlogik och att tillämpa testning på flera nivåer enligt tystpyramiden.
 
 ## Fokus under iterationen
 
 Målet med iterationen var att kombinera ny funktionalitet med en förbättrad kodstruktur. Fokus låg på fyra huvudområden:
 
-1. Göra editorn mer komplett genom avancerade ljudkontroller.
-2. Tydliggöra scenflödet med hjälp av övergångar mellan scener.
-3. Förbättra kodbasens testbarhet genom strategisk refaktorering.
-4. Dokumentera testningen mer systematiskt i linje med kursens fokus på automatiserad testning.
+1. Möjliggöra visuell anpassning av specifika scener genom filter
+2. Göra editorn mer komplett genom avancerade ljudkontroller.
+3. Tydliggöra scenflödet med hjälp av övergångar mellan scener.
+4. Förbättra kodbasens testbarhet genom strategisk refaktorering.
+5. Dokumentera testningen mer systematiskt i linje med kursens fokus på automatiserad testning.
 
 ## Genomfört arbete
 
-**Notering kring planering och prioritering:** Den här veckan valde jag att prioritera implementationsarbetet för att kunna stänga så många issues som möjligt och därmed komma närmare en stabil MVP med all kärnfunktionalitet på plats. Eftersom jag lade lite mindre tid än planerat förra veckan, valde jag att lägga till 4 extra timmar i min ursprungliga planering för att hinna ikapp.
+**Notering kring planering och prioritering:** Denna vecka prioriterades implementationsarbetet för att stänga issues och närma mig en stabil MVP med all kärnfunktionalitet. Eftersom jag arbetade mindre än planerat förra veckan, utökades veckans planering med 4 extra timmar för att hinna ikapp.
 
-Nedan följer en sammanställning av veckans genomförda arbete, uppdelat per kategori med tillhörande tidsestimat och faktiskt nedlagd tid:
+Nedan sammanfattas veckans genomförda arbete per kategori, med tillhörande tidsestimat och faktiskt nedlagd tid:
 
 <table>
 <tr>
@@ -124,37 +126,38 @@ Alla kopplade testfall passerade utan anmärkning. Nedan visas strukturen och ti
 
 ```mermaid
 graph LR
-    F7["<b>Feature #7</b><br/>Estimat: 6h<br/>Faktisk: 5h (-1h)"] --> TC67[TC-F1 #67]
-    F7 --> TC68[TC-F2 #68]
-    F7 --> TC69[TC-F3 #69]
-    F7 --> TC70[TC-F4 #70]
+    F7["<b>Feature 
+```
 
-    F8["<b>Feature #8</b><br/>Estimat: 8h<br/>Faktisk: 7h (-1h)"] --> TC71[TC-A1 #71]
-    F8 --> TC72[TC-A2 #72]
-    F8 --> TC73[TC-A3 #73]
-    F8 --> TC74[TC-A4 #74]
+#7\</b\>\<br/\>Estimat: 6h\<br/\>Faktisk: 5h (-1h)"\] --\> TC67\[TC-F1 #67\] F7 --\> TC68\[TC-F2 #68\] F7 --\> TC69\[TC-F3 #69\] F7 --\> TC70\[TC-F4 #70\]
 
-    F78["<b>Feature #78</b><br/>Estimat: 2h<br/>Faktisk: 2h (0h)"] --> TC75[TC-R1 #75]
-    F78 --> TC76[TC-R2 #76]
-    F78 --> TC77[TC-R3 #77]
+```
+F8\["\<b\>Feature #8\</b\>\<br/\>Estimat: 8h\<br/\>Faktisk: 7h (-1h)"\] --\> TC71\[TC-A1 #71\]
+F8 --\> TC72\[TC-A2 #72\]
+F8 --\> TC73\[TC-A3 #73\]
+F8 --\> TC74\[TC-A4 #74\]
 
-    F79["<b>Feature #79</b><br/>Estimat: 2h<br/>Faktisk: 50min (-1h 10min)"] --> TC80[TC-R4 #80]
-    F79 --> TC81[TC-R5 #81]
+F78\["\<b\>Feature #78\</b\>\<br/\>Estimat: 2h\<br/\>Faktisk: 2h (0h)"\] --\> TC75\[TC-R1 #75\]
+F78 --\> TC76\[TC-R2 #76\]
+F78 --\> TC77\[TC-R3 #77\]
 
-    F82["<b>Feature #82</b><br/>Estimat: 45min<br/>Faktisk: 1h 20min (+35min)"] --> TC83[TC-R6 #83]
-    F82 --> TC84[TC-R7 #84]
+F79\["\<b\>Feature #79\</b\>\<br/\>Estimat: 2h\<br/\>Faktisk: 50min (-1h 10min)"\] --\> TC80\[TC-R4 #80\]
+F79 --\> TC81\[TC-R5 #81\]
 
-    F11["<b>Feature #11</b><br/>Estimat: 5h<br/>Faktisk: 6h 24min (+1h 24min)"] --> TC85[TC-T1 #85]
-    F11 --> TC86[TC-T2 #86]
-    F11 --> TC87[TC-T3 #87]
-    F11 --> TC88[TC-T4 #88]
+F82\["\<b\>Feature #82\</b\>\<br/\>Estimat: 45min\<br/\>Faktisk: 1h 20min (+35min)"\] --\> TC83\[TC-R6 #83\]
+F82 --\> TC84\[TC-R7 #84\]
 
-    style F7 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F8 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F78 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F79 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F82 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
+F11\["\<b\>Feature #11\</b\>\<br/\>Estimat: 5h\<br/\>Faktisk: 6h 24min (+1h 24min)"\] --\> TC85\[TC-T1 #85\]
+F11 --\> TC86\[TC-T2 #86\]
+F11 --\> TC87\[TC-T3 #87\]
+F11 --\> TC88\[TC-T4 #88\]
+
+style F7 fill:#f5f5f5,stroke:#333,stroke-width:2px
+style F8 fill:#f5f5f5,stroke:#333,stroke-width:2px
+style F78 fill:#f5f5f5,stroke:#333,stroke-width:2px
+style F79 fill:#f5f5f5,stroke:#333,stroke-width:2px
+style F82 fill:#f5f5f5,stroke:#333,stroke-width:2px
+style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
 ```
 
 ### Tidsanalys
