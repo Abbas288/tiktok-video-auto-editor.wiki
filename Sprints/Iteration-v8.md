@@ -111,7 +111,7 @@ Vecka 8 fokuserade på automatiserad testning och testnivåer.. Genom att separe
 * **Enhetstester:** Implementerades för att verifiera domänlagrets logik (parser, volym, mallredigering och effekter) frikopplad från gränssnittet.
 * **Komponenttester:** Användes i presentationslagret för att isolerat verifiera gränssnittskomponenter via
 
-   (t.ex. `AudioPanel` och `Timeline`) via `@testing-library/react-native`.
+  (t.ex. `AudioPanel` och `Timeline`) via `@testing-library/react-native`.
 * **Integrationstester:** Utvecklades för att säkra dataflödet genom att testa samspelet mellan tillståndshanteraren (Zustand), domänlogik och lokal persistens.
 * **Manuella systemtester:** Genomfördes för att validera hela applikationskedjan och kritiska användarflöden (som tidslinjesynk och filter) ur ett slutanvändarperspektiv.
 
@@ -119,49 +119,47 @@ Detta etablerade en stark automatiserad grund i testpyramidens lägre och meller
 
 ## Koppling till Testrapport 4
 
-Testrapport 4 utgör den primära verifieringskällan för denna iteration. Den omfattar testfall #71 till #88, teststrategi, spårbarhetsmatris samt det samlade resultatet från verifieringen via `npm run verify`. All testning täckte tre huvudområden:
+Testrapport 4 utgör den primära verifieringskällan för denna iteration. Den omfattar flertal testfall, teststrategi, spårbarhet samt resultatet från verifieringen via `npm run verify`. All testning täckte fyra huvudområden:
 
-1. Ljudkontroller, synk, mute och persistens (#8).
-2. Regressionsmätning efter refaktoreringar (#78, #79, #82).
-3. Val, ändring, persistens och förhandsvisning av scenövergångar (#11).
+1. **Scenfilter:** Anpassning av ljusstyrka, kontrast och zoomfokus (#7).
+2. **Ljudkontroller:** Synk, mute och persistens för originalljud och musik (#8).
+3. **Regressionsmätning:** Validering av kärnfunktionalitet efter refaktoreringar (#78, #79, #82).
+4. **Scenövergångar:** Val, ändring, persistens och förhandsvisning av Cut, Fade och Slide (#11).
 
 Alla kopplade testfall passerade utan anmärkning. Nedan visas strukturen och tidsrelationerna för de testade modulerna:
 
-```mermaid
 graph LR
-    F7["<b>Feature 
-```
+    F7["<b>Feature #7</b><br/>Estimat: 6h<br/>Faktisk: 5h (-1h)"] --> TC67[TC-F1 #67]
+    F7 --> TC68[TC-F2 #68]
+    F7 --> TC69[TC-F3 #69]
+    F7 --> TC70[TC-F4 #70]
 
-#7\</b\>\<br/\>Estimat: 6h\<br/\>Faktisk: 5h (-1h)"\] --\> TC67\[TC-F1 #67\] F7 --\> TC68\[TC-F2 #68\] F7 --\> TC69\[TC-F3 #69\] F7 --\> TC70\[TC-F4 #70\]
+    F8["<b>Feature #8</b><br/>Estimat: 8h<br/>Faktisk: 7h (-1h)"] --> TC71[TC-A1 #71]
+    F8 --> TC72[TC-A2 #72]
+    F8 --> TC73[TC-A3 #73]
+    F8 --> TC74[TC-A4 #74]
 
-```
-F8\["\<b\>Feature #8\</b\>\<br/\>Estimat: 8h\<br/\>Faktisk: 7h (-1h)"\] --\> TC71\[TC-A1 #71\]
-F8 --\> TC72\[TC-A2 #72\]
-F8 --\> TC73\[TC-A3 #73\]
-F8 --\> TC74\[TC-A4 #74\]
+    F78["<b>Feature #78</b><br/>Estimat: 2h<br/>Faktisk: 2h (0h)"] --> TC75[TC-R1 #75]
+    F78 --> TC76[TC-R2 #76]
+    F78 --> TC77[TC-R3 #77]
 
-F78\["\<b\>Feature #78\</b\>\<br/\>Estimat: 2h\<br/\>Faktisk: 2h (0h)"\] --\> TC75\[TC-R1 #75\]
-F78 --\> TC76\[TC-R2 #76\]
-F78 --\> TC77\[TC-R3 #77\]
+    F79["<b>Feature #79</b><br/>Estimat: 2h<br/>Faktisk: 50min (-1h 10min)"] --> TC80[TC-R4 #80]
+    F79 --> TC81[TC-R5 #81]
 
-F79\["\<b\>Feature #79\</b\>\<br/\>Estimat: 2h\<br/\>Faktisk: 50min (-1h 10min)"\] --\> TC80\[TC-R4 #80\]
-F79 --\> TC81\[TC-R5 #81\]
+    F82["<b>Feature #82</b><br/>Estimat: 45min<br/>Faktisk: 1h 20min (+35min)"] --> TC83[TC-R6 #83]
+    F82 --> TC84[TC-R7 #84]
 
-F82\["\<b\>Feature #82\</b\>\<br/\>Estimat: 45min\<br/\>Faktisk: 1h 20min (+35min)"\] --\> TC83\[TC-R6 #83\]
-F82 --\> TC84\[TC-R7 #84\]
+    F11["<b>Feature #11</b><br/>Estimat: 5h<br/>Faktisk: 6h 24min (+1h 24min)"] --> TC85[TC-T1 #85]
+    F11 --> TC86[TC-T2 #86]
+    F11 --> TC87[TC-T3 #87]
+    F11 --> TC88[TC-T4 #88]
 
-F11\["\<b\>Feature #11\</b\>\<br/\>Estimat: 5h\<br/\>Faktisk: 6h 24min (+1h 24min)"\] --\> TC85\[TC-T1 #85\]
-F11 --\> TC86\[TC-T2 #86\]
-F11 --\> TC87\[TC-T3 #87\]
-F11 --\> TC88\[TC-T4 #88\]
-
-style F7 fill:#f5f5f5,stroke:#333,stroke-width:2px
-style F8 fill:#f5f5f5,stroke:#333,stroke-width:2px
-style F78 fill:#f5f5f5,stroke:#333,stroke-width:2px
-style F79 fill:#f5f5f5,stroke:#333,stroke-width:2px
-style F82 fill:#f5f5f5,stroke:#333,stroke-width:2px
-style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
-```
+    style F7 fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style F8 fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style F78 fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style F79 fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style F82 fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
 
 ### Tidsanalys
 
@@ -235,3 +233,4 @@ Fokus under den sista sprinten ligger på att göra MVP:n komplett, vältestad o
 7. Dokumentera kända buggar och arkitektoniska begränsningar transparent.
 8. Slutställa risklistan, testspecifikationen och slutrapporten.
 9. Förbereda inför slutpresentation och systemdemo.
+```
