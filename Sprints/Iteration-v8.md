@@ -180,16 +180,15 @@ De största tekniska utmaningarna var:
 
 GitLab har använts för hantering av issues, testfall, merge requests (MR) och wiki-dokumentation. I stället för labels har projektet förlitat sig på prefix i ämnesraderna (t.ex. USER STORY, SYSTEM, REFACTOR). Detta har gett god sökbarhet och struktur för ett enmansprojekt. Men ett label-system kan självklart introduceras om/när teamet expanderar.
 
-## **Kvarstående risker**
+## Kvarstående risker inför sista sprinten
 
-| Risk | Påverkan | Åtgärd inför sista sprinten | Status |
-|------|----------|-----------------------------|--------|
-| Compile och export saknas | Hög | Prioritera compile-payload, API-anrop till compile-server och hantering av färdig video-URL. | Hög |
-| Ingen automatiserad systemtestning | Medel | Säkra minst ett komplett manuellt systemtest samt ett enklare automatiserat smoke-test om tid medges. | Medel |
-| Native mobilmiljö ej sluttestad | Medel | Verifiera centrala användarflöden i Expo Go på en fysisk enhet inför slutdemot. | Medel |
-| Skillnader mellan mockdata och Template-JSON | Medel | Testapplikationen mot en fullskalig, realistisk produktionsmall och dokumentera eventuella begränsningar. | Medel |
-| AI-kod skapar falsk trygghet | Medel | Behåll strikt krav på JSDoc för kärnfunktionalitet, eliminera inline-kommentarer och kör verifieringsskript före commit. | Medel |
-| Scope creep i slutfasen | Hög | Frys ny funktionalitet; prioritera strikt kompilering, export, QA och slutrapport. | Hög |
+| Risk | Sannolikhet | Konsekvens | Förebyggande åtgärd | Prioritet |
+|------|-------------|------------|---------------------|-----------|
+| Compile och export hinner inte färdigställas | 4 | 5 | Prioritera compile-payload, API-anrop till compile-server och hantering av färdig video-URL. | Hög |
+| Scope creep i slutfasen | 4 | 5 | Frys ny funktionalitet och fokusera på compile, export, QA och slutrapport. | Hög |
+| Native mobilmiljö är inte sluttestad | 4 | 3 | Testa centrala flöden i Expo Go på fysisk enhet inför slutdemo. Om tiden ej tillåter, kan webbversionen fungera som MVP. | Medelhög |
+| Mockdata skiljer sig från realistisk Template-JSON | 2 | 4 | Testa appen mot en fullskalig produktionsmall och dokumentera kända begränsningar. | Medel |
+| AI-genererad kod skapar falsk trygghet | 2 | 4 | Behåll strikt verifiering före commit, tydlig JSDoc för kärnlogik och rensa bort onödiga inline-kommentarer. | Medel |
 
 ## **Framåtblick inför sista sprinten**
 
