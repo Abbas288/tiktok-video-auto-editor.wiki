@@ -96,13 +96,13 @@ Nedan sammanfattas veckans genomförda arbete per kategori, med tillhörande tid
 
 ## Kort beskrivning av arbetet
 
-I början av iterationen slutfördes föregående sprints dokumentation och stängning av öppna trådar. Därefter påbörjades utvecklingen av ljudfunktionen. Målet var att ge användaren full kontroll över både originalljud och bakgrundsmusik för att undvika att musiken överröstar tal. Denna konfiguration integrerades även i utkastlagringen (persistens) så att inställningarna bevaras när projektet återöppnas.
+Iterationen inleddes med att slutföra dokumentation och åtgärda restpunkter från föregående sprint. Därefter genomfördes arbetet i följande huvudsteg:
 
-Efter implementationen av ljudhanteringen bröts logik för volymberäkningar, malluppdateringar och utkastlogik ut till avgränsade hjälpfunktioner i domänlagret för att öka enhetstestbarheten.
-
-Nästa steg var en omfattande refaktorering av editorns koordineringslogik. Editor-skärmen hade ackumulerat för stort ansvar (projektladdning, tidslinje, aktiv scen, textöverlägg, effekter, ljud och övergångar). Genom att introducera `useEditorController` renodlades skärmen till att enbart hantera rendering.
-
-Avslutningsvis implementerades scenövergångar (Cut, Fade, Slide). Användaren kan nu välja övergång, se valet representerat i tidslinjen, ändra det, spara det i utkastet samt förhandsvisa effekten direkt i videospelaren (videostage).
+* **Scenfilter och zoom:** Ett nytt verktyg implementerades för att låta användaren anpassa enskilda scener oberoende av varandra med kontroller för ljusstyrka, kontrast och zoomfokus.
+* **Ljudkontroller och persistens:** Ljudfunktionen utvecklades för att ge användaren full kontroll över både originalljud och bakgrundsmusik, så att musiken inte överröstar talet. Inställningarna integrerades i utkastlagringen så att de bevaras när projektet öppnas igen.
+* **Utbrytning av domänlogik:** Logik för volymberäkningar, malluppdateringar samt utkastlogik bröts ut till avgränsade hjälpfunktioner i domänlagret för att förbättra enhetstestningen.
+* **Refaktorering av koordineringslogik:** Editor-skärmen hade samlat på sig för stort ansvar (projektladdning, tidslinje, aktiv scen, textöverlägg, effekter, ljud och övergångar). Genom att introducera `useEditorController` renodlades skärmen till att enbart hantera rendering.
+* **Scenövergångar:** Avslutningsvis implementerades övergångarna Cut, Fade och Slide. Användaren kan nu välja övergång, se valet i tidslinjen, ändra det, spara i utkastet samt förhandsvisa effekten direkt i videospelaren.
 
 ## Koppling till kursmaterial vecka 8
 
