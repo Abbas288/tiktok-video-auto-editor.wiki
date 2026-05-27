@@ -128,69 +128,53 @@ Testrapport 4 utgör den primära verifieringskällan för denna iteration. Den 
 
 Alla kopplade testfall passerade utan anmärkning. Nedan visas strukturen och tidsrelationerna för de testade modulerna:
 
-graph LR
-    F7["<b>Feature #7</b><br/>Estimat: 6h<br/>Faktisk: 5h (-1h)"] --> TC67[TC-F1 #67]
-    F7 --> TC68[TC-F2 #68]
-    F7 --> TC69[TC-F3 #69]
-    F7 --> TC70[TC-F4 #70]
-
-    F8["<b>Feature #8</b><br/>Estimat: 8h<br/>Faktisk: 7h (-1h)"] --> TC71[TC-A1 #71]
-    F8 --> TC72[TC-A2 #72]
-    F8 --> TC73[TC-A3 #73]
-    F8 --> TC74[TC-A4 #74]
-
-    F78["<b>Feature #78</b><br/>Estimat: 2h<br/>Faktisk: 2h (0h)"] --> TC75[TC-R1 #75]
-    F78 --> TC76[TC-R2 #76]
-    F78 --> TC77[TC-R3 #77]
-
-    F79["<b>Feature #79</b><br/>Estimat: 2h<br/>Faktisk: 50min (-1h 10min)"] --> TC80[TC-R4 #80]
-    F79 --> TC81[TC-R5 #81]
-
-    F82["<b>Feature #82</b><br/>Estimat: 45min<br/>Faktisk: 1h 20min (+35min)"] --> TC83[TC-R6 #83]
-    F82 --> TC84[TC-R7 #84]
-
-    F11["<b>Feature #11</b><br/>Estimat: 5h<br/>Faktisk: 6h 24min (+1h 24min)"] --> TC85[TC-T1 #85]
-    F11 --> TC86[TC-T2 #86]
-    F11 --> TC87[TC-T3 #87]
-    F11 --> TC88[TC-T4 #88]
-
-    style F7 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F8 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F78 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F79 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F82 fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style F11 fill:#f5f5f5,stroke:#333,stroke-width:2px
+| Feature / Refactor | Beskrivning | Estimat | Faktisk tid | Diff | Testfall |
+|--------------------|-------------|---------|-------------|------|----------|
+| Feature #7 | Scenfilter & Zoom | 6h | 5h | \-1h | TC-F1–F4 |
+| Feature #8 | Ljudkontroller | 8h | 7h | \-1h | TC-A1–A4 |
+| Refactor #78 | Editor controller | 2h | 2h | 0h | TC-R1–R3 |
+| Refactor #79 | Draft merge | 2h | 50m | \-1h 10m | TC-R4–R5 |
+| Refactor #82 | Panel structure | 45m | 1h 20m | +35m | TC-R6–R7 |
+| Feature #11 | Scenövergångar | 5h | 6h 24m | +1h 24m | TC-T1–T4 |
 
 ### Tidsanalys
 
-Tidsuppskattningarna blev relativt träffsäkra för de flesta issues då jag fick hjälp av ai att göra en tidsestimat baserat på den tiden det tog mig att genomföra tidigare issues. Feature #7 och #8 blev båda 1 timme snabbare än planerat, vilket tyder på att arbetet med scene effects och ljudkontroller hade tydliga ramar. #78 landade exakt på estimatet och #79 gick snabbare eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteende.
+AI användes för att uppskatta tiden utifrån hur lång tid tidigare issues hade tagit. Estimaten blev oftast träffsäkra.
 
-De tydligaste avvikelserna var #82 och #11. #82 tog 35 minuter längre eftersom standardisering av paneler krävde extra regressionstestning. Issue tog 1 timme och 24 minuter längre eftersom övergångar inte bara var ett UI-val i tidslinjen, utan även behövde förhandsvisning, persistens och verifiering runt scenbyten.
+Feature #7 och #8 blev båda klara 1 timme snabbare än planerat. Det visar att arbetet med scene effects och ljudkontroller var tydligt avgränsat.
+
+Issue #78 tog exakt så lång tid som planerat. Issue #79 gick snabbare än väntat eftersom refaktoreringen främst handlade om att flytta befintlig logik utan att ändra beteendet.
+
+De största avvikelserna var #82 och #11. Issue #82 tog 35 minuter längre än planerat eftersom standardiseringen av paneler krävde extra regressionstestning.
+
+Issue #11 tog 1 timme och 24 minuter längre tid än planerat. Orsaken var att övergångar inte bara var ett UI-val i tidslinjen, utan även behövde fungera i förhandsvisning, sparas korrekt och verifieras vid scenbyten.
 
 ## **Problem och lösningar**
 
-* **Synkronisering mellan video och bakgrundsmusik:** Det räckte inte med simultan start. Musiken behövde hantera pauser, tidssökning (seek) och växlingar sömlöst. _Lösning:_ Musikstyrningen kapslades i en dedikerad hook där tillstånden för uppspelning, sökning och volym hölls strikt isolerade.
-* **Överskrivning av aktuell malldata vid utkastladdning:** Om ett utkast skapats från en äldre mallversion fanns risk att uppdaterade källor eller tider raderades. _Lösning:_ En kontrollerad merge-logik implementerades för att säkert kombinera källmallen med användarens specifika ändringar.
-* **Monolitiskt ansvar i Editor-skärmen:** Komponenten växte okontrollerat på grund av samlad koordineringslogik. _Lösning:_ Logiken flyttades till en anpassad controller-hook (useEditorController), vilket separerade tillståndshantering från rendering.
-* **Hackig förhandsvisning av Fade-övergångar:** Att hantera Fade via en sekundär videospelare skapade visuella mjukvaruglitchar. _Lösning:_ Fade gjordes om till en ren overlay-effekt i gränssnittet, medan Slide-övergången behöll den dämpade förhandsvisningsspelaren för att simulera rörelse.
+De största tekniska utmaningarna var:
+
+1. **Synk mellan video och musik:** Musiken behövde följa uppspelning, paus och seek. Detta löstes med en separat hook för musikstyrning.
+2. **Säker laddning av utkast:** Äldre utkast fick inte skriva över uppdaterad malldata. Detta löstes med kontrollerad merge-logik.
+3. **För mycket logik i Editor-skärmen:** Editor-komponenten blev för stor. Logiken flyttades till useEditorController.
+4. **Hackig Fade-preview:** Fade gav visuella glitchar. Lösningen blev att visa Fade som en overlay-effekt.
 
 ## **Vad gick bra?**
 
-* **Spårbarhet och acceptanskriterier:** Kärnfunktionerna byggdes vidare med stark koppling mellan acceptanskriterier och testfall, vilket gjorde definitionen av "done" väldigt tydlig.
-* **Praktisk tillämpning av testteori:** Kursens teorimaterial integrerades direkt i projektet genom ett ökat antal enhetstester och komponenttester framför manuella ad hoc-tester.
-* **Strukturell refaktorering:** Kodens ansvarsfördelning förbättrades avsevärt mellan ljud, mallredigering, controllerlogik och panelgränssnitt.
+* **Spårbarhet och acceptanskriterier:** Kärnfunktionerna byggdes vidare med stark koppling mellan acceptanskriterier och testfall, vilket gjorde definitionen av "done" tydligare.
+* **Praktisk tillämpning av testteori:** Kursens teorimaterial integrerades direkt i projektet genom ett ökat antal enhetstester och komponenttester framför manuella tester.
+* **Strukturell refaktorering:** Kodens ansvarsfördelning förbättrades mellan ljud, mallredigering, controllerlogik och panelgränssnitt.
 
 ## **Vad gick mindre bra?**
 
 * **Komplexa tidsberoenden:** Integrationen av ljud, video, övergångar och textlager tog längre tid än beräknat på grund av subtila timingproblem och asynkrona beteenden.
-* **Frånvaro av automatiserad systemtestning:** Trots god enhetstestäckning saknas fortfarande ett heltäckande, automatiserat end-to-end-test för hela användarflödet.
-* **Tidskrävande AI-granskning:** Kvalitetskontroll av AI-genererade kodförslag krävde mycket tid för att säkerställa att projektets arkitektur, JSDoc-krav och kodstandarder efterlevdes.
+* **Tidskrävande AI-granskning:** QA av AI-genererade kodförslag kräver en del tid för att säkerställa att projektets arkitektur, dokumentation och kodstandarder efterlevdes.
 
 ## **Vad tar jag med mig?**
 
-* **Struktur ger testbarhet:** Genom att bryta ut logik till små, rena funktioner blir testerna deterministiska och enkla att skriva. UI-bundet tillstånd ökar behovet av tidskrävande manuella tester.
-* **Regressionstestning är ett krav:** Refaktorering som syftar till oförändrat beteende kräver ett stabilt skyddsnät av tester för att verifiera att inga dolda buggar introduceras.
-* **Förbättrad tidsestimering:** Tidiga underskattningar (t.ex. kring issues #1, #2, #3) har ersatts av more realistiska beräkningar där kravanalys, testfallsskrivande, kodgranskning och versionshantering inkluderas. Detta syns tydligt i #79 och #82 där estimaten matchade verkligheten väl.
+* **Struktur ger testbarhet:** Genom att bryta ut logik till små, rena funktioner blir det lättare att skriva tester.
+* **Regressionstestning är ett krav:** Refaktorering som syftar till oförändrat beteende kräver många tester för att verifiera att inga dolda buggar introduceras.
+* **Förbättrad tidsestimering:** Tidiga underskattningar har ersatts av mer realistiska beräkningar där kravanalys, testfallsskrivande, kodgranskning och versionshantering inkluderas. Detta syns tydligt i #79 och #82 där estimaten var nära den faktiska tiden som nedlades.
+* **Frånvaro av automatiserad systemtestning:** Trots god enhetstestäckning saknas ett automatiserat end-to-end-test för hela användarflödet. Om tiden tillåter ska Playwright eller liknande paket installeras för detta. 
 
 ## **Arbetsprocess och GitLab**
 
@@ -233,4 +217,3 @@ Fokus under den sista sprinten ligger på att göra MVP:n komplett, vältestad o
 7. Dokumentera kända buggar och arkitektoniska begränsningar transparent.
 8. Slutställa risklistan, testspecifikationen och slutrapporten.
 9. Förbereda inför slutpresentation och systemdemo.
-```
