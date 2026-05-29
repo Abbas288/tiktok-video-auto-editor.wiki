@@ -35,27 +35,27 @@ Den största begränsningen är att gröna enhetstester inte bevisar att hela ap
 
 ## Testresultat
 
-| Test | Testfall, 'Issue-parent' | Resultat | Kommentar |
-|------|--------------------------|----------|-----------|
-| **TC-F1** Ändra ljusstyrka, kontrast och zoom för vald scen | #67, #7 | Pass | Ljusstyrka, kontrast och zoom kunde ändras och inzoomningen fokuserade på vald position. |
-| **TC-F2** Filter påverkar endast vald scen | #68, #7 | Pass | Filtereffekterna syntes under den valda scenen och påverkade inte andra scener. |
-| **TC-F3** Filterändringar sparas som utkast | #69, #7 | Pass | Sparade filterändringar återställdes korrekt när utkastet laddades. |
-| **TC-F4** Reset återställer scenens filter | #70, #7 | Pass | Scenen återgick till standardutseendet med återställd ljusstyrka, kontrast och zoom. |
-| **TC-A1** Bakgrundsmusik följer videons uppspelning | #71, #8 | Pass | Bakgrundsmusiken spelades parallellt med videon, följde seek och pausades tillsammans med huvudvideon. |
-| **TC-A2** Justera och tysta ljudkällor via editorn | #72, #8 | Pass | Originalljud och bakgrundsmusik kunde justeras separat. 0 procent tystade vald ljudkälla. |
-| **TC-A3** Volyminställningar sparas i utkast | #73, #8 | Pass | Valda volymnivåer fanns kvar när projektet öppnades igen. |
-| **TC-A4** Mute-knapp för varje ljudkälla | #74, #8 | Pass | Mute påverkade bara rätt ljudkälla och kunde återställas till hörbar nivå. |
-| **TC-R1** Volymvärden efter refaktorering | #75, #78 | Pass | Automatiska tester verifierade volymklampning, stegning och mute. |
-| **TC-R2** Malländringar utan mutation | #76, #78 | Pass | Malländringar bevarades utan att annan data ändrades oväntat. |
-| **TC-R3** Utkast kombineras med aktuell mall | #77, #78 | Pass | Utkast kunde laddas utan att viktig information från den aktuella mallen försvann. |
-| **TC-R4** Editorflödet efter refaktorering | #80, #79 | Pass | Projekt kunde öppnas, scenval fungerade och aktiv scen följde videons tid. |
-| **TC-R5** Editorverktyg efter refaktorering | #81, #79 | Pass | Text, scene effects, reset och ljudkontroller fungerade som tidigare. |
-| **TC-R6** Editorpaneler efter standardisering | #83, #82 | Pass | Panelerna visades i rätt läge och fungerade utan avvikelse. |
-| **TC-R7** Kontrollrader och knappar efter standardisering | #84, #82 | Pass | Volym, mute och scene effects uppdaterades korrekt. |
-| **TC-T1** Välja övergång mellan scener | #85, #11 | Pass | Övergångsval kunde öppnas från tidslinjen och Fade kunde väljas. |
-| **TC-T2** Ändra vald övergång | #86, #11 | Pass | Fade, Slide och Cut kunde bytas utan att övriga editorverktyg påverkades. |
-| **TC-T3** Övergångar sparas i utkast | #87, #11 | Pass | Vald övergång fanns kvar när samma projekt öppnades igen. |
-| **TC-T4** Övergång förhandsvisas i editorn | #88, #11 | Pass | Fade, Slide och Cut visades enligt förväntan runt scenbytet. |
+| Test | Test→Parent | Resultat | Kommentar |
+|------|-------------|----------|-----------|
+| **TC-F1** Ändra ljusstyrka, kontrast och zoom för vald scen | #67 → #7 | Pass | Ljusstyrka, kontrast och zoom kunde ändras och inzoomningen fokuserade på vald position. |
+| **TC-F2** Filter påverkar endast vald scen | #68 → #7 | Pass | Filtereffekterna syntes under den valda scenen och påverkade inte andra scener. |
+| **TC-F3** Filterändringar sparas som utkast | #69 → #7 | Pass | Sparade filterändringar återställdes korrekt när utkastet laddades. |
+| **TC-F4** Reset återställer scenens filter | #70 → #7 | Pass | Scenen återgick till standardutseendet med återställd ljusstyrka, kontrast och zoom. |
+| **TC-A1** Bakgrundsmusik följer videons uppspelning | #71 → #8 | Pass | Bakgrundsmusiken spelades parallellt med videon, följde seek och pausades tillsammans med huvudvideon. |
+| **TC-A2** Justera och tysta ljudkällor via editorn | #72 → #8 | Pass | Originalljud och bakgrundsmusik kunde justeras separat. 0 procent tystade vald ljudkälla. |
+| **TC-A3** Volyminställningar sparas i utkast | #73 → #8 | Pass | Valda volymnivåer fanns kvar när projektet öppnades igen. |
+| **TC-A4** Mute-knapp för varje ljudkälla | #74 → #8 | Pass | Mute påverkade bara rätt ljudkälla och kunde återställas till hörbar nivå. |
+| **TC-R1** Volymvärden efter refaktorering | #75 → #78 | Pass | Automatiska tester verifierade volymklampning, stegning och mute. |
+| **TC-R2** Malländringar utan mutation | #76 → #78 | Pass | Malländringar bevarades utan att annan data ändrades oväntat. |
+| **TC-R3** Utkast kombineras med aktuell mall | #77 → #78 | Pass | Utkast kunde laddas utan att viktig information från den aktuella mallen försvann. |
+| **TC-R4** Editorflödet efter refaktorering | #80 → #79 | Pass | Projekt kunde öppnas, scenval fungerade och aktiv scen följde videons tid. |
+| **TC-R5** Editorverktyg efter refaktorering | #81 → #79 | Pass | Text, scene effects, reset och ljudkontroller fungerade som tidigare. |
+| **TC-R6** Editorpaneler efter standardisering | #83 → #82 | Pass | Panelerna visades i rätt läge och fungerade utan avvikelse. |
+| **TC-R7** Kontrollrader och knappar efter standardisering | #84 → #82 | Pass | Volym, mute och scene effects uppdaterades korrekt. |
+| **TC-T1** Välja övergång mellan scener | #85 → #11 | Pass | Övergångsval kunde öppnas från tidslinjen och Fade kunde väljas. |
+| **TC-T2** Ändra vald övergång | #86 → #11 | Pass | Fade, Slide och Cut kunde bytas utan att övriga editorverktyg påverkades. |
+| **TC-T3** Övergångar sparas i utkast | #87 → #11 | Pass | Vald övergång fanns kvar när samma projekt öppnades igen. |
+| **TC-T4** Övergång förhandsvisas i editorn | #88 → #11 | Pass | Fade, Slide och Cut visades enligt förväntan runt scenbytet. |
 | **Automatisk verifiering** | Flera | Pass | npm run verify användes som samlad kvalitetskontroll för lint, TypeScript och Jest. |
 
 ## Manuella testfall
