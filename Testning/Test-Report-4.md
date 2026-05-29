@@ -29,7 +29,7 @@ Testningen följde samma huvudprincip som tidigare iterationer: varje feature sk
 | Komponenttestning | Testar React Native-komponenter med kontrollerade props. | AudioPanel, Timeline, TransitionPickerPanel och TransitionPreviewLayer. |
 | Regressionstestning | Kontrollerar att refaktorering inte ändrar befintligt beteende. | Editorflöde, textöverlägg, scene effects, ljudpanel och kontrollrader. |
 | Manuell systemtestning | Testar användarflödet i appen från ett användarperspektiv. | Öppna projekt, spela video, ändra ljud, välja övergång, ändra scenfilter, lämna editorn och öppna igen. |
-| Automatiserat systemtest | Inte färdigt ännu. | Planeras för sista sprinten när compile- och exportflödet ska testas mer. |
+| Automatiserat systemtest | Inte färdigt ännu. | Om tiden tillåter, planeras detta inför sista sprinten när compile- och exportflödet ska testas mer. |
 
 Den största begränsningen är att gröna enhetstester inte bevisar att hela appen fungerar på riktig mobilhårdvara. Därför kompletterades de automatiserade testerna med manuell testning av editorns kärnfunktioner.
 
@@ -82,7 +82,7 @@ Följande områden täcks av automatiska tester i den nuvarande kodbasen:
 
 Alla automatiska tester passerade. Testkörningen brukar ligga mellan 3 och 5 sekunder.
 
-## Spårbarhet och tidsavvikelse
+## Spårbarhet
 
 Diagrammet nedan visar hur de manuella testfallen är kopplade till respektive feature eller refaktorering.
 
