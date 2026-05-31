@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Age / background | 34, driver ett mindre café och sköter enklare marknadsföring själv. |
-| Goal | Skapa korta TikTok-anpassade videos utan att lära sig avancerad videoredigering. |
-| Frustration | Hon har råmaterial men saknar tid, trendkänsla och teknisk kunskap för att klippa rätt. |
-| Uses the app to | Importera en template, lägga in egna scenklipp, granska resultatet och exportera en färdig video. |
+| Age / background | 34, driver ett mindre café och sköter enkel marknadsföring själv. |
+| Goal | Skapa TikTok-anpassade videos snabbt utan avancerad redigeringskunskap. |
+| Frustration | Hon har bra råmaterial men saknar tid, trendkänsla och klippvana. |
+| Uses the app to | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
 
 ## Wireframes
 
-Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande implementation och kan ersättas med screenshots från Expo Web eller mobiltest senare.
+Wireframes visar MVP:ns huvudvyer. De kan ersättas med screenshots från Expo Web eller mobil senare.
 
 ### Project overview
 
@@ -28,12 +28,12 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 | Add JSON template                                |
 |--------------------------------------------------|
 | Projects                                  count  |
-| [Project card]  title, scenes, actions           |
+| [Project card] title, scenes, actions            |
 |   Open   Rename   Delete                         |
 +--------------------------------------------------+
 ```
 
-**Syfte:** Startsidan ska fungera som projektöversikt, inte bara importvy.
+**Syfte:** Startsidan ska vara projektöversikt, inte bara importvy.
 
 ### Template guide
 
@@ -60,7 +60,7 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 +--------------------------------------------------+
 ```
 
-**Syfte:** Ge användaren snabb förståelse utan att fylla startsidan med text.
+**Syfte:** Hjälpa användaren förstå templates utan att överbelasta startsidan.
 
 ### Editor
 
@@ -82,7 +82,7 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 +--------------------------------------------------+
 ```
 
-**Syfte:** Användaren ska förstå vilken scen som redigeras och vad som saknas innan preview/compile.
+**Syfte:** Användaren ska se vilken scen som redigeras och vad som saknas.
 
 ### Export
 
@@ -96,7 +96,7 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 +--------------------------------------------------+
 ```
 
-**Syfte:** Export ska ha kort status och tydlig skillnad mellan save/download och open.
+**Syfte:** Export ska ha kort status och tydliga actions.
 
 ## User flows
 
@@ -107,7 +107,7 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 3. User väljer **Add JSON template**.
 4. Systemet validerar filen.
 5. Giltig template visas som projekt.
-6. Ogiltig template ger felmeddelande utan krasch.
+6. Ogiltig template ger fel utan krasch.
 
 ### UF-2: Förstå template
 
@@ -115,7 +115,7 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 2. User trycker på **Guide**.
 3. Systemet visar kort template-förklaring och AI-prompt.
 4. User kan kopiera prompten.
-5. User kan gå tillbaka till projektöversikten.
+5. User går tillbaka till projektöversikten.
 
 ### UF-3: Lägg till scenklipp
 
@@ -123,23 +123,23 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 2. User väljer en scen.
 3. User väljer egen MP4-fil.
 4. Systemet kontrollerar längd.
-5. För kort video nekas med tydligt fel.
+5. För kort video nekas.
 6. För lång video kräver trimintervall.
 7. Godkänt klipp kopplas till rätt scen.
 
-### UF-4: Redigera och förhandsgranska
+### UF-4: Redigera och preview
 
 1. User lägger till godkända klipp för alla scener.
 2. Preview låses upp.
-3. User granskar scenflöde, text, effects, transitions och audio.
-4. User justerar värden i editor-panelerna.
-5. Systemet uppdaterar preview och EditSession.
+3. User granskar scener, text, effects, transitions och audio.
+4. User justerar värden i panelerna.
+5. Systemet uppdaterar EditSession.
 
 ### UF-5: Compile och export
 
 1. User trycker på **Compile**.
 2. Appen skickar compile-payload till compile-servern.
-3. Servern renderar MP4 med FFmpeg där läget stödjer det.
+3. Servern renderar MP4 där FFmpeg-läge stödjer det.
 4. Appen visar färdig output.
 5. User kan spara/ladda ner eller öppna videon.
 
@@ -147,9 +147,9 @@ Wireframes nedan beskriver de viktigaste vyerna i MVP:n. De bygger på nuvarande
 
 1. User öppnar projektöversikten.
 2. User öppnar actions för ett projekt.
-3. User kan öppna, byta namn eller ta bort projektet.
+3. User kan öppna, byta namn eller ta bort projekt.
 4. Delete kräver bekräftelse.
-5. Fel visas tydligt utan att appen kraschar.
+5. Fel visas utan krasch.
 
 ## Flow diagram
 
@@ -182,24 +182,29 @@ flowchart TD
 
 | Decision | Why |
 |---|---|
-| Mobile-first layout | Målgruppen ska kunna arbeta snabbt med egna videoklipp på mobil. |
-| Project overview as start page | Startsidan ska ge kontroll över projekt, inte bara import. |
-| Separate template guide | Förklarande text hålls borta från huvudflödet men finns nära när den behövs. |
-| Scene-first editing | Template-JSON bygger på scener, därför ska användaren också tänka i scener. |
+| Mobile-first layout | Målgruppen skapar och granskar videoklipp snabbt. |
+| Project overview as start page | Användaren ska hantera projekt, inte leta efter importflödet. |
+| Separate template guide | Hjälptext finns nära men stör inte huvudflödet. |
+| Scene-first editing | Template-JSON och redigering bygger på scener. |
 | Locked preview until all scene videos are approved | Användaren ska inte förväxla saknat material med riktig preview. |
-| Short scene cards | Bara description, duration och status visas för att undvika textbrus. |
+| Short scene cards | Description, duration och status räcker i MVP:n. |
 | Inline feedback | Fel visas nära handlingen som orsakade felet. |
-| Compact export panel | Export ska visa status och actions utan upprepad text. |
-| Save/Download and Open separated | Spara/ladda ner och öppna är olika intentioner och ska bete sig olika. |
-| No separate preview route | Riktig preview sker i editorn via VideoStage. Extra preview-route gav inget användarvärde. |
-| Icon buttons with labels | Ikoner gör UI:t snabbare att skanna, labels minskar missförstånd. |
+| Compact export panel | Export ska visa status och actions utan upprepning. |
+| Save/Download and Open separated | Spara/ladda ner och öppna är olika intentioner. |
+| No separate preview route | Riktig preview sker i editorn via VideoStage. |
+| Icon buttons with labels | Ikoner ger snabb scanning, labels minskar missförstånd. |
 | Dark editor UI | Passar videoarbete och gör previewytan tydligare. |
 
 ## UX risks and follow-up
 
 | Risk | Planned handling |
 |---|---|
-| För mycket text i UI | Fortsätt korta labels och flytta hjälptext till guide. |
-| Video-preview skiljer sig från renderad output | Dokumentera begränsningen och förbättra matchning iterativt. |
-| Scene selection kan bli svår i större templates | Lägg till bättre progress/status om antalet scener växer. |
-| Web och mobil beter sig olika vid media/export | Testa båda miljöerna och skriv tydliga fallback-meddelanden. |
+| För mycket text i UI | Korta labels och flytta hjälptext till Guide. |
+| Preview skiljer sig från renderad video | Dokumentera begränsning och förbättra iterativt. |
+| Större templates kan bli svåra att överblicka | Lägg till tydligare progress/status vid behov. |
+| Web och mobil beter sig olika vid media/export | Testa båda miljöerna och visa tydlig fallback. |
+| AI-genererade templates kan vara otydliga | Validera JSON och visa begripliga importfel. |
+
+## Scope note
+
+MVP:n analyserar inte TikTok-videon i mobilappen. Appen använder Template-JSON som redan finns, låter användaren lägga in egna scenklipp och skickar redigeringsdata vidare till compile-servern.
