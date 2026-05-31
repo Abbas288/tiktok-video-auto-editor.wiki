@@ -68,3 +68,7 @@ Arkitekturen är medvetet uppdelad för att stödja testbarhet och spårbarhet:
 - Infrastructure kan mockas i tester.
 - Compile-servern kan testas separat med Vitest.
 - Krav, issues och testfall kan kopplas till konkreta flöden.
+
+## Sammanfattning
+
+Målet med den här arkitekturen är att hålla systemet rent och förutsägbart. Genom att separera appen, AI:n och renderingsmotorn löser vi MVP-kraven effektivt. Resultatet är en kodbas som är lätt att testa, uppdelad i lager och enkel att bygga vidare på.
