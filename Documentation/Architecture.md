@@ -1,5 +1,6 @@
-# Arkitektur
-
+---
+title: Arkitektur
+---
 ## Systemöversikt
 
 LeTrend Mobile är en template-baserad videoredigeringsapp där en upstream AI/API analyserar en TikTok-referens och skapar en Template-JSON. Mobilappen importerar och validerar templaten, låter användaren lägga in egna scenklipp, visar preview/timeline och skapar en compile-payload. Compile-servern tar emot payload och media, renderar video med FFmpeg och returnerar en MP4 som appen kan öppna, ladda ner eller spara.
