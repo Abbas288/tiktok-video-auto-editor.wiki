@@ -1,19 +1,17 @@
-# Design
-
 ## User personas
 
 **Persona: Sara**
 
-| Field | Value |
-|---|---|
-| Age / background | 34, driver ett mindre café och sköter enkel marknadsföring själv. |
-| Goal | Skapa TikTok-anpassade videos snabbt utan avancerad redigeringskunskap. |
+| Fält | Värde |
+|------|-------|
+| Ålder / Bakgrund | 34 år / driver ett mindre café och sköter marknadsföring själv. |
+| Mål | Skapa TikTok-anpassade videos snabbt utan avancerad redigeringskunskap. |
 | Frustration | Hon har bra råmaterial men saknar tid, trendkänsla och klippvana. |
-| Uses the app to | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
+| Använder appen för att... | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
 
 ## Wireframes
 
-Wireframes visar MVP:ns huvudvyer. De kan ersättas med screenshots från Expo Web eller mobil senare.
+Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå hur allt hänger ihop på den specifika sidan.
 
 ### Project overview
 
@@ -151,7 +149,7 @@ Wireframes visar MVP:ns huvudvyer. De kan ersättas med screenshots från Expo W
 4. Delete kräver bekräftelse.
 5. Fel visas utan krasch.
 
-## Flow diagram
+## Flödesschema
 
 ```mermaid
 flowchart TD
@@ -178,10 +176,10 @@ flowchart TD
   P --> Q[Save / Download / Open]
 ```
 
-## Design decisions
+## Designbeslut
 
-| Decision | Why |
-|---|---|
+| Beslut | Varför |
+|--------|--------|
 | Mobile-first layout | Målgruppen skapar och granskar videoklipp snabbt. |
 | Project overview as start page | Användaren ska hantera projekt, inte leta efter importflödet. |
 | Separate template guide | Hjälptext finns nära men stör inte huvudflödet. |
@@ -195,16 +193,16 @@ flowchart TD
 | Icon buttons with labels | Ikoner ger snabb scanning, labels minskar missförstånd. |
 | Dark editor UI | Passar videoarbete och gör previewytan tydligare. |
 
-## UX risks and follow-up
+## UX-risker och uppföljning
 
-| Risk | Planned handling |
-|---|---|
+| Risk | Planerad hantering |
+|------|--------------------|
 | För mycket text i UI | Korta labels och flytta hjälptext till Guide. |
 | Preview skiljer sig från renderad video | Dokumentera begränsning och förbättra iterativt. |
 | Större templates kan bli svåra att överblicka | Lägg till tydligare progress/status vid behov. |
 | Web och mobil beter sig olika vid media/export | Testa båda miljöerna och visa tydlig fallback. |
 | AI-genererade templates kan vara otydliga | Validera JSON och visa begripliga importfel. |
 
-## Scope note
+## Avgränsning (Scope)
 
-MVP:n analyserar inte TikTok-videon i mobilappen. Appen använder Template-JSON som redan finns, låter användaren lägga in egna scenklipp och skickar redigeringsdata vidare till compile-servern.
+**Observera:** MVP:n analyserar _inte_ TikTok-videon inuti mobilappen. Appen använder en redan genererad Template-JSON, låter användaren lägga in egna scenklipp och skickar sedan all redigeringsdata vidare till compile-servern för rendering.
