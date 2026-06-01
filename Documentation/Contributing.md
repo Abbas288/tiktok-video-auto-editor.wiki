@@ -5,6 +5,8 @@
 ```bash
 git clone <repo-url>
 cd my-1dv613-project
+git switch main
+git pull
 ```
 
 Install dependencies:
@@ -29,12 +31,16 @@ Run the app:
 
 ```bash
 cd tiktok-video-editor-app
-npm start
+npm run web
 ```
 
-For mobile testing: 
+For mobile testing:
 
-Download Expo Go on your phone and scan the QR to test the app live on your phone 
+```bash
+npm run android
+# or
+npm run ios
+```
 
 ## Environment variables
 
@@ -43,13 +49,13 @@ Never commit `.env`, API keys or local secrets.
 ### App
 
 | Variable | Description |
-|----------|-------------|
+|---|---|
 | `EXPO_PUBLIC_COMPILE_SERVER_URL` | URL to the compile server, e.g. `http://localhost:3030`. |
 
 ### Compile server
 
 | Variable | Description |
-|----------|-------------|
+|---|---|
 | `PORT` | Server port. Default: `3030`. |
 | `COMPILE_PUBLIC_BASE_URL` | Public base URL used when returning compiled video links. |
 | `COMPILE_RENDERER` | `ffmpeg` for real rendering, `placeholder` for fast smoke testing. |
@@ -89,14 +95,14 @@ Never commit `.env`, API keys or local secrets.
 ## Coding style
 
 | Area | Convention |
-|------|------------|
-| Language | TypeScript |
-| App framework | Expo + React Native + Expo Router |
-| Backend | Node.js + Express + TypeScript |
-| State | Zustand for editor session state |
-| Tests | Jest in the app, Vitest in compile-server |
-| Linting | ESLint |
-| Formatting | Prettier |
+|---|---|
+| Language | TypeScript. |
+| App framework | Expo + React Native + Expo Router. |
+| Backend | Node.js + Express + TypeScript. |
+| State | Zustand for editor session state. |
+| Tests | Jest in the app, Vitest in compile-server. |
+| Linting | ESLint. |
+| Formatting | Prettier. |
 
 ### Code rules
 
@@ -127,7 +133,7 @@ git switch -c <issue-number>-short-name
 ```
 
 | Branch | Purpose |
-|--------|---------|
+|---|---|
 | `main` | Stable code only. |
 | `<issue-number>-short-name` | One branch per issue. |
 
@@ -205,7 +211,6 @@ Every development issue should have an estimate:
 
 ```text
 /estimate 2h
-
 ```
 
 Log time as work happens:
@@ -213,7 +218,6 @@ Log time as work happens:
 ```text
 Implemented import validation and updated tests.
 /spend 1h 30min
-
 ```
 
 For learning, lectures, reading and meetings, use one standing issue per iteration:
@@ -227,13 +231,11 @@ Examples:
 ```text
 Read Sommerville chapter 4.
 /spend 1h
-
 ```
 
 ```text
 Watched CI/CD lecture.
 /spend 45min
-
 ```
 
 ## Versioning
@@ -245,7 +247,7 @@ vMAJOR.MINOR.PATCH
 ```
 
 | Part | Meaning |
-|------|---------|
+|---|---|
 | MAJOR | Breaking changes. |
 | MINOR | New backwards-compatible features. |
 | PATCH | Bug fixes. |
