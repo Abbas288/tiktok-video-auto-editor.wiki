@@ -9,90 +9,33 @@
 | Frustration | Hon har bra råmaterial men saknar tid, trendkänsla och klippvana. |
 | Använder appen för att... | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
 
-## Wireframes
+## Gränssnitt
 
-Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå hur allt hänger ihop på den specifika sidan.
+Projektet har redan passerat ritbordsstadiet, vilket gör det onödigt att skapa wireframes i efterhand. Istället presenteras här skärmdumpar från projektets nuvarande form för att ge en verklighetstrogen bild av gränssnitt och flöde.
 
 ### Projektöversikt
 
-```text
-+--------------------------------------------------+
-| My Projects                                      |
-|--------------------------------------------------|
-| Projects                                         |
-| Create project   Copy AI prompt   Guide          |
-|--------------------------------------------------|
-| Create from template                             |
-| Add JSON template                                |
-|--------------------------------------------------|
-| Projects                                  count  |
-| [Project card] title, scenes, actions            |
-|   Open   Rename   Delete                         |
-+--------------------------------------------------+
-```
+![6d77668d-b167-4344-acc9-1ac4095f38c9.png](uploads/172ff726fb9df010268ee03746d95fe2/6d77668d-b167-4344-acc9-1ac4095f38c9.png){width=277 height=600}
 
-**Syfte:** Startsidan ska vara projektöversikt, inte bara importvy.
+**Syfte:** Startsidan ska vara en projektöversikt, inte en bara importvy.
 
 ### Template guide
 
-```text
-+--------------------------------------------------+
-| Back   Guide                                     |
-|--------------------------------------------------|
-| Template guide                                   |
-| What the JSON controls and what you add.         |
-|--------------------------------------------------|
-| What is included | What you add | How it works   |
-|--------------------------------------------------|
-| Flow                                             |
-| 1. Create/import template                        |
-| 2. Add one video per scene                       |
-| 3. Preview and adjust edits                      |
-| 4. Compile and export                            |
-|--------------------------------------------------|
-| AI prompt snippet                                |
-| Copy                                             |
-| BEGIN AI PROMPT                                  |
-| ...                                              |
-| END AI PROMPT                                    |
-+--------------------------------------------------+
-```
+![36e1fd9a-fcea-4552-ac9e-bdf063219649.png](uploads/92530d8a81eceaac499940e7393e2282/36e1fd9a-fcea-4552-ac9e-bdf063219649.png){width=277 height=600}
 
-**Syfte:** Hjälpa användaren förstå templates utan att överbelasta startsidan.
+![7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png](uploads/4d774024f100c34665b2cacd95789b6b/7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png){width=277 height=600}
+
+**Syfte:** Hjälpa användaren att förstå templates utan att överbelasta startsidan.
 
 ### Editor
 
-```text
-+--------------------------------------------------+
-| Back   Project title                             |
-|--------------------------------------------------|
-| Video preview / locked preview state             |
-|--------------------------------------------------|
-| Scene videos                                     |
-| [Scene 1] description, duration, status           |
-| [Scene 2] description, duration, status           |
-|--------------------------------------------------|
-| Selected scene panel                             |
-| Replace video   Remove video   Trim controls     |
-|--------------------------------------------------|
-| Editor panels                                    |
-| Text | Effects | Transitions | Audio | Export    |
-+--------------------------------------------------+
-```
+![c85791e4-7f5e-45e9-9368-599cbc38e86a.png](uploads/99d4e5a8cf190eabe5a01fbbb880816c/c85791e4-7f5e-45e9-9368-599cbc38e86a.png){width=277 height=600}
 
 **Syfte:** Användaren ska se vilken scen som redigeras och vad som saknas.
 
 ### Export
 
-```text
-+--------------------------------------------------+
-| Export                                           |
-| Compile                                          |
-|--------------------------------------------------|
-| Ready / error / progress                         |
-| Save or Download       Open                      |
-+--------------------------------------------------+
-```
+![image.png](uploads/410597852f4d8e715769aa601be4a649/image.png){width=268 height=477}
 
 **Syfte:** Export ska ha kort status och tydliga actions.
 
@@ -195,12 +138,15 @@ flowchart TD
 
 ## UX-risker och uppföljning
 
+## UX-risker och uppföljning
+
 | Risk | Planerad hantering efter kursens slut |
 |------|---------------------------------------|
 | Preview skiljer sig från renderad video | Dokumentera begränsning och förbättra iterativt. |
 | Större templates kan bli svåra att överblicka | Lägg till progress/status vid behov. |
 | Web och mobil beter sig olika vid media/export | Testa båda miljöerna och visa tydlig fallback. |
 | AI-genererade templates kan vara otydliga | Ge exakta och kopierbara importfel. På så sätt kan användaren fixa problemet manuellt eller använda felmeddelandet som en prompt för att låta AI:n generera en rättad JSON. |
+| Mobila skärmars utformning (notch och smal bredd) | Använda "safe areas" så att headern inte döljs bakom skärmens sensorpanel (notch). Justera layouten så att breda komponenter automatiskt bryts till egna rader på smala skärmar. |
 
 ## Scope
 
