@@ -110,7 +110,7 @@ sequenceDiagram
     Server->>Renderer: compileSession(payload, config)
 
     alt FFmpeg-rendering
-      Renderer->>Renderer: renderWithFfmpeg(payload)
+      Renderer->>Renderer: renderWithFfmpeg(payload, config, jobId)
       Renderer-->>Server: rendered MP4 URL
     else placeholder-läge
       Renderer-->>Server: source/placeholder URL
@@ -122,6 +122,22 @@ sequenceDiagram
     CompileCtrl-->>UI: Ready
   end
 ```
+
+Diagrammet visar compile-flödet från att användaren trycker Compile tills appen får tillbaka en färdig videoreferens.
+
+- `User` är användaren som startar exporten.
+- `Editor UI` är gränssnittet där Compile-knappen finns.
+- `useEditorCompileController` styr compile-flödet i appen.
+- `buildCompilePayload` omvandlar aktuell template till en ren payload som servern kan förstå.
+- `Compile-server /compile` representerar HTTP-anropet till backendens compile-endpoint.
+- `compileSession + renderer` representerar serverns compile-logik och valet mellan FFmpeg-rendering och placeholder-läge.
+- `Template state` är appens state där vald scen och färdig videoreferens uppdateras.
+- Första `alt`-blocket visar kontrollen före compile: om scenvideor saknas väljer appen första saknade scen och visar felmeddelande.
+- `else alla scener godkända` visar huvudflödet: payload byggs, skickas till servern och renderas eller returneras som placeholder.
+- Andra `alt`-blocket visar serverns renderer-val: `ffmpeg` ger en renderad MP4, medan placeholder-läge returnerar source/placeholder URL.
+- `ensureVideoReferenceAvailable(url)` kontrollerar att videoreferensen går att använda innan appen sparar den i state.
+- `updateCompiledVideo(url)` uppdaterar projektets färdiga videoreferens.
+- Diagrammet är förenklat medvetet. Det visar ansvar och dataflöde, inte varje internt FFmpeg-steg.
 
 Diagrammet visar compile-flödet på arkitekturnivå. Interna serversteg som scenklippning, subtitles, transitions, audio och muxning ligger samlade i `renderWithFfmpeg(payload)`, eftersom arkitektursidan ska visa ansvar och dataflöde, inte varje FFmpeg-steg.
 
