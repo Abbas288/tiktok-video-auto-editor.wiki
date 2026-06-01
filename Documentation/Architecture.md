@@ -7,6 +7,10 @@ LeTrend Mobile är en template-baserad videoredigeringsapp där en upstream AI/A
 
 ## Diagram
 
+Följande diagram kompletterar systemöversikten ovan. De visar de mest kritiska flödena i aktuell kodbas: scenvideo till projektstate och compile från `Template` till renderad MP4.
+
+### Flödesdiagram
+
 ```mermaid
 flowchart LR
   A[TikTok-reference] --> B[Upstream AI/API]
@@ -28,9 +32,6 @@ flowchart LR
   M[Supabase / GCS future external storage] -. templates / media .- C
   M -. media references .- D
 ```
-### Sekvens- och klassdiagram
-
-Följande diagram kompletterar systemöversikten ovan. De visar de mest kritiska flödena i aktuell kodbas: scenvideo till projektstate och compile från `Template` till renderad MP4.
 
 ### Sekvensdiagram: lägga till scenvideo
 
