@@ -63,7 +63,7 @@ Commita aldrig `.env`, API keys eller lokala secrets.
 | `COMPILE_FONT_FILE` | Frivillig typsnittsfil som används vid textrendering |
 | `COMPILE_CLEANUP_TEMP_FILES` | `true` tar bort temp-filer, `false` behåller dem för debugging |
 
-## Mappstruktur (Folder structure)
+## Mappstruktur
 
 ```text
 /
@@ -168,7 +168,7 @@ Regler:
 - Blanda inte orelaterade issues i en och samma branch.
 - Om arbetet påbörjas i fel branch, stanna upp och flytta ändringarna innan commit.
 
-## Commit-meddelanden (Commit messages)
+## Commit-meddelanden
 
 Skriv korta commit-meddelanden i imperativform. Inled alltid med ett konventionellt prefix som beskriver syftet med din commit:
 
@@ -207,13 +207,12 @@ git switch main
 git pull
 ```
 
-## Tidsregistrering (Time tracking)
+## Tidsloggning
 
 Varje utvecklings-issue ska ha ett estimat:
 
 ```text
 /estimate 2h
-
 
 ```
 
@@ -223,10 +222,9 @@ Logga tid allt eftersom arbetet sker.
 Implemented import validation and updated tests.
 /spend 1h 30min
 
-
 ```
 
-## Versionhantering (Versioning)
+## Versionhantering
 
 _(Notering: Kontinuerlig versionhantering glömdes tyvärr bort under projektets tidigare faser. Planen är dock att implementera detta under kursens slutspurten för att visa förståelse för hur det fungerar i praktiken.)_
 
