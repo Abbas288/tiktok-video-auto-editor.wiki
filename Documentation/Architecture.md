@@ -28,6 +28,257 @@ flowchart LR
   M[Supabase / GCS future external storage] -. templates / media .- C
   M -. media references .- D
 ```
+## Runtime- och typdiagram
+
+Följande diagram kompletterar systemöversikten ovan. De visar de mest kritiska flödena i aktuell kodbas: scenvideo till projektstate och compile från `Template` till renderad MP4.
+
+### Sekvensdiagram: lägga till scenvideo
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as Användare
+  participant UI as Editor UI
+  participant SceneCtrl as useSceneVideoController
+  participant AssetSvc as sceneVideoAssetService
+  participant UploadApi as Compile-server POST /assets/videos
+  participant TemplateState as Template state
+
+  User->>UI: Väljer video för en scen
+  UI->>SceneCtrl: handlePickSceneVideo(sceneId)
+  activate SceneCtrl
+  SceneCtrl->>AssetSvc: pickSceneVideoCandidate()
+  activate AssetSvc
+  AssetSvc-->>SceneCtrl: candidate eller null
+  deactivate AssetSvc
+
+  alt ingen video vald
+    SceneCtrl-->>UI: ingen ändring
+  else videon är för kort
+    SceneCtrl-->>UI: sceneVideoMessage
+  else videon behöver trimmas
+    SceneCtrl-->>UI: sceneVideoTrimDraft
+    User->>UI: Väljer trim-start
+    UI->>SceneCtrl: handleConfirmSceneVideoTrim(startSeconds)
+  else videon passar scenen
+    SceneCtrl->>SceneCtrl: createSceneVideoDecision(...)
+  end
+
+  SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
+  activate AssetSvc
+  AssetSvc->>UploadApi: multipart video upload
+  activate UploadApi
+  UploadApi-->>AssetSvc: assetUrl, fileName
+  deactivate UploadApi
+  AssetSvc-->>SceneCtrl: UploadedSceneVideo
+  deactivate AssetSvc
+
+  SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
+  SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
+  SceneCtrl->>SceneCtrl: resetFinishedOutput()
+  SceneCtrl-->>UI: Video approved.
+  deactivate SceneCtrl
+```
+
+### Sekvensdiagram: compile och rendering
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as Användare
+  participant UI as Editor UI
+  participant CompileCtrl as useEditorCompileController
+  participant Payload as buildCompilePayload
+  participant Client as compileService.compile
+  participant Http as POST /compile
+  participant Api as createApp
+  participant Parser as parseCompilePayload
+  participant Service as compileSession
+  participant Renderer as renderWithFfmpeg
+  participant FFmpeg as FFmpeg/FFprobe
+  participant State as Template state
+
+  User->>UI: Trycker Compile
+  UI->>CompileCtrl: handleCompileProject()
+  activate CompileCtrl
+  CompileCtrl->>CompileCtrl: getSceneVideoReadiness(scenes)
+
+  alt saknade scenvideor
+    CompileCtrl->>State: selectScene(firstMissingScene.id)
+    CompileCtrl-->>UI: Add videos for all scenes first.
+  else alla scener godkända
+    CompileCtrl->>Payload: buildCompilePayload(currentTemplate)
+    Payload-->>CompileCtrl: CompilePayload
+    CompileCtrl->>Client: compile(payload)
+    activate Client
+    Client->>Http: POST /compile
+    activate Http
+    Http->>Api: route handler
+    Api->>Parser: parseCompilePayload(request.body)
+    Parser-->>Api: validated CompilePayload
+    Api->>Service: compileSession(payload, config)
+    activate Service
+
+    alt renderer = ffmpeg
+      Service->>Renderer: renderWithFfmpeg(payload, config, jobId)
+      activate Renderer
+      Renderer->>Renderer: prepareSceneInputs(payload, jobDir)
+      Renderer->>Renderer: createSubtitleFiles(payload, jobDir)
+      loop varje scen
+        Renderer->>FFmpeg: renderSceneVideos(...)
+        FFmpeg-->>Renderer: scene-N.mp4
+      end
+      Renderer->>FFmpeg: composeSceneVideos(...)
+      FFmpeg-->>Renderer: composed-video.mp4
+      Renderer->>FFmpeg: renderAudioTrack(...)
+      FFmpeg-->>Renderer: source/music audio
+      Renderer->>FFmpeg: muxVideoAndAudio(...)
+      FFmpeg-->>Renderer: final MP4
+      Renderer-->>Service: compiledVideoUrl
+      deactivate Renderer
+    else renderer = placeholder
+      Service-->>Api: source/placeholder URL
+    end
+
+    deactivate Service
+    Api-->>Http: CompileResult
+    Http-->>Client: JSON response
+    deactivate Http
+    Client-->>CompileCtrl: CompileResult
+    deactivate Client
+    CompileCtrl->>CompileCtrl: ensureVideoReferenceAvailable(url)
+    CompileCtrl->>State: updateCompiledVideo(url)
+    CompileCtrl-->>UI: Ready
+  end
+
+  deactivate CompileCtrl
+```
+
+### Klassdiagram: Template och compile-payload
+
+```mermaid
+classDiagram
+  class Template {
+    +string id
+    +string title
+    +string sourceVideoUrl
+    +Orientation orientation
+    +number originalVolume
+    +string compiledVideoUrl
+    +Scene[] scenes
+    +Music music
+  }
+
+  class Scene {
+    +string id
+    +number orderIndex
+    +number startSeconds
+    +number durationSeconds
+    +string instruction
+    +TextOverlay[] textOverlays
+    +Effect[] effects
+  }
+
+  class TextOverlay {
+    +string id
+    +string text
+    +number positionX
+    +number positionY
+    +number fontSizePt
+    +string color
+    +TextOverlayLayout layout
+  }
+
+  class TextOverlayLayout {
+    +string anchor
+    +string textAlign
+    +number referenceWidth
+    +number referenceHeight
+    +number boxWidthRatio
+    +number maxLines
+    +string[] lines
+  }
+
+  class Effect {
+    +string type
+    +number intensity
+    +number value
+    +number positionX
+    +number positionY
+  }
+
+  class Transition {
+    +string type
+    +number durationSeconds
+    +string direction
+  }
+
+  class Music {
+    +string url
+    +number volume
+    +boolean beatSync
+  }
+
+  class SceneVideoSource {
+    +string type
+    +string localUri
+    +string uploadUrl
+    +string fileName
+    +number originalDurationSeconds
+    +number sourceStartSeconds
+    +number durationSeconds
+  }
+
+  class CompilePayload {
+    +string templateId
+    +string sourceVideoUrl
+    +Orientation orientation
+    +number originalVolume
+    +CompileScene[] scenes
+    +Music music
+  }
+
+  class CompileScene {
+    +string id
+    +number orderIndex
+    +number startSeconds
+    +number durationSeconds
+    +string instruction
+    +CompileTextOverlay[] textOverlays
+    +Effect[] effects
+  }
+
+  class CompileTextOverlay {
+    +TextOverlayLayout layout
+  }
+
+  class CompileSceneVideoSource {
+    +string url
+    +number sourceStartSeconds
+    +number durationSeconds
+  }
+
+  Template "1" *-- "0..*" Scene : scenes
+  Template "1" o-- "0..1" Music : music
+  Scene "1" o-- "0..1" Transition : transition
+  Scene "1" *-- "0..*" TextOverlay : textOverlays
+  Scene "1" *-- "0..*" Effect : effects
+  Scene "1" o-- "0..1" SceneVideoSource : videoSource
+  TextOverlay "1" o-- "0..1" TextOverlayLayout : layout
+
+  CompilePayload "1" *-- "1..*" CompileScene : scenes
+  CompilePayload "1" o-- "0..1" Music : music
+  CompileScene "1" *-- "0..*" CompileTextOverlay : textOverlays
+  CompileScene "1" *-- "0..*" Effect : effects
+  CompileScene "1" o-- "1" Transition : transition
+  CompileScene "1" o-- "0..1" CompileSceneVideoSource : videoSource
+  TextOverlay <|-- CompileTextOverlay
+  CompileTextOverlay "1" *-- "1" TextOverlayLayout : layout
+```
+
+### Diagramavgränsning
+
+Diagrammen visar aktuell MVP-kod, inte framtida Supabase/GCS-lagring. De visar inte varje React-komponent, eftersom arkitektursidan ska förklara kritiska data- och renderingsflöden, inte bli en komplett filkarta.
 
 ## Components
 
