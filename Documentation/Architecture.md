@@ -90,70 +90,40 @@ sequenceDiagram
   participant UI as Editor UI
   participant CompileCtrl as useEditorCompileController
   participant Payload as buildCompilePayload
-  participant Client as compileService.compile
-  participant Http as POST /compile
-  participant Api as createApp
-  participant Parser as parseCompilePayload
-  participant Service as compileSession
-  participant Renderer as renderWithFfmpeg
-  participant FFmpeg as FFmpeg/FFprobe
+  participant Server as Compile-server /compile
+  participant Renderer as compileSession + renderer
   participant State as Template state
 
   User->>UI: Trycker Compile
   UI->>CompileCtrl: handleCompileProject()
-  activate CompileCtrl
   CompileCtrl->>CompileCtrl: getSceneVideoReadiness(scenes)
 
   alt saknade scenvideor
     CompileCtrl->>State: selectScene(firstMissingScene.id)
-    CompileCtrl-->>UI: Add videos for all scenes first.
+    CompileCtrl-->>UI: Visa felmeddelande
   else alla scener godkända
     CompileCtrl->>Payload: buildCompilePayload(currentTemplate)
     Payload-->>CompileCtrl: CompilePayload
-    CompileCtrl->>Client: compile(payload)
-    activate Client
-    Client->>Http: POST /compile
-    activate Http
-    Http->>Api: route handler
-    Api->>Parser: parseCompilePayload(request.body)
-    Parser-->>Api: validated CompilePayload
-    Api->>Service: compileSession(payload, config)
-    activate Service
 
-    alt renderer = ffmpeg
-      Service->>Renderer: renderWithFfmpeg(payload, config, jobId)
-      activate Renderer
-      Renderer->>Renderer: prepareSceneInputs(payload, jobDir)
-      Renderer->>Renderer: createSubtitleFiles(payload, jobDir)
-      loop varje scen
-        Renderer->>FFmpeg: renderSceneVideos(...)
-        FFmpeg-->>Renderer: scene-N.mp4
-      end
-      Renderer->>FFmpeg: composeSceneVideos(...)
-      FFmpeg-->>Renderer: composed-video.mp4
-      Renderer->>FFmpeg: renderAudioTrack(...)
-      FFmpeg-->>Renderer: source/music audio
-      Renderer->>FFmpeg: muxVideoAndAudio(...)
-      FFmpeg-->>Renderer: final MP4
-      Renderer-->>Service: compiledVideoUrl
-      deactivate Renderer
-    else renderer = placeholder
-      Service-->>Api: source/placeholder URL
+    CompileCtrl->>Server: POST /compile
+    Server->>Server: parseCompilePayload(request.body)
+    Server->>Renderer: compileSession(payload, config)
+
+    alt FFmpeg-rendering
+      Renderer->>Renderer: renderWithFfmpeg(payload)
+      Renderer-->>Server: rendered MP4 URL
+    else placeholder-läge
+      Renderer-->>Server: source/placeholder URL
     end
 
-    deactivate Service
-    Api-->>Http: CompileResult
-    Http-->>Client: JSON response
-    deactivate Http
-    Client-->>CompileCtrl: CompileResult
-    deactivate Client
+    Server-->>CompileCtrl: CompileResult
     CompileCtrl->>CompileCtrl: ensureVideoReferenceAvailable(url)
     CompileCtrl->>State: updateCompiledVideo(url)
     CompileCtrl-->>UI: Ready
   end
-
-  deactivate CompileCtrl
 ```
+
+Diagrammet visar compile-flödet på arkitekturnivå. Interna serversteg som scenklippning, subtitles, transitions, audio och muxning ligger samlade i `renderWithFfmpeg(payload)`, eftersom arkitektursidan ska visa ansvar och dataflöde, inte varje FFmpeg-steg.
 
 ### Klassdiagram: Template och compile-payload
 
