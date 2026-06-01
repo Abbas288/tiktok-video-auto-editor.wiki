@@ -28,7 +28,7 @@ flowchart LR
   M[Supabase / GCS future external storage] -. templates / media .- C
   M -. media references .- D
 ```
-## Runtime- och typdiagram
+### Sekvens- och klassdiagram
 
 Följande diagram kompletterar systemöversikten ovan. De visar de mest kritiska flödena i aktuell kodbas: scenvideo till projektstate och compile från `Template` till renderad MP4.
 
