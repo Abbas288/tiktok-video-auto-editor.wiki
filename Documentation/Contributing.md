@@ -1,15 +1,11 @@
-# Development
-
-## Getting started
+## Komma igång
 
 ```bash
-git clone <repo-url>
+git clone git@gitlab.lnu.se:1dv613/student/af223qz/workspace/my-1dv613-project.git
 cd my-1dv613-project
-git switch main
-git pull
 ```
 
-Install dependencies:
+Installera beroenden (dependencies):
 
 ```bash
 cd tiktok-video-editor-app
@@ -19,7 +15,7 @@ cd ../compile-server
 npm install
 ```
 
-Run the compile server:
+Kör compile-servern:
 
 ```bash
 cd compile-server
@@ -27,157 +23,104 @@ cp .env.example .env
 npm run dev
 ```
 
-Run the app:
+Kör appen:
 
 ```bash
 cd tiktok-video-editor-app
 npm run web
 ```
 
-For mobile testing:
+**För mobiltestning (fysisk enhet):** Det finns flera sätt att testa appen, men den snabbaste och mest rekommenderade lösningen är via **Expo Go**:
 
-```bash
-npm run android
-# or
-npm run ios
-```
+1. Ladda ner appen **Expo Go** till din smartphone (finns för iOS och Android).
+2. Skanna QR-koden som visas i terminalen med din mobilkamera.
+3. Klicka på länken för att öppna projektet i Expo Go.
+4. Nu kan du se och interagera med appen direkt i din mobil.
 
-## Environment variables
+## Miljövariabler
 
-Never commit `.env`, API keys or local secrets.
+Commita aldrig `.env`, API keys eller lokala secrets.
 
 ### App
 
-| Variable | Description |
-|---|---|
-| `EXPO_PUBLIC_COMPILE_SERVER_URL` | URL to the compile server, e.g. `http://localhost:3030`. |
+| Variabel | Beskrivning |
+|----------|-------------|
+| `EXPO_PUBLIC_COMPILE_SERVER_URL` | URL till compile-servern, t.ex. `http://localhost:3030`. |
 
 ### Compile server
 
-| Variable | Description |
-|---|---|
-| `PORT` | Server port. Default: `3030`. |
-| `COMPILE_PUBLIC_BASE_URL` | Public base URL used when returning compiled video links. |
-| `COMPILE_RENDERER` | `ffmpeg` for real rendering, `placeholder` for fast smoke testing. |
-| `COMPILE_PLACEHOLDER_VIDEO_URL` | Optional placeholder video URL. |
-| `COMPILE_OUTPUT_DIR` | Folder for rendered videos. |
-| `COMPILE_TEMP_DIR` | Temporary render folder. |
-| `COMPILE_FFMPEG_PATH` | FFmpeg command/path. |
-| `COMPILE_FFPROBE_PATH` | FFprobe command/path. |
-| `COMPILE_RENDER_TIMEOUT_MS` | Render timeout in milliseconds. |
-| `COMPILE_FONT_FILE` | Optional font file used by text rendering. |
-| `COMPILE_CLEANUP_TEMP_FILES` | `true` removes temp files, `false` keeps them for debugging. |
+| Variabel | Beskrivning |
+|----------|-------------|
+| `PORT` | Serverport. default: `3030` |
+| `COMPILE_PUBLIC_BASE_URL` | Publik base-URL som används när kompilerade videolänkar returneras |
+| `COMPILE_RENDERER` | `ffmpeg` för riktig rendering, `placeholder` för snabb smoke testing |
+| `COMPILE_PLACEHOLDER_VIDEO_URL` | Frivillig URL för placeholder-video |
+| `COMPILE_OUTPUT_DIR` | Mapp för renderade videor |
+| `COMPILE_TEMP_DIR` | Temporär render-mapp |
+| `COMPILE_FFMPEG_PATH` | FFmpeg kommando/sökväg |
+| `COMPILE_FFPROBE_PATH` | FFprobe kommando/sökväg |
+| `COMPILE_RENDER_TIMEOUT_MS` | Render-timeout i millisekunder |
+| `COMPILE_FONT_FILE` | Frivillig typsnittsfil som används vid textrendering |
+| `COMPILE_CLEANUP_TEMP_FILES` | `true` tar bort temp-filer, `false` behåller dem för debugging |
 
-## Folder structure
+## Mappstruktur (Folder structure)
 
 ```text
 /
-├── tiktok-video-editor-app/     # Expo React Native app
-│   ├── app/                     # Expo Router routes
-│   ├── src/application/         # app controllers and use-cases
-│   ├── src/components/          # UI components
-│   ├── src/domain/              # pure domain logic
-│   ├── src/infrastructure/      # repository, file, media and API adapters
-│   ├── src/store/               # edit session state
-│   └── src/types/               # shared TypeScript types
+├── tiktok-video-editor-app/     # Expo React Native-app
+│   ├── app/                     # Expo Router-routes
+│   ├── src/application/         # app-controllers och use-cases
+│   ├── src/components/          # UI-komponenter
+│   ├── src/domain/              # ren domänlogik (pure domain logic)
+│   ├── src/infrastructure/      # repository-, fil-, media- och API-adaptrar
+│   ├── src/store/               # edit session-state
+│   └── src/types/               # delade TypeScript-typer
 │
-├── compile-server/              # Express/TypeScript render server
-│   ├── src/application/         # compile service and renderer logic
-│   ├── src/domain/              # payload schema and validation
-│   ├── src/http/                # Express app and routes
-│   └── src/config.ts            # runtime config
+├── compile-server/              # Express/TypeScript render-server
+│   ├── src/application/         # compile service och renderer-logik
+│   ├── src/domain/              # payload-schema och validering
+│   ├── src/http/                # Express-app och routes
+│   └── src/config.ts            # runtime-config
 │
-├── ai-context/                  # AI project context
-├── GEMINI.md                    # AI instructions for this repo
-└── .gitlab-ci.yml               # GitLab pipeline
+├── ai-context/                  # AI-projektkontext
+├── GEMINI.md                    # AI-instruktioner för detta repo
+└── .gitlab-ci.yml               # GitLab-pipeline
 ```
 
-## Coding style
+## Kodstil
 
-| Area | Convention |
-|---|---|
-| Language | TypeScript. |
-| App framework | Expo + React Native + Expo Router. |
-| Backend | Node.js + Express + TypeScript. |
-| State | Zustand for editor session state. |
-| Tests | Jest in the app, Vitest in compile-server. |
-| Linting | ESLint. |
-| Formatting | Prettier. |
+| Område | Konvention |
+|--------|------------|
+| Språk | TypeScript |
+| App-framework | Expo + React Native + Expo Router |
+| Backend | Node.js + Express + TypeScript |
+| State | Zustand för editor session-state |
+| Tester | Jest i appen, Vitest i compile-server |
+| Linting | ESLint |
+| Formatering | Prettier |
 
-### Code rules
+### Kodregler
 
-- Keep UI, application logic, domain logic and infrastructure separate.
-- Prefer small components and pure domain helpers.
-- Do not hide business logic inside UI components.
-- Preserve existing contracts unless the issue explicitly changes them.
-- No secrets in code, tests, screenshots or docs.
+- Håll UI, applikationslogik, domänlogik och infrastruktur separerade.
+- Föredra små komponenter och rena domänhjälpare (domain helpers).
+- Göm inte affärslogik inuti UI-komponenter.
+- Bevara befintliga kontrakt såvida inte issuet uttryckligen ändrar dem.
 
-## AI workflow
+  Inga secrets i kod, tester, skärmdumpar eller dokumentation.
 
-Use `GEMINI.md` and `ai-context/` before asking AI for code.
+## Arbetsflöde med AI
 
-AI output must be checked before merge:
+Använd `GEMINI.md` och `ai-context/` innan du ber AI om kod.
 
-- Does it follow the issue?
-- Does it preserve existing tests and contracts?
-- Does it fit the architecture?
-- Does `npm run verify` pass?
-- Is the code understandable enough to maintain?
+AI-output måste kontrolleras innan merge:
 
-## Branching
+- Följer den issuet (tänk mål, acceptanskriteri och scope som definieras i issuet)?
+- Bevarar den befintliga tester och kontrakt (contracts)?
+- Passar den in i arkitekturen?
+- Passerar `npm run verify`?
+- Är koden tillräckligt förståelig för att kunna underhållas?
 
-```bash
-git switch main
-git pull
-git switch -c <issue-number>-short-name
-```
-
-| Branch | Purpose |
-|---|---|
-| `main` | Stable code only. |
-| `<issue-number>-short-name` | One branch per issue. |
-
-Rules:
-
-- Never push directly to `main`.
-- Always branch from updated `main`.
-- Do not mix unrelated issues in one branch.
-- If work starts in the wrong branch, stop and move the changes before commit.
-
-## Commit messages
-
-Use short, descriptive messages:
-
-```bash
-feat: add template guide page
-fix: separate export download and open actions
-refactor: split project overview
-docs: update ai context
-```
-
-Prefer one clear purpose per commit.
-
-## Merging to main
-
-Before MR:
-
-- [ ] Issue exists and has estimate.
-- [ ] Code works locally.
-- [ ] Relevant manual test cases are checked.
-- [ ] App verification passes if app changed.
-- [ ] Compile-server verification passes if server changed.
-- [ ] No `.env`, secrets or local debug files committed.
-- [ ] MR description links issue and test cases.
-- [ ] Branch targets `main`.
-
-After MR is merged:
-
-```bash
-git switch main
-git pull
-```
-
-## Running tests
+## Köra automatiska tester
 
 App:
 
@@ -195,7 +138,7 @@ npm run lint:fix
 npm run verify
 ```
 
-Full local check when both changed:
+Fullständig lokal kontroll när båda har ändrats:
 
 ```bash
 cd tiktok-video-editor-app
@@ -205,60 +148,97 @@ cd ../compile-server
 npm run verify
 ```
 
-## Time tracking
+## Branching
 
-Every development issue should have an estimate:
+```bash
+git switch main
+git pull
+git switch -c <issue-number>-short-name
+```
+
+| Branch | Syfte |
+|--------|-------|
+| `main` | Endast stabil kod. |
+| `<issue-number>-short-name` | En s.k. 'feature' branch per issue. |
+
+Regler:
+
+- Pusha aldrig direkt till `main`.
+- Skapa alltid en branch från en uppdaterad `main`.
+- Blanda inte orelaterade issues i en och samma branch.
+- Om arbetet påbörjas i fel branch, stanna upp och flytta ändringarna innan commit.
+
+## Commit-meddelanden (Commit messages)
+
+Skriv korta commit-meddelanden i imperativform. Inled alltid med ett konventionellt prefix som beskriver syftet med din commit:
+
+```bash
+feat: add template guide page
+fix: separate export download and open actions
+refactor: split project overview
+docs: update ai context
+```
+
+Föredra ETT tydligt syfte per commit.
+
+## Merge till main
+
+Innan du kan skapa en MR (Merge Request) måste du pusha din branch:
+
+```bash
+git push -u origin HEAD
+```
+
+Innan din MR kan godkännas ska följande vara uppfyllt:
+
+- [ ] Issue finns och har ett estimat.
+- [ ] Koden fungerar lokalt.
+- [ ] Relevanta manuella testfall är kontrollerade.
+- [ ] App-verifiering passerar om appen har ändrats.
+- [ ] Compile-server-verifiering passerar om servern har ändrats.
+- [ ] Inga `.env`, hemligheter (secrets) eller lokala debug-filer är commitade.
+- [ ] MR-beskrivningen sammanfattar ändringarna samt länkar till och stänger issue och testfall.
+- [ ] Branchen har `main` som target.
+
+Efter att MR har blivit merged:
+
+```bash
+git switch main
+git pull
+```
+
+## Tidsregistrering (Time tracking)
+
+Varje utvecklings-issue ska ha ett estimat:
 
 ```text
 /estimate 2h
+
+
 ```
 
-Log time as work happens:
+Logga tid allt eftersom arbetet sker.
 
 ```text
 Implemented import validation and updated tests.
 /spend 1h 30min
+
+
 ```
 
-For learning, lectures, reading and meetings, use one standing issue per iteration:
+## Versionhantering (Versioning)
 
-```text
-Learning & overhead - Iteration N
-```
+_(Notering: Kontinuerlig versionhantering glömdes tyvärr bort under projektets tidigare faser. Planen är dock att implementera detta under kursens slutspurten för att visa förståelse för hur det fungerar i praktiken.)_
 
-Examples:
+Projektet använder [semantisk versionering](https://semver.org/) (SemVer) via Git-tags för att tydligt markera releaser och stabila milstolpar. Formatet som används är `vMAJOR.MINOR.PATCH`.
 
-```text
-Read Sommerville chapter 4.
-/spend 1h
-```
+| Del | Innebörd |
+|-----|----------|
+| **MAJOR** | Brytande ändringar (Breaking changes) – t.ex. när arkitekturen ändras i grunden eller ett API görs om. |
+| **MINOR** | Nya funktioner (Features) – när ny funktionalitet läggs till på ett bakåtkompatibelt sätt. |
+| **PATCH** | Buggfixar (Bug fixes) – mindre justeringar och patchar som inte påverkar befintlig funktionalitet. |
 
-```text
-Watched CI/CD lecture.
-/spend 45min
-```
-
-## Versioning
-
-Use semantic versioning with Git tags:
-
-```text
-vMAJOR.MINOR.PATCH
-```
-
-| Part | Meaning |
-|---|---|
-| MAJOR | Breaking changes. |
-| MINOR | New backwards-compatible features. |
-| PATCH | Bug fixes. |
-
-Check current version:
-
-```bash
-git describe --tags --dirty
-```
-
-Create a tag after an iteration deliverable is merged to `main`:
+**Skapa och pusha en ny version:** När en ny milstolpe är nådd och mergad till `main` skapas en tag:
 
 ```bash
 git switch main
@@ -267,15 +247,17 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-## Definition of done
+## Definition of Done
 
-A task is done when:
+En task anses vara klar när följande kriterier är uppfyllda:
 
-- [ ] The issue requirement is implemented.
-- [ ] Relevant automated tests pass.
-- [ ] Relevant manual test cases pass.
-- [ ] Code follows the architecture.
-- [ ] No unrelated refactor is mixed in.
-- [ ] Documentation is updated when needed.
-- [ ] MR is reviewed and merged.
-- [ ] Release tag exists when the iteration requires it.
+- [ ] Issue-kravet är fullständigt implementerat.
+- [ ] Relevanta automatiserade tester passerar.
+- [ ] Relevanta manuella testfall är godkända.
+- [ ] Koden följer projektets överenskomna arkitektur.
+- [ ] Ingen orelaterad refaktorering har blandats in i samma MR.
+- [ ] Dokumentationen är uppdaterad vid behov.
+- [ ] MR (Merge Request) är granskad och mergad till `main`.
+- [ ] Release-tag är skapad (om iterationen kräver det)\*.
+
+_\*Notering gällande release-taggar: Detta sista steg har utelämnats under projektets tidigare faser, men kommer att tillämpas strikt under kursens slutspurt för att praktiskt demonstrera förståelse för en fullständig och korrekt release-cykel._
