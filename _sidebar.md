@@ -45,6 +45,7 @@
 #### Delivery
 
 - [Demo](Demonstrationsfilm)
+- [Etik](Etik)
 - [Post Mortem](Post-Mortem)
 - [Slutrapport](Slutrapport)
 - [Överlämning - Extern kund](Överlämning-Extern-Kund)
