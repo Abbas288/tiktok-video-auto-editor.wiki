@@ -13,7 +13,7 @@
 
 Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå hur allt hänger ihop på den specifika sidan.
 
-### Project overview
+### Projektöversikt
 
 ```text
 +--------------------------------------------------+
@@ -96,30 +96,30 @@ Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå 
 
 **Syfte:** Export ska ha kort status och tydliga actions.
 
-## User flows
+## Användarflöden
 
 ### UF-1: Importera template
 
-1. User öppnar startsidan.
-2. User trycker på **Create project**.
-3. User väljer **Add JSON template**.
+1. Användaren öppnar startsidan.
+2. Användaren trycker på **Create project**.
+3. Användaren väljer **Add JSON template**.
 4. Systemet validerar filen.
 5. Giltig template visas som projekt.
 6. Ogiltig template ger fel utan krasch.
 
 ### UF-2: Förstå template
 
-1. User öppnar startsidan.
-2. User trycker på **Guide**.
+1. Användaren öppnar startsidan.
+2. Användaren trycker på **Guide**.
 3. Systemet visar kort template-förklaring och AI-prompt.
-4. User kan kopiera prompten.
-5. User går tillbaka till projektöversikten.
+4. Användaren kan kopiera prompten.
+5. Användaren går tillbaka till projektöversikten.
 
 ### UF-3: Lägg till scenklipp
 
-1. User öppnar ett projekt.
-2. User väljer en scen.
-3. User väljer egen MP4-fil.
+1. Användaren öppnar ett projekt.
+2. Användaren väljer en scen.
+3. Användaren väljer egen MP4-fil.
 4. Systemet kontrollerar längd.
 5. För kort video nekas.
 6. För lång video kräver trimintervall.
@@ -127,27 +127,27 @@ Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå 
 
 ### UF-4: Redigera och preview
 
-1. User lägger till godkända klipp för alla scener.
-2. Preview låses upp.
-3. User granskar scener, text, effects, transitions och audio.
+1. Användaren lägger till godkända klipp för alla scener.
+2. Förhandsgranskningen (preview) låses upp.
+3. Användaren granskar scener, text, effekter, övergångar och ljud.
 4. User justerar värden i panelerna.
-5. Systemet uppdaterar EditSession.
+5. Systemet uppdaterar `EditSession`.
 
 ### UF-5: Compile och export
 
-1. User trycker på **Compile**.
+1. Användaren trycker på **Compile**.
 2. Appen skickar compile-payload till compile-servern.
 3. Servern renderar MP4 där FFmpeg-läge stödjer det.
 4. Appen visar färdig output.
-5. User kan spara/ladda ner eller öppna videon.
+5. Användaren kan spara/ladda ner eller öppna videon.
 
 ### UF-6: Hantera projekt
 
-1. User öppnar projektöversikten.
-2. User öppnar actions för ett projekt.
-3. User kan öppna, byta namn eller ta bort projekt.
-4. Delete kräver bekräftelse.
-5. Fel visas utan krasch.
+1. Användaren öppnar projektöversikten.
+2. Användaren öppnar åtgärdsmenyn (actions) för ett projekt.
+3. Användaren kan öppna, byta namn eller ta bort projekt.
+4. **Delete** kräver bekräftelse.
+5. Eventuella fel hanteras snyggt utan krasch.
 
 ## Flödesschema
 
@@ -181,28 +181,31 @@ flowchart TD
 | Beslut | Varför |
 |--------|--------|
 | Mobile-first layout | Målgruppen skapar och granskar videoklipp snabbt. |
-| Project overview as start page | Användaren ska hantera projekt, inte leta efter importflödet. |
-| Separate template guide | Hjälptext finns nära men stör inte huvudflödet. |
-| Scene-first editing | Template-JSON och redigering bygger på scener. |
-| Locked preview until all scene videos are approved | Användaren ska inte förväxla saknat material med riktig preview. |
-| Short scene cards | Description, duration och status räcker i MVP:n. |
-| Inline feedback | Fel visas nära handlingen som orsakade felet. |
-| Compact export panel | Export ska visa status och actions utan upprepning. |
-| Save/Download and Open separated | Spara/ladda ner och öppna är olika intentioner. |
-| No separate preview route | Riktig preview sker i editorn via VideoStage. |
-| Icon buttons with labels | Ikoner ger snabb scanning, labels minskar missförstånd. |
-| Dark editor UI | Passar videoarbete och gör previewytan tydligare. |
+| Projektöversikt som startsida | Användaren ska hantera projekt, inte behöva leta efter importflödet. |
+| Separat template-guide | Hjälptext finns nära men stör inte huvudflödet. |
+| Scene-first redigering | Template-JSON och redigering bygger på scener. |
+| Låst preview tills alla scener är godkända | Användaren ska inte förväxla saknat material med riktig preview. |
+| Kompakta scenkort | Beskrivning, längd och status är tillräckliga för MVP:n. |
+| Inline-feedback | Fel visas nära handlingen som orsakade felet. |
+| Enkel och tydlig exportpanel | Export ska visa status och actions enkelt utan upprepning. |
+| Separera Spara/Ladda ner och Öppna | Spara eller öppna en fil representerar två olika användarintentioner (terminologi: spara på mobil, ladda ner i desktop) |
+| Ingen separat vy för förhandsgranskning efter redigering | Riktig preview sker i editorn via VideoStage. |
+| Ikonknappar med text (labels) | Ikoner ger snabb skanning, labels minskar missförstånd. |
+| Mörkt UI i redigeraren (Dark mode) | Passar videoarbete och framhäver previewytan. |
 
 ## UX-risker och uppföljning
 
-| Risk | Planerad hantering |
-|------|--------------------|
-| För mycket text i UI | Korta labels och flytta hjälptext till Guide. |
+| Risk | Planerad hantering efter kursens slut |
+|------|---------------------------------------|
 | Preview skiljer sig från renderad video | Dokumentera begränsning och förbättra iterativt. |
-| Större templates kan bli svåra att överblicka | Lägg till tydligare progress/status vid behov. |
+| Större templates kan bli svåra att överblicka | Lägg till progress/status vid behov. |
 | Web och mobil beter sig olika vid media/export | Testa båda miljöerna och visa tydlig fallback. |
-| AI-genererade templates kan vara otydliga | Validera JSON och visa begripliga importfel. |
+| AI-genererade templates kan vara otydliga | Ge exakta och kopierbara importfel. På så sätt kan användaren fixa problemet manuellt eller använda felmeddelandet som en prompt för att låta AI:n generera en rättad JSON. |
 
 ## Scope
 
 **Observera:** MVP:n analyserar _inte_ TikTok-videon inuti mobilappen. Appen använder en redan genererad Template-JSON, låter användaren lägga in egna scenklipp och skickar sedan all redigeringsdata vidare till compile-servern för rendering.
+
+## Avslutning
+
+Designen levererar ett målinriktat MVP-flöde som guidar oerfarna användare (som Sara) linjärt från mall till färdig video. Genom att rensa bort sidospår och enbart visa nödvändiga val i stunden (t.ex. genom att hålla förhandsgranskningen låst tills scenerna är godkända) undviks kognitiv överbelastning helt.
