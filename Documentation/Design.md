@@ -153,27 +153,27 @@ Wireframes visar MVP:ns huvudvyer på ett översiktligt sätt för att förstå 
 
 ```mermaid
 flowchart TD
-  A[Project overview] --> B[Import JSON template]
-  A --> C[Template guide]
-  A --> D[Open project]
+  A[Projektöversikt] --> B[Importera JSON-mall]
+  A --> C[Mallguide]
+  A --> D[Öppna projekt]
 
-  B --> E{Valid template?}
-  E -->|No| F[Show import error]
-  E -->|Yes| D
+  B --> E{Giltig mall?}
+  E -->|Nej| F[Visa importfel]
+  E -->|Ja| D
 
-  D --> G[Scene video checklist]
-  G --> H[Select scene video]
-  H --> I{Video long enough?}
-  I -->|No| J[Show duration error]
-  I -->|Yes| K{Needs trim?}
-  K -->|Yes| L[Choose trim interval]
-  K -->|No| M[Approve scene video]
+  D --> G[Checklista för scenvideor]
+  G --> H[Välj scenvideo]
+  H --> I{Tillräckligt lång?}
+  I -->|Nej| J[Visa fel för längd]
+  I -->|Ja| K{Behöver trimmas?}
+  K -->|Ja| L[Välj trimningsintervall]
+  K -->|Nej| M[Godkänn scenvideo]
   L --> M
-  M --> N{All scenes approved?}
-  N -->|No| G
-  N -->|Yes| O[Preview and edit]
-  O --> P[Compile]
-  P --> Q[Save / Download / Open]
+  M --> N{Alla scener godkända?}
+  N -->|Nej| G
+  N -->|Ja| O[Förhandsgranska och redigera]
+  O --> P[Kompilera]
+  P --> Q[Spara / Ladda ner / Öppna]
 ```
 
 ## Designbeslut
@@ -203,6 +203,6 @@ flowchart TD
 | Web och mobil beter sig olika vid media/export | Testa båda miljöerna och visa tydlig fallback. |
 | AI-genererade templates kan vara otydliga | Validera JSON och visa begripliga importfel. |
 
-## Avgränsning (Scope)
+## Scope
 
 **Observera:** MVP:n analyserar _inte_ TikTok-videon inuti mobilappen. Appen använder en redan genererad Template-JSON, låter användaren lägga in egna scenklipp och skickar sedan all redigeringsdata vidare till compile-servern för rendering.
