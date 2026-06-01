@@ -54,32 +54,60 @@ sequenceDiagram
   deactivate AssetSvc
 
   alt ingen video vald
-    SceneCtrl-->>UI: ingen ändring
+    SceneCtrl-->>UI: Ingen ändring
   else videon är för kort
-    SceneCtrl-->>UI: sceneVideoMessage
+    SceneCtrl-->>UI: Visa felmeddelande
   else videon behöver trimmas
     SceneCtrl-->>UI: sceneVideoTrimDraft
     User->>UI: Väljer trim-start
     UI->>SceneCtrl: handleConfirmSceneVideoTrim(startSeconds)
+    SceneCtrl->>SceneCtrl: clampSceneVideoStart(startSeconds)
+    SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
+    activate AssetSvc
+    AssetSvc->>UploadApi: multipart video upload
+    activate UploadApi
+    UploadApi-->>AssetSvc: assetUrl, fileName
+    deactivate UploadApi
+    AssetSvc-->>SceneCtrl: UploadedSceneVideo
+    deactivate AssetSvc
+    SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
+    SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
+    SceneCtrl->>SceneCtrl: resetFinishedOutput()
+    SceneCtrl-->>UI: Video approved.
   else videon passar scenen
     SceneCtrl->>SceneCtrl: createSceneVideoDecision(...)
+    SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
+    activate AssetSvc
+    AssetSvc->>UploadApi: multipart video upload
+    activate UploadApi
+    UploadApi-->>AssetSvc: assetUrl, fileName
+    deactivate UploadApi
+    AssetSvc-->>SceneCtrl: UploadedSceneVideo
+    deactivate AssetSvc
+    SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
+    SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
+    SceneCtrl->>SceneCtrl: resetFinishedOutput()
+    SceneCtrl-->>UI: Video approved.
   end
 
-  SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
-  activate AssetSvc
-  AssetSvc->>UploadApi: multipart video upload
-  activate UploadApi
-  UploadApi-->>AssetSvc: assetUrl, fileName
-  deactivate UploadApi
-  AssetSvc-->>SceneCtrl: UploadedSceneVideo
-  deactivate AssetSvc
-
-  SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
-  SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
-  SceneCtrl->>SceneCtrl: resetFinishedOutput()
-  SceneCtrl-->>UI: Video approved.
   deactivate SceneCtrl
 ```
+
+Sekvensdiagrammet visar hur en användare lägger till en egen video för en scen.
+
+- `User` är användaren som väljer en video.
+- `Editor UI` är gränssnittet där scenkortet eller upload-knappen finns.
+- `useSceneVideoController` styr hela scenvideo-flödet.
+- `sceneVideoAssetService` kapslar filval och uppladdning.
+- `Compile-server POST /assets/videos` tar emot videofilen och returnerar en serveråtkomlig URL.
+- `Template state` är appens state där scenens valda videokälla sparas.
+- Första beslutet är om användaren faktiskt valde en video.
+- Om ingen video väljs sker ingen ändring.
+- Om videon är för kort visas felmeddelande och ingen upload sker.
+- Om videon är längre än scenen skapas en trim-draft, och upload sker först när användaren bekräftar trim-start.
+- Om videon redan passar scenens duration laddas den upp direkt.
+- Efter lyckad upload skapas `SceneVideoSource`, scenens video uppdateras i state och tidigare färdig output rensas.
+- Diagrammet är mer korrekt än tidigare eftersom upload inte längre visas som ett obligatoriskt steg efter alla branches.
 
 ### Sekvensdiagram: compile och rendering
 
@@ -237,8 +265,6 @@ classDiagram
   Scene ..> CompileScene : createCompileScene()
   SceneVideoSource ..> CompileSceneVideoSource : uploadUrl -> url
 ```
-
-#### Översikt
 
 Klassdiagrammet visar hur data går från intern template i appen till den payload som skickas till compile-servern.
 
