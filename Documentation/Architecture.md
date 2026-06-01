@@ -157,17 +157,22 @@ sequenceDiagram
 
 ### Klassdiagram: Template och compile-payload
 
+### Klassdiagram: Template till compile-payload
+
+Detta diagram visar huvudtyperna som bär projektets data från intern template till serverns compile-kontrakt. Det är medvetet förenklat för läsbarhet: underliggande detaljtyper som `Effect`, `Transition`, `Music` och `TextOverlayLayout` visas som fält i stället för egna rutor.
+
 ```mermaid
 classDiagram
+  direction LR
+
   class Template {
     +string id
     +string title
     +string sourceVideoUrl
     +Orientation orientation
     +number originalVolume
-    +string compiledVideoUrl
     +Scene[] scenes
-    +Music music
+    +Music? music
   }
 
   class Scene {
@@ -176,48 +181,10 @@ classDiagram
     +number startSeconds
     +number durationSeconds
     +string instruction
+    +Transition? transition
     +TextOverlay[] textOverlays
     +Effect[] effects
-  }
-
-  class TextOverlay {
-    +string id
-    +string text
-    +number positionX
-    +number positionY
-    +number fontSizePt
-    +string color
-    +TextOverlayLayout layout
-  }
-
-  class TextOverlayLayout {
-    +string anchor
-    +string textAlign
-    +number referenceWidth
-    +number referenceHeight
-    +number boxWidthRatio
-    +number maxLines
-    +string[] lines
-  }
-
-  class Effect {
-    +string type
-    +number intensity
-    +number value
-    +number positionX
-    +number positionY
-  }
-
-  class Transition {
-    +string type
-    +number durationSeconds
-    +string direction
-  }
-
-  class Music {
-    +string url
-    +number volume
-    +boolean beatSync
+    +SceneVideoSource? videoSource
   }
 
   class SceneVideoSource {
@@ -230,13 +197,23 @@ classDiagram
     +number durationSeconds
   }
 
+  class TextOverlay {
+    +string id
+    +string text
+    +number positionX
+    +number positionY
+    +number fontSizePt
+    +string color
+    +TextOverlayLayout? layout
+  }
+
   class CompilePayload {
     +string templateId
     +string sourceVideoUrl
     +Orientation orientation
     +number originalVolume
     +CompileScene[] scenes
-    +Music music
+    +Music? music
   }
 
   class CompileScene {
@@ -245,12 +222,10 @@ classDiagram
     +number startSeconds
     +number durationSeconds
     +string instruction
+    +Transition transition
     +CompileTextOverlay[] textOverlays
     +Effect[] effects
-  }
-
-  class CompileTextOverlay {
-    +TextOverlayLayout layout
+    +CompileSceneVideoSource? videoSource
   }
 
   class CompileSceneVideoSource {
@@ -259,22 +234,24 @@ classDiagram
     +number durationSeconds
   }
 
-  Template "1" *-- "0..*" Scene : scenes
-  Template "1" o-- "0..1" Music : music
-  Scene "1" o-- "0..1" Transition : transition
-  Scene "1" *-- "0..*" TextOverlay : textOverlays
-  Scene "1" *-- "0..*" Effect : effects
-  Scene "1" o-- "0..1" SceneVideoSource : videoSource
-  TextOverlay "1" o-- "0..1" TextOverlayLayout : layout
+  class CompileTextOverlay {
+    +inherits TextOverlay
+    +TextOverlayLayout layout
+  }
+
+  Template "1" *-- "1..*" Scene : scenes
+  Scene "1" o-- "0..1" SceneVideoSource : selected video
+  Scene "1" *-- "0..*" TextOverlay : overlays
 
   CompilePayload "1" *-- "1..*" CompileScene : scenes
-  CompilePayload "1" o-- "0..1" Music : music
-  CompileScene "1" *-- "0..*" CompileTextOverlay : textOverlays
-  CompileScene "1" *-- "0..*" Effect : effects
-  CompileScene "1" o-- "1" Transition : transition
-  CompileScene "1" o-- "0..1" CompileSceneVideoSource : videoSource
+  CompileScene "1" o-- "0..1" CompileSceneVideoSource : render source
+  CompileScene "1" *-- "0..*" CompileTextOverlay : overlays
+
   TextOverlay <|-- CompileTextOverlay
-  CompileTextOverlay "1" *-- "1" TextOverlayLayout : layout
+
+  Template ..> CompilePayload : buildCompilePayload()
+  Scene ..> CompileScene : createCompileScene()
+  SceneVideoSource ..> CompileSceneVideoSource : uploadUrl -> url
 ```
 
 ### Diagramavgränsning
