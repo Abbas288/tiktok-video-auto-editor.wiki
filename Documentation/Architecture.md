@@ -286,10 +286,10 @@ Klassdiagrammet visar hur data går från intern template i appen till den paylo
 
 Diagrammen visar aktuell MVP-kod, inte framtida Supabase/GCS-lagring. De visar inte varje React-komponent, eftersom arkitektursidan ska förklara kritiska data- och renderingsflöden, inte bli en komplett filkarta.
 
-## Components
+## Systemdelar
 
-| Component | Responsibility | Technology |
-|-----------|----------------|------------|
+| Arkitekturdel | Ansvar | teknik |
+|---------------|--------|--------|
 | Upstream AI/API | Analyserar TikTok-referens och skapar Template-JSON med scener, timing, overlays, effekter, transitions och ljuddata. | AI/API från Google AI Studio utanför mobilappen |
 | Mobilapp | Importerar templates, hanterar projekt, editor, scenklipp, preview, timeline, text, effekter, audio och exportflöde. | React Native, Expo, TypeScript, Expo Router |
 | Presentationslager | Visar routes, screens och UI-komponenter utan tung affärslogik. | `app/`, `src/components/` |
