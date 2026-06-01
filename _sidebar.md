@@ -39,11 +39,13 @@
 - [Iteration v6](Sprints/Iteration-v6)
 - [Iteration v7](Sprints/Iteration-v7)
 - [Iteration v8](Sprints/Iteration-v8)
+- [Iteration v9](Sprints/Iteration-v9)
 
 #### Delivery
 
 - [Demo](Demonstrationsfilm)
 - [Post Mortem](Post-Mortem)
+- [Slutrapport](Slutrapport)
 - [Överlämning - Extern kund](Överlämning-Extern-Kund)
 
 ---
