@@ -45,7 +45,7 @@
 #### Delivery
 
 - [Demo](Demonstrationsfilm)
-- [Etisk förhållningssätt](Etik)
+- [Etiskt förhållningssätt](Etik)
 - [Post mortem](Post-Mortem)
 - [Slutrapport](Slutrapport)
 - [Överlämning - Extern kund](Överlämning-Extern-Kund)
