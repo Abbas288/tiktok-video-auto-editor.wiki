@@ -157,8 +157,6 @@ sequenceDiagram
 
 ### Klassdiagram: Template och compile-payload
 
-### Klassdiagram: Template till compile-payload
-
 Detta diagram visar huvudtyperna som bär projektets data från intern template till serverns compile-kontrakt. Det är medvetet förenklat för läsbarhet: underliggande detaljtyper som `Effect`, `Transition`, `Music` och `TextOverlayLayout` visas som fält i stället för egna rutor.
 
 ```mermaid
@@ -253,6 +251,24 @@ classDiagram
   Scene ..> CompileScene : createCompileScene()
   SceneVideoSource ..> CompileSceneVideoSource : uploadUrl -> url
 ```
+
+#### Översikt
+
+Klassdiagrammet visar hur data går från intern template i appen till den payload som skickas till compile-servern.
+
+- `*--` betyder composition: objektet består av andra objekt. Exempel: `Template` består av flera `Scene`.
+- `o--` betyder aggregation/valfri relation: objektet kan ha en kopplad del, men den är inte alltid obligatorisk. Exempel: en `Scene` kan ha en `SceneVideoSource`.
+- `<|--` betyder inheritance/arv: `CompileTextOverlay` bygger vidare på `TextOverlay`.
+- `..>` betyder dependency/transformation: något används för att skapa något annat. Exempel: `Template` används av `buildCompilePayload()` för att skapa `CompilePayload`.
+- `1` betyder exakt en instans.
+- `1..*` betyder en eller flera.
+- `0..1` betyder noll eller en, alltså optional.
+- `0..*` betyder noll eller flera.
+- Vänster sida visar appens interna data: `Template`, `Scene`, `TextOverlay`, `SceneVideoSource`.
+- Höger sida visar serverkontraktet: `CompilePayload`, `CompileScene`, `CompileTextOverlay`, `CompileSceneVideoSource`.
+- Den viktigaste poängen är att appen inte skickar hela editor-statet rakt av. Den bygger en ren `CompilePayload` som servern kan validera och rendera.
+- `SceneVideoSource.uploadUrl` blir `CompileSceneVideoSource.url`, eftersom servern behöver en åtkomlig videokälla, inte lokal app-state.
+- Diagrammet är förenklat medvetet. Det visar kärnrelationerna utan att rita varje liten typ som egen ruta.
 
 ### Diagramavgränsning
 
