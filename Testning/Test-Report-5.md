@@ -66,7 +66,7 @@ Fokus låg på att säkra appens kärnflöde och samtidigt identifiera kvarståe
 | #147 | TC-EX1 till TC-EX4 (#148 till #151) | Pass | Download och Open separerades i exportflödet. |
 | #153 | TC-TG1 till TC-TG4 (#154 till #157) | Pass | Template-guide och AI-prompt fungerar. |
 | #158 | Inga testfall (uppdatering av ai-context) | Pass | `ai-context` och `GEMINI.md` uppdaterades och granskades manuellt. |
-| #159 | Inga testfall (kvarleva från tidigt utvecklingsstadium) | Pass | Oanvänd preview-route togs bort utan att editor-preview påverkades. |
+| #159 | Inga testfall (tog bort kvarleva från tidigt utvecklingsstadium) | Pass | Oanvänd preview-route togs bort utan att editor-preview påverkades. |
 | #160 | TC-CICD1 till TC-CICD2 (#165, #166) | Pass med avvikelse | CI/CD och deploy fungerar, men ett nytt runtime-fel upptäcktes vid compile i deployed miljö. |
 
 ## Upptäckta avvikelser
@@ -81,6 +81,6 @@ Fokus låg på att säkra appens kärnflöde och samtidigt identifiera kvarståe
 
 ## Slutsats
 
-Iteration 9 gav ett tydligt steg från editor-prototyp till komplett MVP-flöde. Appdelen är bäst verifierad: frontend är uppdelad, testad och regressionssäkrad. Compile-servern fungerar som demonstrationsbackend, men kräver fortsatt felsökning i deployed miljö eftersom status 500 uppstod vid compile efter lyckad scenvideo-uppladdning. Lokal körning funkar utan anmärkning, både vad gäller frontend och compile-server. 
+Iteration 9 gav ett tydligt steg från editor-prototyp till komplett MVP-flöde. Appdelen är bäst verifierad: frontend är uppdelad, testad och regressionssäkrad. Compile-servern fungerar som demonstrationsbackend, men kräver fortsatt felsökning i deployed miljö eftersom status 500 uppstod vid compile efter lyckad scenvideo-uppladdning. Lokal körning funkar utan anmärkning, både vad gäller frontend och compile-server.
 
 Detaljerade teststeg finns i GitLab-testfallen. Denna rapport sammanfattar resultat, risker och kvarstående arbete.
