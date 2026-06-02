@@ -57,6 +57,8 @@ Det betyder att testningen gav både bekräftelse och ny information. Det är br
 
 ## Tidsuppföljning
 
+Jag är medveten om att den totala tidsåtgången denna vecka innebär en betydande övertid. Detta var dock ett medvetet val för att arbeta ikapp tid som jag tyvärr förlorade på grund av influensa och andra privata omständigheter under mitten av kursen.
+
 Nedanstående tabell sammanfattar tidsåtgången per område. All testning är inkluderad i tidsestimaten för respektive issue (features, refaktorering och fixar). För detaljer kring testfall, se Testrapport 4.
 
 | Område | Issues | Estimate | Spend | Kommentar |
@@ -69,7 +71,7 @@ Nedanstående tabell sammanfattar tidsåtgången per område. All testning är i
 | Process | Egen planering, standupvlogg, möte i klass och grupp, examination | 4h | 6h | Förberedelser inför individuell presentation drog upp tidsåtgången |
 | **Totalt** |  | **55h 45min** | **68 h 34min** | Estimaten var nära totalen, men enskilda issues varierade. |
 
-Kommentar: Issue #9 hade ett gammalt estimat från tidigare i kursen. Därför är tidsavvikelsen mellan estimerad tid och arbetad tid inte lika relevant som hos nyare issues. Mot senare iterationer ser man ett tydligt mönster: tidsestimaten blev mer realistiska eftersom avgränsningen blev tydligare. 
+Kommentar: Issue #9 hade ett gammalt estimat från tidigare i kursen. Därför är tidsavvikelsen mellan estimerad tid och arbetad tid inte lika relevant som hos nyare issues. Mot senare iterationer ser man ett tydligt mönster: tidsestimaten blev mer realistiska eftersom avgränsningen blev tydligare.
 
 ## Koppling till kursmaterial
 
@@ -95,7 +97,7 @@ Viktiga lärdomar:
 - Feature issues bör beskriva mål och beteende, inte låsa fast implementationen.
 - Kortare issues och testfall gör projektet lättare att följa.
 
-Detta blev extra tydligt när pipeline och deploy passerade men compile ändå gav status 500. Automatisering är nödvändig, men inte tillräcklig. Därför är E2E-testning extra viktigt i detta skede. I slutspurten av kursen kommer en mer omfattande QA göras för att säkerställa att kvaliten på system-nivå håller. 
+Detta blev extra tydligt när pipeline och deploy passerade men compile ändå gav status 500. Automatisering är nödvändig, men inte tillräcklig. Därför är E2E-testning extra viktigt i detta skede. I slutspurten av kursen kommer en mer omfattande QA göras för att säkerställa att kvaliten på system-nivå håller.
 
 ## Avgränsning: compile-server
 
