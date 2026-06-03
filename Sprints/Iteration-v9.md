@@ -113,7 +113,7 @@ Det läraren främst bör bedöma är appdelen: editorflöde, state, templates, 
 - Mobilrelease med Expo-app återstår.
 - Supabase/GCS för långsiktig lagring är framtida arbete.
 - Playwright är fortfarande ett möjligt steg framåt för att automatisera E2E-testning.
-- Mätning och uppföljning av code coverage behöver inkluderas för att säkerställa testkvalitet.
+- Mätning och uppföljning av code coverage behöver inkluderas för att säkerställa testningens omfång/kvalitet.
 
 Mer detaljer hör hemma i slutrapporten.
 
