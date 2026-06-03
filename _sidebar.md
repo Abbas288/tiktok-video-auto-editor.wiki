@@ -18,7 +18,7 @@
 #### Method
 
 * [Development Strategy](Method/Development-Strategy)
-* [Quality Assurance](Method/Quality-Assurance)
+* [Quality Assurance (QA)](Method/Quality-Assurance)
 * [Test Focus](Method/Test-Focus)
 
 #### Testing
@@ -49,7 +49,7 @@
 - [Etiskt förhållningssätt](Etik)
 - [Post mortem](Post-Mortem)
 - [Slutrapport](Slutrapport)
-- [Överlämning - Extern kund](Överlämning-Extern-Kund)
+- [Överlämning - Extern kund](%C3%96verl%C3%A4mning-Extern-Kund)
 
 ---
 
