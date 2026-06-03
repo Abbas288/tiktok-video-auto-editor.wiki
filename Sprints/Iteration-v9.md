@@ -124,5 +124,5 @@ Mer detaljer hör hemma i slutrapporten.
 3. Stärka systemtestning av deployed compile.
 4. Flytta compile mot mer bakgrundsbaserat flöde med jobbstatus.
 5. Fortsätta minska scroll och text i editorn.
-6. Anpassa mobilversionen till mobiler med noth (tänk iPhone 14).
+6. Anpassa mobilversionen till mobiler med notch (tänk iPhone 14).
 7. Avrunda inför kurslut både vad gäller dokumentation och implementation.
