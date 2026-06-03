@@ -3,9 +3,9 @@ title: Iterationsrapport – vecka 9
 ---
 ## Reflektion
 
-Iteration 9 handlade om att knyta ihop appens MVP-flöde. Tidigare iterationer byggde editorn, ljud, scene effects, text, transitions och CI/CD. Den här veckan låg fokus på att gå från mall och egna scenvideor till en faktiskt renderbar video.
+Iteration 9 handlade om att knyta ihop appens MVP-flöde. Tidigare iterationer byggde editorn, ljud, scene effects, text, transitions och CI/CD. Den här veckan låg fokus på att gå från mall och egna scenvideor till en renderbar video.
 
-Det viktigaste resultatet är att appen nu har ett mycket tydligare produktflöde:
+Det viktigaste resultatet är att appen nu har ett tydligare produktflöde:
 
 1. Användaren skapar eller väljer ett projekt.
 2. Projektet bygger på en importerad Template-JSON.
@@ -41,23 +41,22 @@ Fokusområden:
 | Projekt och templates | #124, #130, #135, #142, #153, #159 | Startsidan blev en riktig projektöversikt med import, rename, delete, template-guide och renare navigation. |
 | Dokumentation | #158 | `ai-context` och `GEMINI.md` uppdaterades med aktuell kurs- och projektkontext. |
 
-Kommentar: Arbetet med Issue #160 slutfördes i nästa iteration egentligen men redovisas här. Detta av logiska skäl eftersom felet upptäcktes och den inledande planeringen påbörjades redan under söndagen.
+Kommentar: Arbetet med Issue #160 slutfördes i början av nästa iteration egentligen men redovisas här. Detta av logiska skäl eftersom felet upptäcktes och den inledande planeringen påbörjades redan under söndagen.
 
 ## Testning
 
 Detaljerad testning finns i **Testrapport 5**. Kort resultat:
 
-- Appens `npm run verify` passerade lokalt.
-- Compile-serverns `npm run verify` passerade lokalt.
+- Kommandot `npm run verify` passerar lokalt både i app och compile-server.
 - GitLab-pipelinen delades upp i separata verifieringsjobb för app och compile-server.
 - Build och deploy gick igenom.
-- Ny avvikelse upptäcktes efter deploy: compile gav status 500 trots godkända scenvideor.
+- Ny avvikelse upptäcktes efter deploy: compile-delen av flödet gav status 500 trots godkända scenvideor.
 
 Det betyder att testningen gav både bekräftelse och ny information. Det är bra processmässigt: pipelinen var grön, men manuell systemtestning avslöjade ett runtime-fel som automatiska tester inte fångade.
 
 ## Tidsuppföljning
 
-Jag är medveten om att den totala tidsåtgången denna vecka innebär en betydande övertid. Detta var dock ett medvetet val för att arbeta ikapp tid som jag tyvärr förlorade på grund av influensa och andra privata omständigheter under mitten av kursen.
+Jag vet om att den totala tidsåtgången denna vecka innebär övertid. Detta var dock nödvändigt för att arbeta ikapp tid som jag tyvärr förlorade på grund av influensa under mitten av kursen.
 
 Nedanstående tabell sammanfattar tidsåtgången per område. All testning är inkluderad i tidsestimaten för respektive issue (features, refaktorering och fixar). För detaljer kring testfall, se Testrapport 4.
 
@@ -81,7 +80,7 @@ Iteration 9 knyter an till kursens kärna:
 - **Strukturerad versionshantering:** Merge Requests fungerade som brygga för att stänga issues och dokumentera kodverifiering.
 - **Automatiserat arbetsflöde:** CI/CD-flödet byggdes ut för att verifiera både app och backend, vilket stödjer kontinuerlig leverans.
 - **Strukturerad testning:** Både automatiserade och manuella tester kombinerades för att kontinuerligt utvärdera implementationen.
-- **Fokuserad redovisning:** Dokumentationen bantades för att bli mer läsbar. Föreläsningmaterial på Teams betonade att rapporter ska vara användbara, inte romanlånga. Detta resulterade i mindre upprepning, mer tabellform och tydligare hänvisning till Testrapport 5.
+- **Fokuserad redovisning:** Dokumentationen bantades allt mer för att bli mer läsbar. Lärare betonade att rapporter ska vara användbara, inte romanlånga. Detta resulterade i mindre upprepning, ökad användning av tabeller/listor och fler korsreferenser mellan wikisidor.
 
 Sammantaget bidrar dessa förbättringar till en mognare utvecklingsprocess i linje med kursens mål.
 
@@ -113,7 +112,8 @@ Det läraren främst bör bedöma är appdelen: editorflöde, state, templates, 
 - Web och mobil kan skilja sig vid media/export.
 - Mobilrelease med Expo-app återstår.
 - Supabase/GCS för långsiktig lagring är framtida arbete.
-- Playwright är fortfarande ett möjligt steg för att automatisera E2E-testning.
+- Playwright är fortfarande ett möjligt steg framåt för att automatisera E2E-testning.
+- Mätning och uppföljning av code coverage behöver inkluderas för att säkerställa testkvalitet.
 
 Mer detaljer hör hemma i slutrapporten.
 
