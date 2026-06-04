@@ -26,6 +26,8 @@ Rapporten kompletterar Iterationsrapport 10. Iterationsrapporten sammanfattar ar
 
 ## Teststrategi
 
+Nedan följer projektets teststrategi och dess användning.
+
 | Testnivå | Användning i projektet |
 |----------|------------------------|
 | Enhetstestning | Domänlogik, helpers, payload, mediareferenser, validering och renderplan. |
@@ -37,6 +39,8 @@ Rapporten kompletterar Iterationsrapport 10. Iterationsrapporten sammanfattar ar
 Testpyramiden är inte perfekt balanserad än. Basen är starkast med många automatiska tester för isolerad logik. Framtida förbättring efter kursen är fler kontrollerade, automatiska systemtester för hela flöden, exempelvis med Playwright eller liknande.
 
 ## Automatiserad verifiering
+
+Här redovisas resultaten från den automatiserade verifieringen.
 
 | Del | Kommando eller jobb | Resultat |
 |-----|---------------------|----------|
@@ -57,6 +61,8 @@ Det infördes inte i denna kursdel eftersom slutmålet var att verifiera ett fun
 
 ## Testresultat
 
+Tabellen nedan visar utfallet för specifika testfall.
+
 | Main issue | Testfall | Resultat | Kommentar |
 |------------|----------|----------|-----------|
 | #160 | #165, #166 | Pass | Deployed appen använder `/api` och compile-servern ingår i Docker Compose och CI/CD. |
@@ -65,6 +71,8 @@ Det infördes inte i denna kursdel eftersom slutmålet var att verifiera ett fun
 | #172 | Inga separata testfall | Pass | Ren dokumentations- och metadataändring. Verifierad med `git diff`, MR och checklista. |
 
 ## Manuell Cumulus-verifiering
+
+Följande steg genomfördes under Cumulus-verifieringen.
 
 | Steg | Resultat |
 |------|----------|
@@ -83,6 +91,8 @@ Det viktigaste testet var production-lik URL. Det bekräftade att servern kan ha
 
 ## Manuell appverifiering
 
+Här presenteras resultaten från appens testade huvudflöden.
+
 | Flöde | Resultat |
 |-------|----------|
 | Öppna deployed app | Pass |
@@ -95,6 +105,8 @@ Det viktigaste testet var production-lik URL. Det bekräftade att servern kan ha
 | Hantera gammal session-state utan att rensa webbplatsdata | Pass |
 
 ## Upptäckta/kända avvikelser och begränsningar
+
+Nedan listas projektets kända avvikelser och nuvarande begränsningar.
 
 | Avvikelse | Status | Kommentar |
 |-----------|--------|-----------|
