@@ -14,44 +14,41 @@
 
 ## Syfte
 
-Testrapport 6 dokumenterar slutverifieringen av de sista kritiska riskerna innan kursavslut:
-
-1. Deployed app ska kunna kommunicera med compile-servern.
-2. Compile-servern ska kunna rendera på Cumulus.
-3. Uppladdade scenvideor ska fungera i production-lik miljö.
-4. Gamla mediareferenser ska inte förstöra ny editor-session.
-5. Dokumentation och release-metadata ska stämma med faktisk kod och deployment.
-
-Rapporten kompletterar Iterationsrapport 10. Iterationsrapporten sammanfattar arbetet, medan denna sida fokuserar på testning.
+Testrapport 6 dokumenterar slutverifieringen inför kursavslut. Fokus ligger på att kontrollera att MVP-flödet fungerar och att kända risker är hanterade.
 
 ## Teststrategi
 
-Nedan följer projektets teststrategi och dess användning.
+- Enhetstest: ren domänlogik.
+- Komponenttest: viktiga UI-flöden.
+- Integrationstest: app-logik, repository, compile-service.
+- Systemtest: deployed app och compile-server.
+- Defect testing: kontrollerat provocerade fel.
 
-| Testnivå | Användning i projektet |
-|----------|------------------------|
-| Enhetstestning | Domänlogik, helpers, payload, mediareferenser, validering och renderplan. |
-| Komponenttestning | Appens paneler, navbar, projektöversikt, template-guide, exportpanel och video UI. |
-| Integrationstestning | Compile-service, HTTP-flöde, payloadvalidering och serverrespons. |
-| Manuell E2E systemtestning | Hela flödet i webbläsare och deployed miljö: projekt, scenvideo, compile och export. |
-| CI/CD-verifiering | Separata jobb för lint, typecheck och test i app och compile-server. |
-
-Testpyramiden är inte perfekt balanserad än. Basen är starkast med många automatiska tester för isolerad logik. Framtida förbättring efter kursen är fler kontrollerade, automatiska systemtester för hela flöden, exempelvis med Playwright eller liknande.
+Testpyramidens mitt bör byggas ut efter kursen med fler integrationstester. Appen har många unit- och komponenttester, men kritiska flöden som media, compile och export bör testas mer sammanhängande.
 
 ## Automatiserad verifiering
 
 Här redovisas resultaten från den automatiserade verifieringen.
 
-| Del | Kommando eller jobb | Resultat |
-|-----|---------------------|----------|
-| App lokalt | `npm run verify` | Pass |
-| Compile-server lokalt | `npm run verify` | Pass |
-| App CI | `lint_app`, `typecheck_app`, `test_app` | Pass |
-| Compile-server CI | `lint_compile_server`, `typecheck_compile_server`, `test_compile_server` | Pass |
-| Build | Docker-images för webapp, compile-server och Caddy | Pass |
-| Deploy | `deploy_production` via GitLab | Pass |
+| Del | Kommando | Resultat |
+|-----|----------|----------|
+| App | `npm run verify` | Pass |
+| Compile-server | `npm run verify` | Pass |
+| GitLab CI | lint, typecheck, test | Pass |
+| Build/deploy | Docker och Cumulus | Pass |
 
 Kodbasen innehåller både app- och servertester. Det ger bra stöd för regressionstestning, men code coverage mäts inte ännu.
+
+## Slutlig QA
+
+Enligt wikisidan **Quality Assurance** ska kvalitet inte bara mätas med gröna tester. Slutlig QA omfattade därför:
+
+- krav mot testfall
+- regressionstest av tidigare features
+- deployed Cumulus-test
+- manuell genomgång av kritiska flöden
+- kontroll av felhantering
+- kontroll av kända begränsningar
 
 ## Code coverage
 
@@ -69,6 +66,7 @@ Tabellen nedan visar utfallet för specifika testfall.
 | #167 | #168, #170, #171 | Pass | Compile 500 på Cumulus löstes och verifierades med FFmpeg-rendering i isolerad container. |
 | #169 | #161, #162, #163, #164 | Pass | Gamla mediareferenser återställs och compile blockeras tills scener har användbara videor. |
 | #172 | Inga separata testfall | Pass | Ren dokumentations- och metadataändring. Verifierad med `git diff`, MR och checklista. |
+| #185 | TC-E2E-FINAL | Pass | Hela MVP-flödet verifierades i den driftsatta miljön. Detta inkluderar import av template, mediauppladdning, preview, kompilering och uppspelning av renderad video, samt korrekt hantering av inaktuell media-state utan krasch. |
 
 ## Manuell Cumulus-verifiering
 
