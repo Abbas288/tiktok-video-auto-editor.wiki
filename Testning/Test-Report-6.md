@@ -113,7 +113,7 @@ Nedan listas projektets kända begränsningar.
 | Preview matchar inte renderad video perfekt | Förbättra render-kontraktet senare. |
 | Inga E2E-tester är automatiserade | Inför Playwright efter kursen. |
 | Frontend-tester tar ibland lång tid (4-7.5s) | Identifiera och minska långsamma tester. |
-| Code coverage saknas | Läggas till efter kursen när testsviten stabiliserats. |
+| Code coverage saknas | Läggas till efter kursen. |
 | Web och mobil kan skilja sig vid media/export | Webbversionen är huvudleverans i kursen. Mobilrelease görs efter kursen. |
 
 ## Slutsats
