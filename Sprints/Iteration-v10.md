@@ -3,18 +3,17 @@ title: Iterationsrapport – vecka 10
 ---
 ## Reflektion
 
-Vecka 10 blev kort eftersom kursen går mot slutleverans. Fokus låg därför inte på nya features, utan på att stänga de sista riskerna som kunde stoppa demonstrationen: deployed compile, gammal browser-state, dokumentation och release-metadata.
+Vecka 10 handlade om slutleverans. Fokus låg inte på nya features, utan på att stänga risker som kunde stoppa demonstrationen: deployed compile, gammal browser-state, dokumentation och release-metadata.
 
-Det viktigaste resultatet är att compile-flödet nu fungerar i deployed miljö. Tidigare kunde scenvideor laddas upp och godkännas, men compile misslyckades med status 500 på Cumulus. Felet isolerades, testades och löstes genom att compile-servern läser egna uppladdade filer från upload-volymen i stället för att vara beroende av att hämta samma filer via publik URL.
+Viktigast: compile fungerar nu i deployed miljö. Tidigare kunde scenvideor laddas upp och godkännas, men compile gav status 500 på Cumulus. Felet isolerades och löstes genom att compile-servern läser egna uppladdade filer från upload-volymen.
 
-## Fokus under iterationen
+## Fokus
 
-* Få deployed app och compile-server att fungera tillsammans.
-* Felsöka status 500 i Cumulus utan att göra större ändringar än nödvändigt.
-* Säkerställa att gamla scenvideoreferenser inte lever kvar mellan sessioner.
-* Uppdatera README, `AI_PROJECT_GUIDE.md`, `ai-context` och metadata.
-* Förbereda dokumentation inför kursavslut.
-* Dokumentera kvarstående risker för fortsatt utveckling efter kursen.
+- Lösa deployed compile på Cumulus.
+- Rensa gammal sessionbunden media från editorn.
+- Uppdatera README, `AI_PROJECT_GUIDE.md` och `ai-context`.
+- Förbereda slutrapport, testrapport och wiki.
+- Samla kvarstående risker för fortsatt arbete.
 
 ## Genomfört arbete
 
@@ -27,15 +26,18 @@ Det viktigaste resultatet är att compile-flödet nu fungerar i deployed miljö.
 
 ## Testning
 
-Detaljerad testning finns i **Testrapport 6**. Kort resultat:
+Se **Testrapport 6** för detaljer.
 
-* `npm run verify` passerade lokalt för både app och compile-server.
-* GitLab-verifieringen är uppdelad i separata jobb för lint, typecheck och test.
-* Cumulus-testet visade att compile-servern kan rendera med FFmpeg i deployed miljö.
-* Test med production-lik URL till `/api/assets/videos/...` passerade.
-* Stale session-state testades genom att gamla mediareferenser inte längre lever kvar som giltiga scenkällor.
+Kort resultat:
 
-Den viktigaste lärdomen är att gröna pipelines inte räcker ensamma; manuell systemtestning i deployed miljö behövdes för att upptäcka och verifiera runtime-felet.
+- `npm run verify` passerade för app och compile-server.
+- GitLab CI kör lint, typecheck och test separat.
+- Cumulus-test bekräftade FFmpeg-rendering i deployed miljö.
+- Production-lik `/api/assets/videos/...` URL fungerade.
+- Gamla sessionbundna mediareferenser rensas så att editorn inte visar otillgängliga scenvideor som godkända.
+- Slutlig och omfattande E2E systemtestning i Cumulus godkändes.
+
+Lärdom: gröna pipelines räcker inte. Manuell systemtestning i deployed miljö behövs för att hitta runtime-fel.
 
 ## Tidsuppföljning
 
@@ -52,9 +54,7 @@ Nedan sammanfattas veckans genomförda arbete per kategori, med tillhörande tid
 
 ## Versionhantering
 
-Under iterationen provades på release-metadata som övning. Den senaste deployade bugfixen motsvarar patch-version `1.0.1`, eftersom den löste ett produktionsnära fel utan att ändra publik funktionalitet.
-
-Projektet markerades också privat/proprietary eftersom koden inte är tänkt som open source. Taggen för release är `v1.0.1`.
+Den deployade bugfixen motsvarar patch-version `1.0.1`, eftersom den löste ett fel utan att ändra publik funktionalitet. Projektet är markerat som privat/proprietary. Taggen blev `v1.0.1`.
 
 ## Koppling till kursmaterial
 
@@ -81,6 +81,6 @@ Vecka 10 knyter ihop flera kursmål:
 
 ## Slutsats
 
-Iteration 10 handlade om att göra MVP:n demonstrerbar och stabil i rätt miljö. Det viktigaste problemet, deployed compile, är löst. Projektet har nu ett komplett flöde från Template-JSON till uppladdade scenvideor, compile-server, FFmpeg-rendering och nedladdningsbar output.
+MVP:n är demonstrerbar och har ett komplett flöde. Det går från Template-JSON till scenvideor, compile-server, FFmpeg-rendering och export. Kvarstående arbete hör främst till produktionsmognad, automatisk E2E-testning och fortsatt refaktorering.
 
-Mer detaljer om testningen finns i **Testrapport 6**. För mer diskussion om kvarstående buggar, vision, risker och fortsatt utveckling, se **Slutrapport**.
+För mer diskussion om kvarstående buggar, koppling tilll vision och fortsatt utveckling, se **Slutrapport**.
