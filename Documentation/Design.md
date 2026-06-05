@@ -1,3 +1,10 @@
+---
+title: Användarupplevelse och Design (UX/UI)
+---
+## Syfte
+
+Denna sida beskriver gränssnittet, de centrala användarflödena och de underliggande designbesluten för LeTrend Mobile MVP.
+
 ## User personas
 
 **Persona: Sara**
@@ -7,35 +14,35 @@
 | Ålder / Bakgrund | 34 år / driver ett mindre café och sköter marknadsföring själv. |
 | Mål | Skapa TikTok-anpassade videos snabbt utan avancerad redigeringskunskap. |
 | Frustration | Hon har bra råmaterial men saknar tid, trendkänsla och klippvana. |
-| Använder appen för att... | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
+| Använder appen för att | Importera en template, lägga in scenklipp, granska resultatet och exportera video. |
 
 ## Gränssnitt
 
-Projektet har redan passerat ritbordsstadiet, vilket gör det onödigt att skapa wireframes i efterhand. Istället presenteras här skärmdumpar från projektets nuvarande form för att ge en verklighetstrogen bild av gränssnitt och flöde.
+Projektet har redan passerat ritbordsstadiet, vilket gör det onödigt att skapa wireframes i efterhand. Istället presenteras här skärmdumpar från projektets nuvarande form för att ge en bild av gränssnittet och flödet.
 
 ### Projektöversikt
 
-![6d77668d-b167-4344-acc9-1ac4095f38c9.png](uploads/172ff726fb9df010268ee03746d95fe2/6d77668d-b167-4344-acc9-1ac4095f38c9.png){width=277 height=600}
+![6d77668d-b167-4344-acc9-1ac4095f38c9.png](uploads/172ff726fb9df010268ee03746d95fe2/6d77668d-b167-4344-acc9-1ac4095f38c9.png){width="277" height="600"}
 
-**Syfte:** Startsidan ska vara en projektöversikt, inte en bara importvy.
+**Syfte:** Startsidan ska vara en projektöversikt, inte bara en importvy.
 
 ### Template guide
 
-![36e1fd9a-fcea-4552-ac9e-bdf063219649.png](uploads/92530d8a81eceaac499940e7393e2282/36e1fd9a-fcea-4552-ac9e-bdf063219649.png){width=277 height=600}
+![36e1fd9a-fcea-4552-ac9e-bdf063219649.png](uploads/92530d8a81eceaac499940e7393e2282/36e1fd9a-fcea-4552-ac9e-bdf063219649.png){width="277" height="600"}
 
-![7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png](uploads/4d774024f100c34665b2cacd95789b6b/7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png){width=277 height=600}
+![7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png](uploads/4d774024f100c34665b2cacd95789b6b/7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png){width="277" height="600"}
 
 **Syfte:** Hjälpa användaren att förstå templates utan att överbelasta startsidan.
 
 ### Editor
 
-![c85791e4-7f5e-45e9-9368-599cbc38e86a.png](uploads/99d4e5a8cf190eabe5a01fbbb880816c/c85791e4-7f5e-45e9-9368-599cbc38e86a.png){width=277 height=600}
+![c85791e4-7f5e-45e9-9368-599cbc38e86a.png](uploads/99d4e5a8cf190eabe5a01fbbb880816c/c85791e4-7f5e-45e9-9368-599cbc38e86a.png){width="277" height="600"}
 
 **Syfte:** Användaren ska se vilken scen som redigeras och vad som saknas.
 
 ### Export
 
-![image.png](uploads/410597852f4d8e715769aa601be4a649/image.png){width=268 height=477}
+![image.png](uploads/410597852f4d8e715769aa601be4a649/image.png){width="268" height="477"}
 
 **Syfte:** Export ska ha kort status och tydliga actions.
 
@@ -73,7 +80,7 @@ Projektet har redan passerat ritbordsstadiet, vilket gör det onödigt att skapa
 1. Användaren lägger till godkända klipp för alla scener.
 2. Förhandsgranskningen (preview) låses upp.
 3. Användaren granskar scener, text, effekter, övergångar och ljud.
-4. User justerar värden i panelerna.
+4. Användaren justerar värden i panelerna.
 5. Systemet uppdaterar `EditSession`.
 
 ### UF-5: Compile och export
@@ -123,7 +130,6 @@ flowchart TD
 
 | Beslut | Varför |
 |--------|--------|
-| Mobile-first layout | Målgruppen skapar och granskar videoklipp snabbt. |
 | Projektöversikt som startsida | Användaren ska hantera projekt, inte behöva leta efter importflödet. |
 | Separat template-guide | Hjälptext finns nära men stör inte huvudflödet. |
 | Scene-first redigering | Template-JSON och redigering bygger på scener. |
@@ -131,12 +137,10 @@ flowchart TD
 | Kompakta scenkort | Beskrivning, längd och status är tillräckliga för MVP:n. |
 | Inline-feedback | Fel visas nära handlingen som orsakade felet. |
 | Enkel och tydlig exportpanel | Export ska visa status och actions enkelt utan upprepning. |
-| Separera Spara/Ladda ner och Öppna | Spara eller öppna en fil representerar två olika användarintentioner (terminologi: spara på mobil, ladda ner i desktop) |
+| Separera Spara/Ladda ner och Öppna | Spara eller öppna en fil representerar två olika användarintentioner |
 | Ingen separat vy för förhandsgranskning efter redigering | Riktig preview sker i editorn via VideoStage. |
-| Ikonknappar med text (labels) | Ikoner ger snabb skanning, labels minskar missförstånd. |
+| Ikonknappar (Expo icons) med text (labels) | Ikoner ger snabb skanning, labels minskar missförstånd. |
 | Mörkt UI i redigeraren (Dark mode) | Passar videoarbete och framhäver previewytan. |
-
-## UX-risker och uppföljning
 
 ## UX-risker och uppföljning
 
