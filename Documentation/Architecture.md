@@ -9,143 +9,19 @@ LeTrend Mobile är en template-baserad videoredigeringsapp där en upstream AI/A
 
 Följande diagram visar de mest kritiska flödena i aktuell kodbas: scenvideo till projektstate och compile från `Template` till renderad MP4.
 
-### Sekvensdiagram: lägga till scenvideo
+**Sekvensdiagram: lägga till scenvideo**
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor User as Användare
-  participant UI as Editor UI
-  participant SceneCtrl as useSceneVideoController
-  participant AssetSvc as sceneVideoAssetService
-  participant UploadApi as Compile-server POST /assets/videos
-  participant TemplateState as Template state
+![mermaid-diagram \(1\).png](uploads/06606ced8f2b68528eb7abe112cafd89/mermaid-diagram__1_.png){width=511 height=600}
 
-  User->>UI: Väljer video för en scen
-  UI->>SceneCtrl: handlePickSceneVideo(sceneId)
-  activate SceneCtrl
-  SceneCtrl->>AssetSvc: pickSceneVideoCandidate()
-  activate AssetSvc
-  AssetSvc-->>SceneCtrl: candidate eller null
-  deactivate AssetSvc
+Diagrammet visar hur en vald scen-video hanteras: controllern hämtar en kandidat, avgör om den är för kort, behöver trimmas eller kan användas direkt, och sparar sedan godkänd video via `saveSceneVideoSource(...)`. Vid sparning laddas videon upp, state uppdateras och tidigare renderat output nollställs.
 
-  alt ingen video vald
-    SceneCtrl-->>UI: Ingen ändring
-  else videon är för kort
-    SceneCtrl-->>UI: Visa felmeddelande
-  else videon behöver trimmas
-    SceneCtrl-->>UI: sceneVideoTrimDraft
-    User->>UI: Väljer trim-start
-    UI->>SceneCtrl: handleConfirmSceneVideoTrim(startSeconds)
-    SceneCtrl->>SceneCtrl: clampSceneVideoStart(startSeconds)
-    SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
-    activate AssetSvc
-    AssetSvc->>UploadApi: multipart video upload
-    activate UploadApi
-    UploadApi-->>AssetSvc: assetUrl, fileName
-    deactivate UploadApi
-    AssetSvc-->>SceneCtrl: UploadedSceneVideo
-    deactivate AssetSvc
-    SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
-    SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
-    SceneCtrl->>SceneCtrl: resetFinishedOutput()
-    SceneCtrl-->>UI: Video approved.
-  else videon passar scenen
-    SceneCtrl->>SceneCtrl: createSceneVideoDecision(...)
-    SceneCtrl->>AssetSvc: uploadSceneVideoCandidate(candidate)
-    activate AssetSvc
-    AssetSvc->>UploadApi: multipart video upload
-    activate UploadApi
-    UploadApi-->>AssetSvc: assetUrl, fileName
-    deactivate UploadApi
-    AssetSvc-->>SceneCtrl: UploadedSceneVideo
-    deactivate AssetSvc
-    SceneCtrl->>SceneCtrl: createSceneVideoSource(...)
-    SceneCtrl->>TemplateState: updateSceneVideoSource(sceneId, source)
-    SceneCtrl->>SceneCtrl: resetFinishedOutput()
-    SceneCtrl-->>UI: Video approved.
-  end
+**Sekvensdiagram: compile och rendering**
 
-  deactivate SceneCtrl
-```
+![mermaid-diagram \(2\).png](uploads/92e448bba00bfccbb144d14dfd058cd0/mermaid-diagram__2_.png){width=701 height=600}
 
-Sekvensdiagrammet visar hur en användare lägger till en egen video för en scen.
+Diagrammet visar hur compile-flödet startar när användaren trycker Compile. Controllern kontrollerar först att alla scener har godkända videor, annars markeras första saknade scen och ett fel visas. När allt är klart byggs en `CompilePayload`, skickas via `compileService` till compile-servern eller lokal preview, renderas med FFmpeg eller placeholder-läge, och resultatets video-URL sparas tillbaka i template state.
 
-- `User` är användaren som väljer en video.
-- `Editor UI` är gränssnittet där scenkortet eller upload-knappen finns.
-- `useSceneVideoController` styr hela scenvideo-flödet.
-- `sceneVideoAssetService` kapslar filval och uppladdning.
-- `Compile-server POST /assets/videos` tar emot videofilen och returnerar en serveråtkomlig URL.
-- `Template state` är appens state där scenens valda videokälla sparas.
-- Första beslutet är om användaren faktiskt valde en video.
-- Om ingen video väljs sker ingen ändring.
-- Om videon är för kort visas felmeddelande och ingen upload sker.
-- Om videon är längre än scenen skapas en trim-draft, och upload sker först när användaren bekräftar trim-start.
-- Om videon redan passar scenens duration laddas den upp direkt.
-- Efter lyckad upload skapas `SceneVideoSource`, scenens video uppdateras i state och tidigare färdig output rensas.
-- Diagrammet är mer korrekt än tidigare eftersom upload inte längre visas som ett obligatoriskt steg efter alla branches.
-
-### Sekvensdiagram: compile och rendering
-
-```mermaid
-sequenceDiagram
-  autonumber
-  actor User as Användare
-  participant UI as Editor UI
-  participant CompileCtrl as useEditorCompileController
-  participant Payload as buildCompilePayload
-  participant Server as Compile-server /compile
-  participant Renderer as compileSession + renderer
-  participant State as Template state
-
-  User->>UI: Trycker Compile
-  UI->>CompileCtrl: handleCompileProject()
-  CompileCtrl->>CompileCtrl: getSceneVideoReadiness(scenes)
-
-  alt saknade scenvideor
-    CompileCtrl->>State: selectScene(firstMissingScene.id)
-    CompileCtrl-->>UI: Visa felmeddelande
-  else alla scener godkända
-    CompileCtrl->>Payload: buildCompilePayload(currentTemplate)
-    Payload-->>CompileCtrl: CompilePayload
-
-    CompileCtrl->>Server: POST /compile
-    Server->>Server: parseCompilePayload(request.body)
-    Server->>Renderer: compileSession(payload, config)
-
-    alt FFmpeg-rendering
-      Renderer->>Renderer: renderWithFfmpeg(payload, config, jobId)
-      Renderer-->>Server: rendered MP4 URL
-    else placeholder-läge
-      Renderer-->>Server: source/placeholder URL
-    end
-
-    Server-->>CompileCtrl: CompileResult
-    CompileCtrl->>CompileCtrl: ensureVideoReferenceAvailable(url)
-    CompileCtrl->>State: updateCompiledVideo(url)
-    CompileCtrl-->>UI: Ready
-  end
-```
-
-Diagrammet visar compile-flödet från att användaren trycker Compile tills appen får tillbaka en färdig videoreferens.
-
-- `User` är användaren som startar exporten.
-- `Editor UI` är gränssnittet där Compile-knappen finns.
-- `useEditorCompileController` styr compile-flödet i appen.
-- `buildCompilePayload` omvandlar aktuell template till en ren payload som servern kan förstå.
-- `Compile-server /compile` representerar HTTP-anropet till backendens compile-endpoint.
-- `compileSession + renderer` representerar serverns compile-logik och valet mellan FFmpeg-rendering och placeholder-läge.
-- `Template state` är appens state där vald scen och färdig videoreferens uppdateras.
-- Första `alt`-blocket visar kontrollen före compile: om scenvideor saknas väljer appen första saknade scen och visar felmeddelande.
-- `else alla scener godkända` visar huvudflödet: payload byggs, skickas till servern och renderas eller returneras som placeholder.
-- Andra `alt`-blocket visar serverns renderer-val: `ffmpeg` ger en renderad MP4, medan placeholder-läge returnerar source/placeholder URL.
-- `ensureVideoReferenceAvailable(url)` kontrollerar att videoreferensen går att använda innan appen sparar den i state.
-- `updateCompiledVideo(url)` uppdaterar projektets färdiga videoreferens.
-- Diagrammet är förenklat medvetet. Det visar ansvar och dataflöde, inte varje internt FFmpeg-steg.
-
-Diagrammet visar compile-flödet på arkitekturnivå. Interna serversteg som scenklippning, subtitles, transitions, audio och muxning ligger samlade i `renderWithFfmpeg(payload)`, eftersom arkitektursidan ska visa ansvar och dataflöde, inte varje FFmpeg-steg.
-
-### Klassdiagram: Template och compile-payload
+**Klassdiagram: Template och compile-payload**
 
 Detta diagram visar huvudtyperna som bär projektets data från intern template till serverns compile-kontrakt. Det är medvetet förenklat för läsbarhet: underliggande detaljtyper som `Effect`, `Transition`, `Music` och `TextOverlayLayout` visas som fält i stället för egna rutor.
 
@@ -242,25 +118,9 @@ classDiagram
   SceneVideoSource ..> CompileSceneVideoSource : uploadUrl -> url
 ```
 
-Klassdiagrammet visar hur data går från intern template i appen till den payload som skickas till compile-servern.
+Klassdiagrammet visar hur appens interna redigeringsdata (vänster) transformeras till ett strikt serverkontrakt (höger). Huvudpoängen är att appen inte skickar hela sitt state rakt av, utan använder `buildCompilePayload()` för att bygga en ren och validerbar `CompilePayload`. Modellen är medvetet förenklad och använder etablerad UML-notation för att illustrera hur app-specifika fält anpassas till serverns exakta krav, exempelvis när en intern `uploadUrl` mappas över till serverns förväntade `url`.
 
-- `*--` betyder composition: objektet består av andra objekt. Exempel: `Template` består av flera `Scene`.
-- `o--` betyder aggregation/valfri relation: objektet kan ha en kopplad del, men den är inte alltid obligatorisk. Exempel: en `Scene` kan ha en `SceneVideoSource`.
-- `<|--` betyder inheritance/arv: `CompileTextOverlay` bygger vidare på `TextOverlay`.
-- `..>` betyder dependency/transformation: något används för att skapa något annat. Exempel: `Template` används av `buildCompilePayload()` för att skapa `CompilePayload`.
-- `1` betyder exakt en instans.
-- `1..*` betyder en eller flera.
-- `0..1` betyder noll eller en, alltså optional.
-- `0..*` betyder noll eller flera.
-- Vänster sida visar appens interna data: `Template`, `Scene`, `TextOverlay`, `SceneVideoSource`.
-- Höger sida visar serverkontraktet: `CompilePayload`, `CompileScene`, `CompileTextOverlay`, `CompileSceneVideoSource`.
-- Den viktigaste poängen är att appen inte skickar hela editor-statet rakt av. Den bygger en ren `CompilePayload` som servern kan validera och rendera.
-- `SceneVideoSource.uploadUrl` blir `CompileSceneVideoSource.url`, eftersom servern behöver en åtkomlig videokälla, inte lokal app-state.
-- Diagrammet är förenklat medvetet. Det visar kärnrelationerna utan att rita varje liten typ som egen ruta.
-
-### Diagramavgränsning
-
-Diagrammen visar aktuell MVP-kod, inte framtida Supabase/GCS-lagring. De visar inte varje React-komponent, eftersom arkitektursidan ska förklara kritiska data- och renderingsflöden, inte bli en komplett filkarta.
+**Diagramavgränsning:** De olika diagrammen visar inte varje detalj i koden eftersom arkitektursidan ska förklara kritiska data- och renderingsflöden på en lite mer generell nivå, inte vara en komplett filkarta.
 
 ## Systemdelar
 
