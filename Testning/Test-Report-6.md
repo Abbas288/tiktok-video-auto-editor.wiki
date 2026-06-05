@@ -52,9 +52,11 @@ Enligt wikisidan **Quality Assurance** ska kvalitet inte bara mätas med gröna 
 
 ## Code coverage
 
-Code coverage skulle kunna införas senare för att mäta hur stor del av koden som nås av den automatiska testningen. För appen kan Jest användas med coverage-flaggor, och för compile-servern kan Vitest köras med coverage-provider.
+Code coverage används inte som ett formellt mått i slutleveransen. Slutmålet var att verifiera ett fungerande MVP-flöde, inte att optimera teststatistik. Det betyder dock inte att testning saknas; systemet har i stället verifierats löpande genom `npm run verify`, GitLab CI/CD, manuella testfall och Cumulus-test.
 
-Det infördes inte i denna kursdel eftersom slutmålet var att verifiera ett fungerande MVP-flöde, inte att optimera teststatistik. Coverage är ändå relevant som framtida förbättring, särskilt för domänlogik, compile-payload och serverrendering.
+Som en framtida förbättring kan code coverage införas för att mäta exakt hur stor del av koden som nås av den automatiska testningen. Rent tekniskt kan detta lösas genom att använda Jest med coverage-flaggor för appen, och Vitest med en coverage-provider för compile-servern. Detta skulle ge tydligare kvalitetssignaler, särskilt vad gäller kritisk domänlogik, compile-payload, mediahantering och serverrendering.
+
+Samtidigt bör coverage inte bli ett mål i sig. Ett högt coverage-tal garanterar inte automatiskt att användarflödet fungerar i praktiken, varför mätvärdet alltid måste kombineras med systemtestning.
 
 ## Testresultat
 
@@ -118,4 +120,4 @@ Nedan listas projektets kända begränsningar.
 
 ## Slutsats
 
-MVP:n är verifierad utifrån kursens förväntningar och alla viktiga risker inför överlämning är åtgärdade. För framtida kvalitetssäkring rekommenderas fler integrationstester, E2E-tester med Playwright samt mätning av testtäckning (code coverage).
+MVP:n är verifierad utifrån kursens förväntningar och alla viktiga risker inför överlämning är åtgärdade. För framtida kvalitetssäkring rekommenderas fler integrationstester, E2E-tester med Playwright samt mätning av code coverage.
