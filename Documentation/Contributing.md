@@ -83,7 +83,7 @@ Commita aldrig `.env`, API keys eller lokala secrets.
 │   └── src/config.ts            # runtime-config
 │
 ├── ai-context/                  # AI-projektkontext
-├── GEMINI.md                    # AI-instruktioner för detta repo
+├── AI_PROJECT_GUIDE.md          # AI-instruktioner för detta repo
 └── .gitlab-ci.yml               # GitLab-pipeline
 ```
 
