@@ -120,7 +120,7 @@ AI-output måste kontrolleras innan merge:
 - Passerar `npm run verify`?
 - Är koden tillräckligt förståelig för att kunna underhållas?
 
-## Köra automatiska tester
+## Automatiska tester
 
 App:
 
@@ -148,18 +148,15 @@ cd ../compile-server
 npm run verify
 ```
 
-## Branching
+## Feature branching
+
+Nytt arbete isoleras konsekvent i egna förgreningar (_feature branches/codelines_) för att hålla huvudversionen (_mainline_) fri från instabil kod
 
 ```bash
 git switch main
 git pull
 git switch -c <issue-number>-short-name
 ```
-
-| Branch | Syfte |
-|--------|-------|
-| `main` | Endast stabil kod. |
-| `<issue-number>-short-name` | En s.k. 'feature' branch per issue. |
 
 Regler:
 
@@ -168,7 +165,7 @@ Regler:
 - Blanda inte orelaterade issues i en och samma branch.
 - Om arbetet påbörjas i fel branch, stanna upp och flytta ändringarna innan commit.
 
-## Commit-meddelanden
+#### Commit-meddelanden
 
 Skriv korta commit-meddelanden i imperativform. Inled alltid med ett konventionellt prefix som beskriver syftet med din commit:
 
@@ -181,7 +178,7 @@ docs: update ai context
 
 Föredra ETT tydligt syfte per commit.
 
-## Merge till main
+#### Merge till main
 
 Innan du kan skapa en MR (Merge Request) måste du pusha din branch:
 
@@ -207,28 +204,25 @@ git switch main
 git pull
 ```
 
-## Tidsloggning
+#### Tidsloggning
 
 Varje utvecklings-issue ska ha ett estimat:
 
 ```text
 /estimate 2h
-
 ```
 
 Logga tid allt eftersom arbetet sker.
 
 ```text
-Implemented import validation and updated tests.
 /spend 1h 30min
-
 ```
 
-## Versionhantering
+## Versionshantering
 
-_(Notering: Kontinuerlig versionhantering glömdes tyvärr bort under projektets tidigare faser. Planen är dock att implementera detta under kursens slutspurten för att visa förståelse för hur det fungerar i praktiken.)_
+_(Notering: versionhantering med taggar glömdes tyvärr bort under projektets tidigare faser. Men implementerades i kursens slutspurt för att visa förståelse för hur det fungerar i praktiken.)_
 
-Projektet använder [semantisk versionering](https://semver.org/) (SemVer) via Git-tags för att tydligt markera releaser och stabila milstolpar. Formatet som används är `vMAJOR.MINOR.PATCH`.
+Projektet använder [semantisk versionering](https://semver.org/) via Git-tags för att tydligt markera releaser och stabila milstolpar. Formatet som används är `vMAJOR.MINOR.PATCH`.
 
 | Del | Innebörd |
 |-----|----------|
@@ -236,7 +230,7 @@ Projektet använder [semantisk versionering](https://semver.org/) (SemVer) via G
 | **MINOR** | Nya funktioner (Features) – när ny funktionalitet läggs till på ett bakåtkompatibelt sätt. |
 | **PATCH** | Buggfixar (Bug fixes) – mindre justeringar och patchar som inte påverkar befintlig funktionalitet. |
 
-**Skapa och pusha en ny version:** När en ny milstolpe är nådd och mergad till `main` skapas en tag:
+När en ny milstolpe är nådd och mergad till `main` skapas en tag:
 
 ```bash
 git switch main
@@ -256,6 +250,4 @@ En task anses vara klar när följande kriterier är uppfyllda:
 - [ ] Ingen orelaterad refaktorering har blandats in i samma MR.
 - [ ] Dokumentationen är uppdaterad vid behov.
 - [ ] MR (Merge Request) är granskad och mergad till `main`.
-- [ ] Release-tag är skapad (om iterationen kräver det)\*.
-
-_\*Notering gällande release-taggar: Detta sista steg har utelämnats under projektets tidigare faser, men kommer att tillämpas strikt under kursens slutspurt för att praktiskt demonstrera förståelse för en fullständig och korrekt release-cykel._
+- [ ] Release-tag är skapad (om iterationen kräver det)
