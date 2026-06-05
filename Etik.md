@@ -124,21 +124,6 @@ Viktiga punkter:
 | AI-context används för att styra AI-assistenter. | Minskar risken för felaktiga antaganden. |
 | CI/CD används men ersätter inte manuell systemtestning. | Automatiska tester fångar inte allt. |
 
-## Avgränsningar
-
-Detta projekt är en kurs-MVP, inte en färdig kommersiell produkt.
-
-Avgränsningar:
-
-* Ingen fullständig juridisk granskning av TikTok-villkor.
-* Ingen produktionsklar användarhantering.
-* Ingen långsiktig molnlagring av användarmedia.
-* Ingen garanti att preview är pixelperfekt mot renderad video.
-* Ingen färdig upstream AI/API i mobilappen.
-* Ingen komplett mobilrelease via appbutik.
-
-Det viktiga är att dessa begränsningar är synliga, inte gömda.
-
 ## Praktisk checklista
 
 Innan en feature räknas som klar ska jag fråga:
