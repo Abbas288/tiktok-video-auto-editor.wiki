@@ -27,7 +27,7 @@ Detta diagram visar huvudtyperna som bär projektets data från intern template 
 
 ![image.png](uploads/6a915ccc2f651c52110e38d80ccaf22b/image.png){width="793" height="422"}
 
-Klassdiagrammet visar hur appens redigeringsdata och serverkontraktet. Huvudpoängen är att appen inte skickar hela sitt state rakt av, utan använder `buildCompilePayload()` för att bygga en ren och validerbar `CompilePayload`. Modellen är medvetet förenklad och använder UML-notation för att illustrera hur app-specifika fält anpassas till serverns krav, exempelvis när en `uploadUrl` mappas över till serverns förväntade `url`.
+Klassdiagrammet visar appens redigeringsdata och serverkontraktet. Huvudpoängen är att appen inte skickar hela sitt state rakt av, utan använder `buildCompilePayload()` för att bygga en ren och validerbar `CompilePayload`. Modellen är medvetet förenklad och använder UML-notation för att illustrera hur app-specifika fält anpassas till serverns krav, exempelvis när en `uploadUrl` mappas över till serverns förväntade `url`.
 
 **Diagramavgränsning:** De olika diagrammen visar inte varje detalj i koden eftersom arkitektursidan ska förklara kritiska data- och renderingsflöden på en lite mer generell nivå, inte vara en komplett filkarta.
 
