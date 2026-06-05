@@ -48,9 +48,9 @@ Nedan sammanfattas veckans genomförda arbete per kategori, med tillhörande tid
 | Cumulus/compile-fix #167 | 2h | 1h 45min | Felsökningen krävde isolerat Docker-test på Cumulus. |
 | Stale media-fix #169 | 2h 30min | 1h 5min | Lösningen blev mindre än väntat när orsaken hittades. |
 | Docs/licens #172 | 1h | 3h 10min | Korrekturläsning och referensuppdatering tog längre tid. |
-| Dokumentation och slutkontroll | 20h | 12h 30min | Slutrapport, testrapport och Wiki-kontroll behövde samordnas. |
+| Dokumentation och slutkontroll | 20h | 16h 45min | Slutrapport, testrapport och Wiki-kontroll behövde samordnas. |
 | Planering och individuell presentaiton | 3h | 4h 55min | Genomförande av presentation, samt slutplanering, omstrukturering av dokumentation och rensning av att-göra-listan inför kursens sista vecka. |
-| **Totalt** | **28h 30min** | **23h 25min** | Kort vecka, men flera avslutande moment. |
+| **Totalt** | **28h 30min** | **27h 40min** | Kort vecka, men flera avslutande moment. |
 
 ## Versionhantering
 
