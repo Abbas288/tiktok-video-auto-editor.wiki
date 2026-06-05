@@ -20,7 +20,7 @@ Det viktigaste resultatet är att compile-flödet nu fungerar i deployed miljö.
 
 | Område | Issues | Testfall | Resultat |
 |--------|--------|----------|----------|
-| Compile i deployed miljö | #167 | TC-CF1 till TC-CF3 (#168-171)  | Status 500 vid compile löstes. Uppladdade scenvideor används nu direkt från serverns upload-volym. |
+| Compile i deployed miljö | #167 | TC-CF1 till TC-CF3 (#168-171) | Status 500 vid compile löstes. Uppladdade scenvideor används nu direkt från serverns upload-volym. |
 | Stale media i editor | #169 | TC-SR1 till TC-SR4 (#161-164) | Gamla sessionbundna mediareferenser återställs så att editorn inte visar otillgängliga scenvideor som godkända. |
 | Uppdatering kontextfiler för AI samt README | #172 | Inte tillämpligt | README, `AI_PROJECT_GUIDE.md`, `ai-context`, version och privat licensmetadata uppdaterades. |
 | Slutdokumentation | Wiki | Inte tillämpligt | Testrapport 6, denna iterationsrapport och slutrapport togs fram som avslutande dokumentation. |
@@ -46,9 +46,9 @@ Nedan sammanfattas veckans genomförda arbete per kategori, med tillhörande tid
 | Cumulus/compile-fix #167 | 2h | 1h 45min | Felsökningen krävde isolerat Docker-test på Cumulus. |
 | Stale media-fix #169 | 2h 30min | 1h 5min | Lösningen blev mindre än väntat när orsaken hittades. |
 | Docs/licens #172 | 1h | 3h 10min | Korrekturläsning och referensuppdatering tog längre tid. |
-| Dokumentation och slutkontroll | 20h | 10h 30min | Slutrapport, testrapport och Wiki-kontroll behövde samordnas.  |
+| Dokumentation och slutkontroll | 20h | 12h 30min | Slutrapport, testrapport och Wiki-kontroll behövde samordnas. |
 | Planering och individuell presentaiton | 3h | 4h 55min | Genomförande av presentation, samt slutplanering, omstrukturering av dokumentation och rensning av att-göra-listan inför kursens sista vecka. |
-| **Totalt** | **28h 30min** | **21h 25min** | Kort vecka, men flera avslutande moment. |
+| **Totalt** | **28h 30min** | **23h 25min** | Kort vecka, men flera avslutande moment. |
 
 ## Versionhantering
 
