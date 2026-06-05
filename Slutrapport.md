@@ -32,9 +32,7 @@ Template-JSON -> EditSession -> Editor -> egna scenvideor -> compile-payload -> 
 
 Upstream AI/API ligger utanför mobilappen. I praktiken betyder det att appen inte själv analyserar TikTok-videor via integrerad AI API, utan konsumerar Template-JSON som skapats utanför appen.
 
-## Bedömning mot grundkraven i visionen
-
-Denna tabell sammanfattar hur väl den nuvarande MVP:n uppfyller projektets ursprungliga grundkrav.
+Tabellen nedan sammanfattar hur väl den nuvarande MVP:n uppfyller projektets ursprungliga grundkrav.
 
 | Grundkrav | Bedömning | Kommentar |
 |-----------|-----------|-----------|
