@@ -1,5 +1,3 @@
-# Slutrapport
-
 ## Översikt
 
 | Fält | Innehåll |
@@ -134,7 +132,7 @@ Efter kursen prioriteras stabilitet, testbarhet och produktionsmognad (såsom Su
 
 ## Extra dokumentation
 
-Utöver GitLab Wiki finns `ai-context/` i repot. Den fungerar som kompakt projektminne för framtida utveckling med AI som hjälpmedel.  De förklarar bland annat arkitektur, testning, CI/CD och kravmodell.
+Utöver GitLab Wiki finns `ai-context/` i repot. Den fungerar som kompakt projektminne för framtida utveckling med AI som hjälpmedel. De förklarar bland annat arkitektur, testning, CI/CD och kravmodell.
 
 Om läsaren har ont om tid räcker det att skumma:
 
