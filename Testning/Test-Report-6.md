@@ -115,8 +115,6 @@ Nedan listas projektets kända begränsningar.
 | Frontend-tester tar ibland lång tid (4-7.5s) | Identifiera och minska långsamma tester. |
 | Code coverage saknas | Läggas till efter kursen när testsviten stabiliserats. |
 | Web och mobil kan skilja sig vid media/export | Webbversionen är huvudleverans i kursen. Mobilrelease görs efter kursen. |
-| Lokal/containerbaserad mediahantering | Inför säker molnlagring senare. |
-| Bakgrundsbaserad compile med jobblista saknas | Planerar på att implementera detta, men nuvarande compile är tillräcklig för MVP-demonstration. |
 
 ## Slutsats
 
