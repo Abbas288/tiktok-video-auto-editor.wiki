@@ -9,7 +9,7 @@
 | Användarnamn | af223qz |
 | Kurs | 1DV613 Mjukvaruutvecklingsprojekt |
 | Deployment | http://cu1223.camp.lnu.se/ |
-| Slutversion | v1.0.1                    // Tags implementerades sent i projektet därav...  |
+| Slutversion | v1.0.1 // Tags implementerades sent i projektet därav... |
 | Teknik | React Native, Expo, TypeScript, Node.js, Express, FFmpeg, Docker, Caddy, GitLab CI/CD |
 | Huvudleverans | Deployed webbversion av template-baserad videoredigeringsapp |
 | Viktig dokumentation | Wiki, README, `AI_PROJECT_GUIDE.md`, `ai-context/`, issues, testfall och MR |
@@ -109,17 +109,7 @@ GitLab CI/CD verifierar koden och bygger Docker-images. Därefter uppdateras Cum
 
 ## Etik och ansvar
 
-Eftersom AI används både i produktvisionen och under utvecklingen krävs strikt verifiering. Detta för att undvika falsk trygghet, förhindra spridning av personuppgifter som kan gömma sig i input-data till AI, och samtidigt säkerställa full transparens kring systemets förmåga.
-
-Projektets etiska ansvar innebär därför att:
-
-* att inte dölja kända begränsningar
-* att testa kritiska flöden
-* att tydligt hålla isär MVP och produktionsklar lösning
-* att granska AI-stödd kod
-* att tydligt dokumentera vad appen gör och inte gör
-
-För en mer utvecklad diskussion, se Wiki-sidan **Etiskt förhållningssätt**.
+Eftersom AI används både i produktvisionen och under utvecklingen krävs strikt verifiering. Detta för att undvika falsk trygghet, förhindra spridning av personuppgifter som kan gömma sig i input-data till AI, och samtidigt säkerställa full transparens kring systemets förmåga. Se wikisidan **Etiskt förhållningssätt** för en fördjupad diskussion.
 
 ## Kända buggar och begränsningar
 
@@ -136,20 +126,28 @@ Här listas de huvudsakliga begränsningarna och UX-riskerna i den aktuella MVP:
 
 ## Framtida utveckling
 
-Följande tabell belyser förbättringsmöligheter för projektets fortsatta utveckling efter kursen.
+Efter kursen prioriteras stabilitet, testbarhet och produktionsmognad (såsom Supabase/GCS för datalagring) framför nya funktioner.
 
-| Risk / Teknisk skuld | Varför det spelar roll | Första åtgärd |
-|----------------------|------------------------|---------------|
-| Snabbyggd backend (demonstration) | Svårt att underhålla på sikt | Bryt ut rendering till en separat, asynkron service. |
-| Suboptimal FFmpeg-logik i TypeScript | Mognare videoverktyg kan finnas i annat språk | Använd service mellan frontend och Python/FFmpeg-lösning. |
-| Snabbt växande komponentmängd | Risk för duplicering | Granska komponentstruktur och återanvänd gemensamma UI-block. |
-| Föränderlig Template-JSON | Parser och payload kan gå sönder | Versionera Template-JSON och compile-payload (t.ex. v1, v2). |
-| Mobilrelease saknas | Produkten är tänkt som mobilapp | Testa Expo-appen grundligt på fysisk enhet och skapa en releaseplan. |
-| Saknad automatisk E2E-testning | Tidskrävande och montont arbete med manuell testning ökar risken för slarv vid trötthet | Implementera Playwright eller motsvarande ramverk för webben. |
+#### Arkitektur och teknisk skuld
 
-## Katalogen ai-context som extra dokumentation
+* **Asynkron backend:** Ersätt nuvarande lösning med en separat, asynkron renderingskö.
+* **FFmpeg-optimering:** Flytta videorenderingen från TypeScript till en renodlad Python/FFmpeg-tjänst.
+* **Kontraktshantering:** Versionera Template-JSON och payloads för att undvika att ändringar bryter bakåtkompatibiliteten.
+* **Mobilrelease:** Initiera grundliga tester på fysiska enheter i Expo-miljön.
 
-Utöver GitLab Wiki finns `ai-context/` i repot. Den fungerar som kompakt projektminne för framtida utveckling och förklarar bland annat arkitektur, testning, CI/CD, kravmodell och kurskrav.
+#### Kodstruktur och UI
+
+* **Omstrukturering:** Gruppera komponenter (projektöversikt, editorpaneler) strikt efter logiskt ansvar.
+* **Komponentåteranvändning:** Flytta upprepade UI-mönster (panelrubriker, felmeddelanden, statuskort, knappar) till delade, gemensamma komponentblock.
+
+#### Testning och QA
+
+* **Testoptimering:** Identifiera långsamma tester och flytta ren logik från komponenttester till snabbare enhetstester (_unit tests_). Genomföra code-coverage-mätning.
+* **Automatisering (E2E):** Inför Playwright för att automatisera kritiska flöden och felprovocering (import, media, kompilering, ogiltig data).
+
+## Extra dokumentation
+
+Utöver GitLab Wiki finns `ai-context/` i repot. Den fungerar som kompakt projektminne för framtida utveckling och förklarar bland annat arkitektur, testning, CI/CD och kravmodell.
 
 Om läsaren har ont om tid räcker det att skumma:
 
