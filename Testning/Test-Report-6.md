@@ -102,20 +102,20 @@ Här presenteras resultaten från appens testade huvudflöden.
 | Öppna renderad video | Pass |
 | Hantera gammal session-state utan att rensa webbplatsdata | Pass |
 
-## Upptäckta/kända avvikelser och begränsningar
+## Kända begränsningar
 
-Nedan listas projektets kända avvikelser och nuvarande begränsningar.
+Nedan listas projektets kända begränsningar.
 
-| Avvikelse | Status | Kommentar |
-|-----------|--------|-----------|
-| Preview och renderad video är inte pixel-perfect lika | Känd begränsning | Accepteras i MVP. Ska förbättras iterativt. |
-| Web och mobil kan skilja sig vid media/export | Känd risk | Webbversionen är huvudleverans i kursen. Mobilrelease görs efter kursen. |
-| Compile-servern är inte slutlig produktionsarkitektur | Medveten avgränsning | Den demonstrerar helflödet men ska ersättas eller byggas om efter kursen. |
-| Code coverage saknas | Framtida förbättring | Kan läggas till efter kursen när testsviten stabiliserats. |
-| Bakgrundsbaserad compile med jobblista saknas | Framtida förbättring | Nuvarande compile är tillräcklig för MVP-demonstration. |
+| Begränsning | Åtgär |
+|-------------|-------|
+| Preview matchar inte renderad video perfekt | Förbättra render-kontraktet senare. |
+| Inga E2E-tester är automatiserade | Inför Playwright efter kursen. |
+| Frontend-tester tar ibland lång tid (4-7.5s) | Identifiera och minska långsamma tester. |
+| Code coverage saknas | Läggas till efter kursen när testsviten stabiliserats. |
+| Web och mobil kan skilja sig vid media/export | Webbversionen är huvudleverans i kursen. Mobilrelease görs efter kursen. |
+| Lokal/containerbaserad mediahantering | Inför säker molnlagring senare. |
+| Bakgrundsbaserad compile med jobblista saknas | Planerar på att implementera detta, men nuvarande compile är tillräcklig för MVP-demonstration. |
 
 ## Slutsats
 
-Slutverifieringen är godkänd. De största riskerna från iteration 9 är hanterade: deployed compile fungerar, gamla scenvideoreferenser återställs och CI/CD-flödet verifierar både app och compile-server.
-
-Automatiska tester fångar mycket av domän- och komponentlogiken, medan den manuella systemtestningen gav det slutliga kvittot på att MVP-flödet faktiskt fungerar i Cumulus-miljön.
+MVP:n är verifierad utifrån kursens förväntningar och alla viktiga risker inför överlämning är åtgärdade. För framtida kvalitetssäkring rekommenderas fler integrationstester, E2E-tester med Playwright samt mätning av testtäckning (code coverage).
