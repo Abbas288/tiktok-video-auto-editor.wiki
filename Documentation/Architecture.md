@@ -11,13 +11,13 @@ Följande diagram visar de mest kritiska flödena i aktuell kodbas: scenvideo ti
 
 **Sekvensdiagram: lägga till scenvideo**
 
-![mermaid-diagram \(1\).png](uploads/06606ced8f2b68528eb7abe112cafd89/mermaid-diagram__1_.png){width=511 height=600}
+![mermaid-diagram \(1\).png](uploads/06606ced8f2b68528eb7abe112cafd89/mermaid-diagram__1_.png){width="511" height="600"}
 
 Diagrammet visar hur en vald scen-video hanteras: controllern hämtar en kandidat, avgör om den är för kort, behöver trimmas eller kan användas direkt, och sparar sedan godkänd video via `saveSceneVideoSource(...)`. Vid sparning laddas videon upp, state uppdateras och tidigare renderat output nollställs.
 
 **Sekvensdiagram: compile och rendering**
 
-![mermaid-diagram \(2\).png](uploads/92e448bba00bfccbb144d14dfd058cd0/mermaid-diagram__2_.png){width=701 height=600}
+![mermaid-diagram \(2\).png](uploads/92e448bba00bfccbb144d14dfd058cd0/mermaid-diagram__2_.png){width="701" height="600"}
 
 Diagrammet visar hur compile-flödet startar när användaren trycker Compile. Controllern kontrollerar först att alla scener har godkända videor, annars markeras första saknade scen och ett fel visas. När allt är klart byggs en `CompilePayload`, skickas via `compileService` till compile-servern eller lokal preview, renderas med FFmpeg eller placeholder-läge, och resultatets video-URL sparas tillbaka i template state.
 
@@ -25,98 +25,7 @@ Diagrammet visar hur compile-flödet startar när användaren trycker Compile. C
 
 Detta diagram visar huvudtyperna som bär projektets data från intern template till serverns compile-kontrakt. Det är medvetet förenklat för läsbarhet: underliggande detaljtyper som `Effect`, `Transition`, `Music` och `TextOverlayLayout` visas som fält i stället för egna rutor.
 
-```mermaid
-classDiagram
-  direction LR
-
-  class Template {
-    +string id
-    +string title
-    +string sourceVideoUrl
-    +Orientation orientation
-    +number originalVolume
-    +Scene[] scenes
-    +Music? music
-  }
-
-  class Scene {
-    +string id
-    +number orderIndex
-    +number startSeconds
-    +number durationSeconds
-    +string instruction
-    +Transition? transition
-    +TextOverlay[] textOverlays
-    +Effect[] effects
-    +SceneVideoSource? videoSource
-  }
-
-  class SceneVideoSource {
-    +string type
-    +string localUri
-    +string uploadUrl
-    +string fileName
-    +number originalDurationSeconds
-    +number sourceStartSeconds
-    +number durationSeconds
-  }
-
-  class TextOverlay {
-    +string id
-    +string text
-    +number positionX
-    +number positionY
-    +number fontSizePt
-    +string color
-    +TextOverlayLayout? layout
-  }
-
-  class CompilePayload {
-    +string templateId
-    +string sourceVideoUrl
-    +Orientation orientation
-    +number originalVolume
-    +CompileScene[] scenes
-    +Music? music
-  }
-
-  class CompileScene {
-    +string id
-    +number orderIndex
-    +number startSeconds
-    +number durationSeconds
-    +string instruction
-    +Transition transition
-    +CompileTextOverlay[] textOverlays
-    +Effect[] effects
-    +CompileSceneVideoSource? videoSource
-  }
-
-  class CompileSceneVideoSource {
-    +string url
-    +number sourceStartSeconds
-    +number durationSeconds
-  }
-
-  class CompileTextOverlay {
-    +inherits TextOverlay
-    +TextOverlayLayout layout
-  }
-
-  Template "1" *-- "1..*" Scene : scenes
-  Scene "1" o-- "0..1" SceneVideoSource : selected video
-  Scene "1" *-- "0..*" TextOverlay : overlays
-
-  CompilePayload "1" *-- "1..*" CompileScene : scenes
-  CompileScene "1" o-- "0..1" CompileSceneVideoSource : render source
-  CompileScene "1" *-- "0..*" CompileTextOverlay : overlays
-
-  TextOverlay <|-- CompileTextOverlay
-
-  Template ..> CompilePayload : buildCompilePayload()
-  Scene ..> CompileScene : createCompileScene()
-  SceneVideoSource ..> CompileSceneVideoSource : uploadUrl -> url
-```
+![image.png](uploads/6a915ccc2f651c52110e38d80ccaf22b/image.png){width=793 height=422}
 
 Klassdiagrammet visar hur appens interna redigeringsdata (vänster) transformeras till ett strikt serverkontrakt (höger). Huvudpoängen är att appen inte skickar hela sitt state rakt av, utan använder `buildCompilePayload()` för att bygga en ren och validerbar `CompilePayload`. Modellen är medvetet förenklad och använder etablerad UML-notation för att illustrera hur app-specifika fält anpassas till serverns exakta krav, exempelvis när en intern `uploadUrl` mappas över till serverns förväntade `url`.
 
