@@ -74,26 +74,15 @@ Detta blev särskilt tydligt i slutet av kursen. Deployed compile-felet hanterad
 
 ## Testning och kvalitet
 
-Teststrategin kombinerar:
+Projektets teststrategi bygger på en kombination av flera metoder för att säkerställa kvalitet och stabilitet:
 
-* automatiska tester i appen
-* automatiska tester i compile-servern
-* lint och TypeScript-kontroll
-* manuella testfall i GitLab
-* systemtestning i deployed Cumulusmiljö
-* regressionstestning efter refaktorering
+* **Automatiserade tester:** Kontinuerlig testning av både app och compile-server.
+* **Statisk kodanalys:** Linting och TypeScript-typning.
+* **Manuell testning:** Formella testfall via GitLab.
+* **Systemtestning:** Verifiering av helhetsflödet i den driftsatta Cumulusmiljön.
+* **Regressionstestning:** Löpande uppföljning och verifiering efter refaktorisering.
 
-För detaljer, se **Testrapport 4-6**.
-
-Testpyramiden är starkast i basen: ren logik, komponenter och helpers är bäst täckta. Det finns färre systemtester, vilket är rimligt för kursens omfattning men bör förbättras efter kursen.
-
-## Code coverage
-
-Code coverage används inte som formellt mått i slutleveransen. Det betyder inte att testning saknas. Testningen har i stället verifierats genom `npm run verify`, GitLab CI/CD, manuella testfall och Cumulus-test.
-
-Efter kursen kan coverage införas för att mäta hur stor del av appens och serverns kod som nås av automatiska tester. Det skulle ge bättre signaler kring domänlogik, compile-payload, mediahantering och serverrendering.
-
-Coverage ska dock inte bli ett mål i sig. Ett högt coverage-tal garanterar inte att användarflödet fungerar. Det behöver kombineras med systemtestning.
+Utifrån testpyramiden är projektet starkast i sin bas; ren domänlogik, UI-komponenter och hjälpfunktioner (helpers) har bäst täckning. Automatiserade systemtester är i nuläget inte implementerat men är ett naturligt nästa steg för vidareutveckling. För en ingående genomgång av testningen, se **Testrapport 4–6.**
 
 ## CI/CD och deployment
 
@@ -128,19 +117,19 @@ Här listas de huvudsakliga begränsningarna och UX-riskerna i den aktuella MVP:
 
 Efter kursen prioriteras stabilitet, testbarhet och produktionsmognad (såsom Supabase/GCS för datalagring) framför nya funktioner.
 
-#### Arkitektur och teknisk skuld
+#### 1. Arkitektur och teknisk skuld
 
 * **Asynkron backend:** Ersätt nuvarande lösning med en separat, asynkron renderingskö.
 * **FFmpeg-optimering:** Flytta videorenderingen från TypeScript till en renodlad Python/FFmpeg-tjänst.
 * **Kontraktshantering:** Versionera Template-JSON och payloads för att undvika att ändringar bryter bakåtkompatibiliteten.
 * **Mobilrelease:** Initiera grundliga tester på fysiska enheter i Expo-miljön.
 
-#### Kodstruktur och UI
+#### 2. Kodstruktur och UI
 
 * **Omstrukturering:** Gruppera komponenter (projektöversikt, editorpaneler) strikt efter logiskt ansvar.
 * **Komponentåteranvändning:** Flytta upprepade UI-mönster (panelrubriker, felmeddelanden, statuskort, knappar) till delade, gemensamma komponentblock.
 
-#### Testning och QA
+#### 3. Testning och QA
 
 * **Testoptimering:** Identifiera långsamma tester och flytta ren logik från komponenttester till snabbare enhetstester (_unit tests_). Genomföra code-coverage-mätning.
 * **Automatisering (E2E):** Inför Playwright för att automatisera kritiska flöden och felprovocering (import, media, kompilering, ogiltig data).
