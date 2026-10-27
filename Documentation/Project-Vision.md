@@ -32,7 +32,7 @@ Kunden behöver inte bry sig om "högt produktionsvärde" eller lära sig redige
 
 ## Grundkrav
 
-_What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3-5 requirements. Full requirements with acceptance criteria go in _[_Requirements_](Requirements)_._
+_What must the system do to solve the problem? Focus on value, not obvious things like "users can log in". Aim for 3-5 requirements. Full requirements with acceptance criteria go in _[_Requirements_](https://github.com/Abbas288/tiktok-video-auto-editor/wiki/Requirements)_._
 
 - BR-1: Hjälpa avändaren att omvandla rått videomaterial till en färdig kortvideo anpassad för TikTok.
 - BR-2: Minska behovet av manuell videoredigering genom att automatiskt föreslå eller bygga upp videons struktur utifrån analysdata.

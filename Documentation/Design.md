@@ -22,27 +22,27 @@ Projektet har redan passerat ritbordsstadiet, vilket gör det onödigt att skapa
 
 ### Projektöversikt
 
-![6d77668d-b167-4344-acc9-1ac4095f38c9.png](uploads/172ff726fb9df010268ee03746d95fe2/6d77668d-b167-4344-acc9-1ac4095f38c9.png){width="277" height="600"}
+![6d77668d-b167-4344-acc9-1ac4095f38c9.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/172ff726fb9df010268ee03746d95fe2/6d77668d-b167-4344-acc9-1ac4095f38c9.png){width="277" height="600"}
 
 **Syfte:** Startsidan ska vara en projektöversikt, inte bara en importvy.
 
 ### Template guide
 
-![36e1fd9a-fcea-4552-ac9e-bdf063219649.png](uploads/92530d8a81eceaac499940e7393e2282/36e1fd9a-fcea-4552-ac9e-bdf063219649.png){width="277" height="600"}
+![36e1fd9a-fcea-4552-ac9e-bdf063219649.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/92530d8a81eceaac499940e7393e2282/36e1fd9a-fcea-4552-ac9e-bdf063219649.png){width="277" height="600"}
 
-![7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png](uploads/4d774024f100c34665b2cacd95789b6b/7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png){width="277" height="600"}
+![7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/4d774024f100c34665b2cacd95789b6b/7e26588f-16bc-4b1e-83cd-a42dfd63aa75.png){width="277" height="600"}
 
 **Syfte:** Hjälpa användaren att förstå templates utan att överbelasta startsidan.
 
 ### Editor
 
-![c85791e4-7f5e-45e9-9368-599cbc38e86a.png](uploads/99d4e5a8cf190eabe5a01fbbb880816c/c85791e4-7f5e-45e9-9368-599cbc38e86a.png){width="277" height="600"}
+![c85791e4-7f5e-45e9-9368-599cbc38e86a.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/99d4e5a8cf190eabe5a01fbbb880816c/c85791e4-7f5e-45e9-9368-599cbc38e86a.png){width="277" height="600"}
 
 **Syfte:** Användaren ska se vilken scen som redigeras och vad som saknas.
 
 ### Export
 
-![image.png](uploads/410597852f4d8e715769aa601be4a649/image.png){width="268" height="477"}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/410597852f4d8e715769aa601be4a649/image.png){width="268" height="477"}
 
 **Syfte:** Export ska ha kort status och tydliga actions.
 

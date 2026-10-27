@@ -2,7 +2,7 @@
 
 Denna sida ger en överblick över projektets Minimum Viable Product (MVP) och hur krav kategoriseras.
 
-Detaljer kring specifik implementation, acceptanskriterier och verifiering hanteras i [GitLab Issues](https://gitlab.lnu.se/1dv613/student/af223qz/workspace/my-1dv613-project/-/issues) för att hålla wikin ren från duplicerad backlog. Alla formella krav spåras i [GitLab Requirements](https://gitlab.lnu.se/1dv613/student/af223qz/workspace/my-1dv613-project/-/requirements_management/requirements) med unika ID:n och länkas till testfall via aktuella main issues (såsom features, refactor eller fix).
+Detaljer kring specifik implementation, acceptanskriterier och verifiering hanteras i [GitLab Issues](https://github.com/Abbas288/tiktok-video-auto-editor/issues) för att hålla wikin ren från duplicerad backlog. Alla formella krav spåras i [GitLab Requirements](https://github.com/Abbas288/tiktok-video-auto-editor/issues?q=is%3Aissue+label%3A%22type%3Arequirement%22) med unika ID:n och länkas till testfall via aktuella main issues (såsom features, refactor eller fix).
 
 ## Kravmodell
 

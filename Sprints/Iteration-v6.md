@@ -34,7 +34,7 @@ Att få till HTTPS-certifikatet på driftsättningen tog också extra tid att ko
 
 En annan lärdom var att testfall inte bör dupliceras i flera issues. Först fanns risken att feature-issuet skulle innehålla samma teststeg som de separata test-issuesen. Det hade gjort dokumentationen svårare att underhålla. Därför är det bättre att låta test-issues innehålla detaljerna, medan feature-issuet bara visar vilka testfall som hör till featuren och om de är godkända eller inte. På så sätt blir testfallen lättare att uppdatera, köra och spåra. Se skärmdumpen nedan för illustration.
 
-![image.png](uploads/2cb62c234f22d865f5c6c447b3f99ba5/image.png){width=333 height=384}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/2cb62c234f22d865f5c6c447b3f99ba5/image.png){width=333 height=384}
 
 ## Uppdaterad Riskanalys
 

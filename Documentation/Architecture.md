@@ -11,13 +11,13 @@ Följande diagram visar de mest kritiska flödena i aktuell kodbas: scenvideo ti
 
 **Sekvensdiagram: lägga till scenvideo**
 
-![mermaid-diagram \(1\).png](uploads/06606ced8f2b68528eb7abe112cafd89/mermaid-diagram__1_.png){width="511" height="600"}
+![mermaid-diagram \(1\).png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/06606ced8f2b68528eb7abe112cafd89/mermaid-diagram__1_.png){width="511" height="600"}
 
 Diagrammet visar hur en vald scen-video hanteras: controllern hämtar en kandidat, avgör om den är för kort, behöver trimmas eller kan användas direkt, och sparar sedan godkänd video via `saveSceneVideoSource(...)`. Vid sparning laddas videon upp, state uppdateras och tidigare renderat output nollställs.
 
 **Sekvensdiagram: compile och rendering**
 
-![mermaid-diagram \(2\).png](uploads/92e448bba00bfccbb144d14dfd058cd0/mermaid-diagram__2_.png){width="701" height="600"}
+![mermaid-diagram \(2\).png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/92e448bba00bfccbb144d14dfd058cd0/mermaid-diagram__2_.png){width="701" height="600"}
 
 Diagrammet visar hur compile-flödet startar när användaren trycker Compile. Controllern kontrollerar först att alla scener har godkända videor, annars markeras första saknade scen och ett fel visas. När allt är klart byggs en `CompilePayload`, skickas via `compileService` till compile-servern eller lokal preview, renderas med FFmpeg eller placeholder-läge, och resultatets video-URL sparas tillbaka i template state.
 
@@ -25,7 +25,7 @@ Diagrammet visar hur compile-flödet startar när användaren trycker Compile. C
 
 Detta diagram visar huvudtyperna som bär projektets data från intern template till serverns compile-kontrakt. Det är medvetet förenklat för läsbarhet: underliggande detaljtyper som `Effect`, `Transition`, `Music` och `TextOverlayLayout` visas som fält i stället för egna rutor.
 
-![image.png](uploads/6a915ccc2f651c52110e38d80ccaf22b/image.png){width="793" height="422"}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/6a915ccc2f651c52110e38d80ccaf22b/image.png){width="793" height="422"}
 
 Klassdiagrammet visar appens redigeringsdata och serverkontraktet. Huvudpoängen är att appen inte skickar hela sitt state rakt av, utan använder `buildCompilePayload()` för att bygga en ren och validerbar `CompilePayload`. Modellen är medvetet förenklad och använder UML-notation för att illustrera hur app-specifika fält anpassas till serverns krav, exempelvis när en `uploadUrl` mappas över till serverns förväntade `url`.
 

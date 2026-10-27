@@ -58,11 +58,11 @@ Resultat för körda verifieringsjobb.
 
 Följande skärmdumpar bekräftar godkända testkörningar för både app och compile-server. De visar även hur linting, typkontroll och enhetstester har bundits samman i ett gemensamt `verify`-script.
 
-![image.png](uploads/03fb8f040c7eca51808157d3f0d67c9f/image.png){width="242" height="52"}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/03fb8f040c7eca51808157d3f0d67c9f/image.png){width="242" height="52"}
 
-![image.png](uploads/a306e1a39b71acba1be01f3c0181bae7/image.png){width="353" height="250"}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/a306e1a39b71acba1be01f3c0181bae7/image.png){width="353" height="250"}
 
-![image.png](uploads/b7deb965f0adef8229b6bd1b393e5448/image.png){width="447" height="155"}
+![image.png](https://raw.githubusercontent.com/wiki/Abbas288/tiktok-video-auto-editor/uploads/b7deb965f0adef8229b6bd1b393e5448/image.png){width="447" height="155"}
 
 ## Testresultat
 
